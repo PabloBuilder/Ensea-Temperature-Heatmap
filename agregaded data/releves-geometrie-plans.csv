@@ -1,0 +1,37 @@
+id_carte;surface_sol_m2;hauteur_m;observations
+A01;118.17;2.60;Surface imprimée et hauteur manuscrite ; séparation annotée « pas de mur » sur le plan. Conserver une géométrie par zone de carte sans supposer deux zones thermiques indépendantes.
+A02;142.37;2.60;Surface imprimée et hauteur manuscrite ; séparation annotée « pas de mur » sur le plan. Conserver une géométrie par zone de carte sans supposer deux zones thermiques indépendantes.
+A09-regie;6.90;;Surface imprimée de la régie et non de l’amphithéâtre.
+A015;206.73;;Surface imprimée du hall RDC.
+C01;18.95;;Surface imprimée de C01 sans C01 Bis. Contact côté D à vérifier (bande « Vide »).
+C04;26.26;;Surface imprimée.
+C05;26.97;;Surface imprimée.
+C06;27.19;;Surface imprimée.
+C07;15.94;;Surface imprimée.
+C08;15.93;;Surface imprimée.
+C09;15.93;;Surface imprimée.
+C10;15.89;;Surface imprimée.
+C11;16.32;;Surface imprimée.
+C12;26.43;;Surface imprimée.
+C13;53.51;;Surface imprimée.
+C14;18.61;;Surface imprimée.
+C15;26.51;;Surface imprimée.
+C16;26.01;;Surface imprimée.
+C17;;;Contact côté D à vérifier (bande « Vide ») ; surface non transcrite.
+C19;24.95;;Surface imprimée ; pas de façade extérieure visible sur ce plan horizontal.
+C20;24.46;;Surface imprimée ; pas de façade extérieure visible sur ce plan horizontal.
+C103;103.87;;Surface imprimée.
+C104;118.73;;Surface imprimée.
+C108;27.01;;Surface imprimée.
+C203;107.91;;Surface imprimée.
+C204;118.53;;Surface imprimée.
+C205;107.56;;Surface imprimée.
+C206;57.12;;Surface imprimée.
+C207;19.80;;Surface imprimée.
+C208;27.01;;Surface imprimée.
+D213;16.75;;Surface imprimée ; mention « 50% vitré » sur la bande de bureaux, pas une surface de vitrage mesurée.
+D215;14.02;;Surface imprimée ; mention « 50% vitré » sur la bande de bureaux, pas une surface de vitrage mesurée.
+D261;117.51;2.92;Surface imprimée et hauteur manuscrite.
+D263;39.71;2.92;Surface imprimée et hauteur manuscrite.
+D285;39.71;2.92;Surface imprimée et hauteur manuscrite.
+D289;;;Deux annotations « 289 » sur des espaces différents dont une réserve numérotée en imprimé ; ne pas recopier une surface sans confirmer le périmètre.

@@ -26,6 +26,6 @@ Recent weather history/accumulation and optional profile-based personalization r
 
 ## Quality and open work
 
-Record provenance, assumptions and uncertainty; justify model choices and test rankings before claiming reliability. No formula, coefficient set or indoor temperature prediction has been approved. School decisions also need pedagogical, equipment, capacity and access constraints; thermal ranking alone cannot settle allocation.
+Record provenance, assumptions and uncertainty; justify model choices and test rankings before claiming reliability. A scientifically grounded indoor air temperature approximation is now a research goal; no production formula, coefficient set, local accuracy claim or temperature display is approved. See [physical room-temperature estimation](thermal-model-research.md). School decisions also need pedagogical, equipment, capacity and access constraints; thermal ranking alone cannot settle allocation.
 
 Evidence: user decisions in the project brainstorming conversation; historical motivation in [original proposal](../../idée_de_Projet.md). That proposal's implementation-like language is not proof of delivered features. No verified implementation owners or tests yet.

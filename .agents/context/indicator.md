@@ -4,11 +4,11 @@ Purpose / keywords: formule custom, hiérarchie, météo, température extérieu
 
 ## Confirmed requirements
 
-- Rank rooms thermally, not predict or display indoor temperatures in degrees Celsius.
+- Ranking remains the heatmap use case. The new modeling goal is a scientifically grounded approximation of indoor air temperature per room without active heating/cooling. Public display of predicted temperatures is not approved; see [physical room-temperature estimation](thermal-model-research.md).
 - Approved inputs: fixed room characteristics, shared outdoor temperature and solar irradiance, plus solar position calculated from date/time and school coordinates. Open-Meteo + SunCalc are selected. No live indoor measurements or occupancy inputs. Primary/backup API and last-known-value behavior: [technical weather contract](technical.md#approved-weather-behavior).
 - The indicator must work year-round; no separate user-facing winter/summer comfort profile is required.
 - A room's color may change with outdoor weather even when its ranking stays the same.
-- Recent temperature history/inertia modeling remains deferred. Solar weather is now in scope, superseding the earlier deferral. Static facade/window orientation, glazing and protections connect room characteristics to solar exposure; exact coefficients and methods remain open.
+- Solar weather is in scope. Static facade/window orientation, glazing and protections connect room characteristics to solar exposure. Recent weather and inertia are in scope for the [whole-map 5R1C design](thermal-model-5r1c.md), not committed production behavior.
 - Solar azimuth/elevation, not merely daylight hours, determine potential facade exposure. Horizontal irradiance cannot be applied unchanged to every window; UV index is not a substitute for solar irradiance.
 
 ## Two views of the same underlying method
@@ -26,7 +26,6 @@ The user expects this distinction to be most useful in summer because cooling is
 - Adding the same outdoor temperature term to every room changes values but not ordering. Weather-dependent reordering requires justified room-specific responses.
 - Whether/how ordering should change with weather remains undecided; the user asked for clarification, not approval of a particular model.
 - Construction year alone does not establish insulation performance, thermal inertia or summer overheating quality.
-- Do not simulate stored heat in the initial model while historical weather inputs are explicitly deferred.
 - Without-equipment behavior may be counterfactual when heating actually operates; measured indoor temperature is not automatically a valid observation of that scenario.
 
 ## Decisions still required
@@ -37,4 +36,4 @@ The user expects this distinction to be most useful in summer because cooling is
 - How optimal equipment rooms appear in both warm-seeking and cool-seeking recommendations without implying a temperature or an intra-group ranking not calculated.
 - Validation protocol and acceptable ranking error: see [data and validation](data-validation.md).
 
-Evidence: current user decisions/corrections in brainstorming; historical equation in [formula sketch](../../formule%20de%20la%20température%20intérieur.md) and [original proposal](../../idée_de_Projet.md). No approved calculation implementation, symbols or tests exist in verified context.
+Evidence: current user decisions/corrections in brainstorming; historical equation in [formula sketch](../../formule%20de%20la%20température%20intérieur.md) and [original proposal](../../idée_de_Projet.md). [Current demo model](../../src/model.ts) colors rooms using stored scores; it is not the physical temperature model.

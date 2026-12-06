@@ -8,15 +8,17 @@ Evidence: user decisions in project and technical brainstorming. These are defer
 
 Actual solar conditions are no longer deferred: the user approved Open-Meteo for temperature/irradiance and SunCalc for date/time-based solar position. Implementation, facade projection, coefficients and validation remain pending. See [indicator](indicator.md) and [technical context](technical.md); this promotion does not imply working code.
 
-## Confirmed deferred directions
-
 ### Recent weather history and thermal accumulation
+
+In scope for the [whole-map 5R1C design](thermal-model-5r1c.md), not yet committed for production.
 
 - Incorporate recent outdoor temperature history to represent persistent heat/cold and incomplete overnight recovery.
 - No permanent indoor sensor network is implied; history can come from weather providers.
 - Before implementation: choose history duration, obtain dependable records, define category-specific response assumptions and validate whether history improves the hierarchy.
 - Do not automatically amplify only poorly insulated rooms: insulation, inertia and cooling opportunities are different properties, not all known from construction year.
 - Physical characterization and experiment boundaries: [data and validation](data-validation.md).
+
+## Confirmed deferred directions
 
 ### Optional accounts and personalized guidance
 

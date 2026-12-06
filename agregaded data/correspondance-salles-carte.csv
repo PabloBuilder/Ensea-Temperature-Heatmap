@@ -1,0 +1,245 @@
+﻿batiment;niveau;id_carte;libelle_carte;nom_carte;plan_photo_reference;statut_raccordement;fichier_csv_source;ligne_csv_source;code_csv_original;statut_usage_csv;note
+A;0;A01;A01;;resources/images des batiments/Batiment A/Etage 0.jpg;fiche groupée;bat A tab.csv;5;A01 + A02;;"Deux zones sur la carte, une fiche commune ; ne pas recopier le total dans les deux ni déduire la présence du séparateur."
+A;0;A02;A02;;resources/images des batiments/Batiment A/Etage 0.jpg;fiche groupée;bat A tab.csv;5;A01 + A02;;"Deux zones sur la carte, une fiche commune ; ne pas recopier le total dans les deux ni déduire la présence du séparateur."
+A;0;A03;A03;;resources/images des batiments/Batiment A/Etage 0.jpg;code exact;bat A tab.csv;6;A03;;"Orientation à vérifier : colonne boussole Nord ; description « salle la plus au Sud » (position ou exposition à clarifier)."
+A;0;A04;A04;;resources/images des batiments/Batiment A/Etage 0.jpg;code exact;bat A tab.csv;7;A04;;
+A;0;A05;A05;;resources/images des batiments/Batiment A/Etage 0.jpg;code exact;bat A tab.csv;8;A05;;
+A;0;A06;A06;;resources/images des batiments/Batiment A/Etage 0.jpg;code exact;bat A tab.csv;9;A06;;
+A;0;A07;A07;;resources/images des batiments/Batiment A/Etage 0.jpg;code exact;bat A tab.csv;10;A07;;
+A;0;A08;A08;;resources/images des batiments/Batiment A/Etage 0.jpg;code exact;bat A tab.csv;11;A08;;
+A;0;A09;A09;Amphithéâtre 09;resources/images des batiments/Batiment A/Etage 0.jpg;code exact;bat A tab.csv;12;A09;;
+A;0;A09-regie;09;Régie de l’amphithéâtre 09;resources/images des batiments/Batiment A/Etage 0.jpg;aucune fiche associée;;;;;"Zone distincte de A09 ; ne pas réutiliser sa fiche par ressemblance de code."
+A;0;A015;015;Hall 015;resources/images des batiments/Batiment A/Etage 0.jpg;aucune fiche associée;;;;;"Aucun code correspondant au même bâtiment et niveau dans le CSV ; pas d’alias supposé."
+A;1;A101;A101;;resources/images des batiments/Batiment A/Etage 1.jpg;code exact;bat A tab.csv;13;A101;;
+A;1;A102;A102;;resources/images des batiments/Batiment A/Etage 1.jpg;code exact;bat A tab.csv;14;A102;;
+A;1;A103;A103;;resources/images des batiments/Batiment A/Etage 1.jpg;code exact;bat A tab.csv;15;A103;;
+A;1;A104;A104;;resources/images des batiments/Batiment A/Etage 1.jpg;code exact;bat A tab.csv;16;A104;;
+A;1;A105;A105;;resources/images des batiments/Batiment A/Etage 1.jpg;code exact;bat A tab.csv;17;A105;;
+A;1;A106;A106;;resources/images des batiments/Batiment A/Etage 1.jpg;code exact;bat A tab.csv;18;A106;;
+A;1;A107;A107;;resources/images des batiments/Batiment A/Etage 1.jpg;code exact;bat A tab.csv;19;A107;;
+A;1;A108;A108;;resources/images des batiments/Batiment A/Etage 1.jpg;code exact;bat A tab.csv;20;A108;;
+A;1;A109;A109;;resources/images des batiments/Batiment A/Etage 1.jpg;code exact;bat A tab.csv;21;A109;;
+A;1;A110;A110;;resources/images des batiments/Batiment A/Etage 1.jpg;code exact;bat A tab.csv;22;A110;;
+A;1;A111;A111;;resources/images des batiments/Batiment A/Etage 1.jpg;code exact;bat A tab.csv;23;A111;;
+A;1;A112;A112;;resources/images des batiments/Batiment A/Etage 1.jpg;code exact;bat A tab.csv;24;A112;;
+A;2;A201;A201;;resources/images des batiments/Batiment A/Etage 2.jpg;code normalisé;bat A tab.csv;25;201;;"Préfixe bâtiment ajouté ; code numérique conservé."
+A;2;A202;A202;;resources/images des batiments/Batiment A/Etage 2.jpg;code normalisé;bat A tab.csv;26;202;;"Préfixe bâtiment ajouté ; code numérique conservé."
+A;2;A203;A203;;resources/images des batiments/Batiment A/Etage 2.jpg;code exact;bat A tab.csv;27;A203;;
+A;2;A204;A204;;resources/images des batiments/Batiment A/Etage 2.jpg;code normalisé;bat A tab.csv;28;204;;"Préfixe bâtiment ajouté ; code numérique conservé."
+A;2;A205;A205;;resources/images des batiments/Batiment A/Etage 2.jpg;code normalisé;bat A tab.csv;29;205;;"Préfixe bâtiment ajouté ; code numérique conservé."
+A;2;A206;A206;;resources/images des batiments/Batiment A/Etage 2.jpg;code normalisé;bat A tab.csv;30;206;;"Préfixe bâtiment ajouté ; code numérique conservé."
+A;2;A207;A207;;resources/images des batiments/Batiment A/Etage 2.jpg;code normalisé;bat A tab.csv;31;207;;"Préfixe bâtiment ajouté ; code numérique conservé."
+A;2;A208;A208;;resources/images des batiments/Batiment A/Etage 2.jpg;code normalisé;bat A tab.csv;32;208;;"Préfixe bâtiment ajouté ; code numérique conservé."
+A;2;A209;A209;;resources/images des batiments/Batiment A/Etage 2.jpg;code normalisé;bat A tab.csv;33;209 (209DV);;"Préfixe bâtiment ajouté ; code numérique conservé. Mention entre parenthèses conservée dans le code source."
+A;2;A210;A210;;resources/images des batiments/Batiment A/Etage 2.jpg;code normalisé;bat A tab.csv;34;210;;"Préfixe bâtiment ajouté ; code numérique conservé."
+A;2;A211;A211;;resources/images des batiments/Batiment A/Etage 2.jpg;code normalisé;bat A tab.csv;35;211;;"Préfixe bâtiment ajouté ; code numérique conservé."
+A;2;A212;A212;;resources/images des batiments/Batiment A/Etage 2.jpg;code normalisé;bat A tab.csv;36;212;;"Préfixe bâtiment ajouté ; code numérique conservé."
+A;3;A301;A301;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;38;A301;;
+A;3;A302;A302;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;39;A302;;
+A;3;A303;A303;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;40;A303;;
+A;3;A304;A304;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;41;A304;;
+A;3;A305;A305;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;42;A305;;
+A;3;A306;A306;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;43;A306;;
+A;3;A307;A307;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;44;A307;;
+A;3;A308;A308;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;45;A308;;
+A;3;A309;A309;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;46;A309;;
+A;3;A310;A310;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;47;A310;;
+A;3;A311;A311;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;48;A311;;
+A;3;A312;A312;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;49;A312;;
+A;3;A313;A313;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;50;A313;;
+A;3;A314;A314;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;51;A314;;
+A;3;A315;A315;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;52;A315;;
+A;3;A316;A316;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;53;A316;;
+A;3;A317;A317;;resources/images des batiments/Batiment A/Etage 4.jpg;code exact;bat A tab.csv;54;A317;;
+A;3;A318;A318;;resources/images des batiments/Batiment A/Etage 4.jpg;aucune fiche associée;;;;;"Aucun code correspondant au même bâtiment et niveau dans le CSV ; pas d’alias supposé."
+C;0;C01;C01;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;0;C04;04;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;0;C05;05;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;0;C06;06;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;0;C07;07;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;0;C08;08;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;0;C09;09;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;0;C10;10;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;0;C11;11;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;0;C12;12;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;0;C13;13;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;0;C14;14;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;0;C15;15;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;0;C16;16;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;0;C17;17;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;0;C19;19;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;0;C20;20;;resources/images des batiments/Batiment C/Etage 0.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;1;C103;C103;;resources/images des batiments/Batiment C/Etage 1.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;1;C104;C104;;resources/images des batiments/Batiment C/Etage 1.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;1;C105;C105;;resources/images des batiments/Batiment C/Etage 1.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;1;C106;106;;resources/images des batiments/Batiment C/Etage 1.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;1;C107;107;;resources/images des batiments/Batiment C/Etage 1.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;1;C108;108;;resources/images des batiments/Batiment C/Etage 1.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;1;C109;109;;resources/images des batiments/Batiment C/Etage 1.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;1;C110;110;;resources/images des batiments/Batiment C/Etage 1.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;2;C201;201;;resources/images des batiments/Batiment C/Etage 2.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;2;C202;202;;resources/images des batiments/Batiment C/Etage 2.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;2;C203;C203;;resources/images des batiments/Batiment C/Etage 2.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;2;C204;C204;;resources/images des batiments/Batiment C/Etage 2.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;2;C205;C205;;resources/images des batiments/Batiment C/Etage 2.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;2;C206;206;;resources/images des batiments/Batiment C/Etage 2.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;2;C207;207;;resources/images des batiments/Batiment C/Etage 2.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;2;C208;208;;resources/images des batiments/Batiment C/Etage 2.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;2;C209;209;;resources/images des batiments/Batiment C/Etage 2.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;2;C210;210;;resources/images des batiments/Batiment C/Etage 2.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;3;C301;301;;resources/images des batiments/Batiment C/Etage 3.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;3;C302;302;;resources/images des batiments/Batiment C/Etage 3.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;3;C303;C303;;resources/images des batiments/Batiment C/Etage 3.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;3;C304;C304;;resources/images des batiments/Batiment C/Etage 3.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;3;C305;C305;;resources/images des batiments/Batiment C/Etage 3.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;3;C306;306;;resources/images des batiments/Batiment C/Etage 3.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;3;C307;307;;resources/images des batiments/Batiment C/Etage 3.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;3;C308;308;;resources/images des batiments/Batiment C/Etage 3.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;3;C309;309;;resources/images des batiments/Batiment C/Etage 3.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+C;3;C310;310;;resources/images des batiments/Batiment C/Etage 3.jpg;plan seul (pas de CSV);;;;;"Code issu de la carte et du plan photo de référence ; dimensions non reportées à cette étape."
+D;0;D041;041;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;23;D041;Non utilisable (calculé - bureau perso);
+D;0;D039;039;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;24;D039;Non utilisable (calculé - bureau perso);
+D;0;D037;037;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;25;D037;Non utilisable (calculé - bureau perso);
+D;0;D037-1;037-1;;resources/images des batiments/Batiment D/Etage 0.jpg;aucune fiche associée;;;;;"Zone distincte de D037 ; ne pas réutiliser sa fiche par ressemblance de code."
+D;0;D035;035;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;26;D035;Non utilisable (calculé - bureau perso);
+D;0;D033;033;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;27;D033;Non utilisable (calculé - bureau perso);
+D;0;D038-1;038-1;;resources/images des batiments/Batiment D/Etage 0.jpg;aucune fiche associée;;;;;"Aucun code correspondant au même bâtiment et niveau dans le CSV ; pas d’alias supposé."
+D;0;D038;038;;resources/images des batiments/Batiment D/Etage 0.jpg;aucune fiche associée;;;;;"Aucun code correspondant au même bâtiment et niveau dans le CSV ; pas d’alias supposé."
+D;0;D036;036;;resources/images des batiments/Batiment D/Etage 0.jpg;aucune fiche associée;;;;;"Aucun code correspondant au même bâtiment et niveau dans le CSV ; pas d’alias supposé."
+D;0;D034;034;;resources/images des batiments/Batiment D/Etage 0.jpg;aucune fiche associée;;;;;"Aucun code correspondant au même bâtiment et niveau dans le CSV ; pas d’alias supposé."
+D;0;D032;032;;resources/images des batiments/Batiment D/Etage 0.jpg;aucune fiche associée;;;;;"Aucun code correspondant au même bâtiment et niveau dans le CSV ; pas d’alias supposé."
+D;0;D052;052;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;17;D052;Non utilisable (calculé - bureau perso);
+D;0;D058;058;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;18;D058;Non utilisable (calculé - bureau perso);
+D;0;D062;062;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;20;D062;Non utilisable (calculé - bureau perso);
+D;0;D068;068;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;21;D068;Non utilisable (calculé - bureau perso);
+D;0;D050;050;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;16;D050;Exploitable;
+D;0;D060;060;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;19;D060;Exploitable;
+D;0;D070;070;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;22;D070;Exploitable;
+D;0;D055;055;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;7;D055;Non utilisable (calculé - bureau perso);
+D;0;D057;057;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;8;D057;Non utilisable (calculé - bureau perso);
+D;0;D059;059;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;9;D059;Non utilisable (calculé - bureau perso);
+D;0;D061;061;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;10;D061;Non utilisable (calculé - bureau perso);
+D;0;D063;063;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;11;D063;Non utilisable (calculé - bureau perso);
+D;0;D065;065;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;12;D065;Non utilisable (calculé - bureau perso);
+D;0;D067;067;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;13;D067;Non utilisable (calculé - bureau perso);
+D;0;D069;069;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;14;D069;Non utilisable (calculé - bureau perso);
+D;0;D071;071;;resources/images des batiments/Batiment D/Etage 0.jpg;code exact;bat D tab.csv;15;D071;Non utilisable (calculé - bureau perso);
+D;0;DCurium;Curium;;resources/images des batiments/Batiment D/Etage 0.jpg;aucune fiche associée;;;;;"Aucun code correspondant au même bâtiment et niveau dans le CSV ; pas d’alias supposé."
+D;1;D143;143;;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;36;D143;Non utilisable (calculé - bureau perso);
+D;1;D141;141;;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;35;D141;Non utilisable (calculé - bureau perso);
+D;1;D139;139;;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;34;D139;Non utilisable (calculé - bureau perso);
+D;1;D137;137;;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;33;D137;Non utilisable (calculé - bureau perso);
+D;1;D135;135;;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;32;D135;Non utilisable (calculé - bureau perso);
+D;1;D133;133;;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;31;D133;Non utilisable (calculé - bureau perso);
+D;1;D131;131;;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;30;D131;Non utilisable (calculé - bureau perso);
+D;1;D165;165;;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;37;D165;Exploitable;
+D;1;D163;163;;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;38;D163;Non utilisable (calculé - bureau perso);
+D;1;D159;159;;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;39;D159;Non utilisable (calculé - bureau perso);
+D;1;D151;Foyer;Foyer;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;40;D151;Exploitable;
+D;1;D183;183;;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;41;D183;Non utilisable (calculé - bureau perso);
+D;1;D181;181;;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;42;D181;Non utilisable (calculé - bureau perso);
+D;1;D177;177;;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;43;D177;Non utilisable (calculé - bureau perso);
+D;1;D175;175;;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;44;D175;Non utilisable (calculé - bureau perso);
+D;1;D171;Fab Lab;Fab Lab 171;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;45;D171;Exploitable;
+D;1;D173;173;;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;46;D173;Exploitable;
+D;1;D101;Epsilon Lab;Epsilon Lab;resources/images des batiments/Batiment D/Etage 1.jpg;code exact;bat D tab.csv;29;D101;Exploitable;
+D;2;D239;239;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;65;D239;Non utilisable (calculé - bureau perso);
+D;2;D237;237;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;64;D237;Non utilisable (calculé - bureau perso);
+D;2;D235;235;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;63;D235;Non utilisable (calculé - bureau perso);
+D;2;D233;233;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;62;D233;Non utilisable (calculé - bureau perso);
+D;2;D231;231;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;61;D231;Non utilisable (calculé - bureau perso);
+D;2;D201;201;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;47;D201;Non utilisable (calculé - bureau perso);
+D;2;D203;203;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;48;D203;Non utilisable (calculé - bureau perso);
+D;2;D205;205;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;49;D205;Non utilisable (calculé - bureau perso);
+D;2;D207;207;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;50;D207;Non utilisable (calculé - bureau perso);
+D;2;D209;209;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;51;D209;Non utilisable (calculé - bureau perso);
+D;2;D211;211;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;52;D211;Non utilisable (calculé - bureau perso);
+D;2;D213;213;;resources/images des batiments/Batiment D/Etage 2.jpg;aucune fiche associée;;;;;"Aucun code correspondant au même bâtiment et niveau dans le CSV ; pas d’alias supposé."
+D;2;D215;215;;resources/images des batiments/Batiment D/Etage 2.jpg;aucune fiche associée;;;;;"Aucun code correspondant au même bâtiment et niveau dans le CSV ; pas d’alias supposé."
+D;2;D217;217;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;59;D217;Non utilisable (calculé - bureau perso);
+D;2;D206;206;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;53;D206;Non utilisable (calculé - bureau perso);
+D;2;D208;208;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;54;D208;Non utilisable (calculé - bureau perso);
+D;2;D210;210;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;55;D210;Non utilisable (calculé - bureau perso);
+D;2;D212;212;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;56;D212;Non utilisable (calculé - bureau perso);
+D;2;D214;214;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;57;D214;Non utilisable (calculé - bureau perso);
+D;2;D216;216;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;58;D216;Non utilisable (calculé - bureau perso);
+D;2;D267;D267;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;85;D267;Exploitable;
+D;2;D285;285;;resources/images des batiments/Batiment D/Etage 2.jpg;aucune fiche associée;;;;;"Aucun code correspondant au même bâtiment et niveau dans le CSV ; pas d’alias supposé."
+D;2;D263;263;;resources/images des batiments/Batiment D/Etage 2.jpg;aucune fiche associée;;;;;"Aucun code correspondant au même bâtiment et niveau dans le CSV ; pas d’alias supposé."
+D;2;D261;261;;resources/images des batiments/Batiment D/Etage 2.jpg;aucune fiche associée;;;;;"Aucun code correspondant au même bâtiment et niveau dans le CSV ; pas d’alias supposé."
+D;2;D289;289;;resources/images des batiments/Batiment D/Etage 2.jpg;aucune fiche associée;;;;;"Aucun code correspondant au même bâtiment et niveau dans le CSV ; pas d’alias supposé."
+D;2;D283;283;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;87;D283;Exploitable;
+D;2;D251;251;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;69;D251;Non utilisable (calculé - bureau perso);
+D;2;D253;253;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;70;D253;Non utilisable (calculé - bureau perso);
+D;2;D255;255;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;71;D255;Non utilisable (calculé - bureau perso);
+D;2;D257;257;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;72;D257;Non utilisable (calculé - bureau perso);
+D;2;D259;259;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;73;D259;Non utilisable (calculé - bureau perso);
+D;2;D271;271;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;74;D271;Non utilisable (calculé - bureau perso);
+D;2;D273;273;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;75;D273;Non utilisable (calculé - bureau perso);
+D;2;D275;275;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;76;D275;Non utilisable (calculé - bureau perso);
+D;2;D277;277;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;77;D277;Non utilisable (calculé - bureau perso);
+D;2;D279;279;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;78;D279;Non utilisable (calculé - bureau perso);
+D;2;D281;281;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;79;D281;Non utilisable (calculé - bureau perso);
+D;2;D291;291;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;80;D291;Non utilisable (calculé - bureau perso);
+D;2;D293;293;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;81;D293;Non utilisable (calculé - bureau perso);
+D;2;D295;295;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;82;D295;Non utilisable (calculé - bureau perso);
+D;2;D297;297;;resources/images des batiments/Batiment D/Etage 2.jpg;code exact;bat D tab.csv;83;D297;Exploitable;
+D;3;D341;341;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;115;D341;Non utilisable (calculé - bureau perso);
+D;3;D339;339;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;114;D339;Non utilisable (calculé - bureau perso);
+D;3;D337;337;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;113;D337;Non utilisable (calculé - bureau perso);
+D;3;D335;335;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;112;D335;Non utilisable (calculé - bureau perso);
+D;3;D333;333;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;111;D333;Non utilisable (calculé - bureau perso);
+D;3;D331;331;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;110;D331;Exploitable;
+D;3;D301;301;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;134;D301;Non utilisable (calculé - bureau perso);
+D;3;D303;303;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;135;D303;Non utilisable (calculé - bureau perso);
+D;3;D305;305;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;136;D305;Non utilisable (calculé - bureau perso);
+D;3;D307;307;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;137;D307;Non utilisable (calculé - bureau perso);
+D;3;D309;309;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;138;D309;Non utilisable (calculé - bureau perso);
+D;3;D311;311;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;139;D311;Non utilisable (calculé - bureau perso);
+D;3;D313;313;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;140;D313;Non utilisable (calculé - bureau perso);
+D;3;D315;315;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;141;D315;Non utilisable (calculé - bureau perso);
+D;3;D317;317;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;142;D317;Non utilisable (calculé - bureau perso);
+D;3;D304;304;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;143;D304;Non utilisable (calculé - bureau perso);
+D;3;D306;306;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;144;D306;Non utilisable (calculé - bureau perso);
+D;3;D308;308;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;145;D308;Non utilisable (calculé - bureau perso);
+D;3;D310;310;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;146;D310;Non utilisable (calculé - bureau perso);
+D;3;D312;312;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;147;D312;Non utilisable (calculé - bureau perso);
+D;3;D314;314;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;148;D314;Non utilisable (calculé - bureau perso);
+D;3;D316;316;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;149;D316;Non utilisable (calculé - bureau perso);
+D;3;D350;350;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;116;D350;Non utilisable (calculé - bureau perso);
+D;3;D352;352;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;117;D352;Exploitable;
+D;3;D354;354;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;118;D354;Non utilisable (calculé - bureau perso);
+D;3;D356;356;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;119;D356;Non utilisable (calculé - bureau perso);
+D;3;D358;358;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;120;D358;Non utilisable (calculé - bureau perso);
+D;3;D360;360;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;121;D360;Non utilisable (calculé - bureau perso);
+D;3;D362;362;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;122;D362;Exploitable;
+D;3;D364;364;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;123;D364;Exploitable;
+D;3;D366;366;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;124;D366;Non utilisable (calculé - bureau perso);
+D;3;D368;368;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;125;D368;Non utilisable (calculé - bureau perso);
+D;3;D370;370;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;126;D370;Non utilisable (calculé - bureau perso);
+D;3;D372;372;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;127;D372;Non utilisable (calculé - bureau perso);
+D;3;D374;374;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;128;D374;Exploitable;
+D;3;D376;376;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;129;D376;Exploitable;
+D;3;D353;353;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;91;D353;Non utilisable (calculé - bureau perso);
+D;3;D355;355;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;92;D355;Non utilisable (calculé - bureau perso);
+D;3;D357;357;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;93;D357;Non utilisable (calculé - bureau perso);
+D;3;D367;367;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;94;D367;Exploitable;
+D;3;D369;369;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;95;D369;Exploitable;
+D;3;D375;375;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;96;D375;Non utilisable (calculé - bureau perso);
+D;3;D377;377;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;97;D377;Non utilisable (calculé - bureau perso);
+D;3;D379;379;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;98;D379;Non exploitable;Raccordé par code, mais le CSV exclut explicitement ce local du calcul.
+D;3;D380;380;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;99;D380;Non utilisable (calculé - bureau perso);
+D;3;D381;381;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;100;D381;Non utilisable (calculé - bureau perso);
+D;3;D382;382;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;101;D382;Non utilisable (calculé - bureau perso);
+D;3;D383;383;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;102;D383;Non utilisable (calculé - bureau perso);
+D;3;D384;384;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;103;D384;Exploitable;
+D;3;D385;385;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;104;D385;Non utilisable (calculé - bureau perso);
+D;3;D386;386;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;105;D386;Non utilisable (calculé - bureau perso);
+D;3;D387;387;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;106;D387;Non utilisable (calculé - bureau perso);
+D;3;D388;388;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;107;D388;Non utilisable (calculé - bureau perso);
+D;3;D389;389;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;108;D389;Non utilisable (calculé - bureau perso);
+D;3;D390;390;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;109;D390;Non utilisable (calculé - bureau perso);
+D;3;D391;391;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;130;D391;Non utilisable (calculé - bureau perso);
+D;3;D392;392;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;131;D392;Non utilisable (calculé - bureau perso);
+D;3;D393;393;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;132;D393;Non utilisable (calculé - bureau perso);
+D;3;D394;394;;resources/images des batiments/Batiment D/Etage 3.jpg;code exact;bat D tab.csv;133;D394;Non utilisable (calculé - bureau perso);

@@ -1,0 +1,65 @@
+﻿batiment;niveau;id_carte;cote_plan;statut;longueur_indicative_m;plan_photo_reference;note
+C;0;C13;côté D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;0;C14;côté D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;0;C15;côté D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;0;C16;côté D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;1;C106;côté D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 1.jpg;
+C;1;C107;côté D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 1.jpg;
+C;1;C108;côté D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 1.jpg;
+C;1;C109;côté D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 1.jpg;
+C;1;C110;côté D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 1.jpg;
+C;2;C201;côté D;contact extérieur repéré;9.0;resources/images des batiments/Batiment C/Etage 2.jpg;"Longueur indicative sur photographie rectifiée, arrondie à 0,5 m ; pas un relevé coté."
+C;2;C206;côté D;contact extérieur repéré;7.5;resources/images des batiments/Batiment C/Etage 2.jpg;"Longueur indicative sur photographie rectifiée, arrondie à 0,5 m ; pas un relevé coté."
+C;2;C207;côté D;contact extérieur repéré;3.5;resources/images des batiments/Batiment C/Etage 2.jpg;"Longueur indicative sur photographie rectifiée, arrondie à 0,5 m ; pas un relevé coté."
+C;2;C208;côté D;contact extérieur repéré;3.5;resources/images des batiments/Batiment C/Etage 2.jpg;"Longueur indicative sur photographie rectifiée, arrondie à 0,5 m ; pas un relevé coté."
+C;2;C209;côté D;contact extérieur repéré;3.5;resources/images des batiments/Batiment C/Etage 2.jpg;"Longueur indicative sur photographie rectifiée, arrondie à 0,5 m ; pas un relevé coté."
+C;2;C210;côté D;contact extérieur repéré;3.5;resources/images des batiments/Batiment C/Etage 2.jpg;"Longueur indicative sur photographie rectifiée, arrondie à 0,5 m ; pas un relevé coté."
+C;3;C301;côté D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 3.jpg;
+C;3;C306;côté D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 3.jpg;
+C;3;C307;côté D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 3.jpg;
+C;3;C308;côté D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 3.jpg;
+C;3;C309;côté D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 3.jpg;
+C;3;C310;côté D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 3.jpg;
+C;0;C06;opposé à D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;0;C07;opposé à D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;0;C08;opposé à D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;0;C09;opposé à D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;0;C10;opposé à D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;0;C11;opposé à D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;0;C12;opposé à D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;1;C103;opposé à D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 1.jpg;
+C;1;C104;opposé à D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 1.jpg;
+C;1;C105;opposé à D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 1.jpg;
+C;2;C202;opposé à D;contact extérieur repéré;8.5;resources/images des batiments/Batiment C/Etage 2.jpg;"Longueur indicative sur photographie rectifiée, arrondie à 0,5 m ; pas un relevé coté."
+C;2;C203;opposé à D;contact extérieur repéré;10.5;resources/images des batiments/Batiment C/Etage 2.jpg;"Longueur indicative sur photographie rectifiée, arrondie à 0,5 m ; pas un relevé coté."
+C;2;C204;opposé à D;contact extérieur repéré;8.0;resources/images des batiments/Batiment C/Etage 2.jpg;"Longueur indicative sur photographie rectifiée, arrondie à 0,5 m ; pas un relevé coté."
+C;2;C205;opposé à D;contact extérieur repéré;11.0;resources/images des batiments/Batiment C/Etage 2.jpg;"Longueur indicative sur photographie rectifiée, arrondie à 0,5 m ; pas un relevé coté."
+C;3;C302;opposé à D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 3.jpg;
+C;3;C303;opposé à D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 3.jpg;
+C;3;C304;opposé à D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 3.jpg;
+C;3;C305;opposé à D;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 3.jpg;
+C;0;C01;pignon gauche;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;0;C04;pignon gauche;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;0;C05;pignon gauche;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;0;C06;pignon gauche;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;2;C201;pignon gauche;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 2.jpg;
+C;2;C202;pignon gauche;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 2.jpg;
+C;3;C301;pignon gauche;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 3.jpg;
+C;3;C302;pignon gauche;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 3.jpg;
+C;0;C12;pignon droit;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;0;C13;pignon droit;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 0.jpg;
+C;1;C105;pignon droit;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 1.jpg;
+C;1;C106;pignon droit;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 1.jpg;
+C;2;C205;pignon droit;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 2.jpg;
+C;2;C206;pignon droit;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 2.jpg;
+C;3;C305;pignon droit;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 3.jpg;
+C;3;C306;pignon droit;contact extérieur repéré;;resources/images des batiments/Batiment C/Etage 3.jpg;
+C;0;C01;côté D;contact à vérifier;;resources/images des batiments/Batiment C/Etage 0.jpg;Bande Vide interposée sur le plan RDC.
+C;0;C17;côté D;contact à vérifier;;resources/images des batiments/Batiment C/Etage 0.jpg;Bande Vide interposée sur le plan RDC.
+C;0;C19;;aucun contact visible sur le plan horizontal;;resources/images des batiments/Batiment C/Etage 0.jpg;Ne pas convertir en surface extérieure nulle confirmée.
+C;0;C20;;aucun contact visible sur le plan horizontal;;resources/images des batiments/Batiment C/Etage 0.jpg;Ne pas convertir en surface extérieure nulle confirmée.
+A;0;A01;grand côté extérieur;annotation de vitrage;;resources/images des batiments/Batiment A/Etage 0.jpg;"Mention 100% vitré ; vérifier le périmètre avant quantification."
+A;0;A01;extrémité extérieure du bloc A01/A02;annotation de vitrage;;resources/images des batiments/Batiment A/Etage 0.jpg;"Mention 50% vitré pour le côté du bloc ; pas de répartition chiffrée entre zones."
+A;0;A02;extrémité extérieure du bloc A01/A02;annotation de vitrage;;resources/images des batiments/Batiment A/Etage 0.jpg;"Mention 50% vitré pour le côté du bloc ; pas de répartition chiffrée entre zones."
+D;2;D213;côté extérieur de l’aile bureaux;annotation de vitrage;;resources/images des batiments/Batiment D/Etage 2.jpg;Mention 50% vitré sur la bande, pas une surface mesurée pour le local.
+D;2;D215;côté extérieur de l’aile bureaux;annotation de vitrage;;resources/images des batiments/Batiment D/Etage 2.jpg;Mention 50% vitré sur la bande, pas une surface mesurée pour le local.
