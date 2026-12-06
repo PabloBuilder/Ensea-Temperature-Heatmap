@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react'
-import { ArrowDownRight, ArrowRight, Building2, ChevronRight, Compass, FlaskConical, Layers, Map, MapPin, Minus, Plus, RotateCcw, SlidersHorizontal, Snowflake, Sun } from 'lucide-react'
-import { FloorPlan } from './FloorPlan'
-import { bands, buildings, demoFloor, demoRooms, rateRooms, recommend, sameFloor, scenario } from './model'
+import { ArrowRight, Building2, ChevronRight, Compass, FlaskConical, Layers, Map, MapPin, Minus, Plus, RotateCcw, SlidersHorizontal, Snowflake, Sun } from 'lucide-react'
+import { FloorPlan, getFloorDrawing } from './FloorPlan'
+import { WeatherPanel } from './WeatherPanel'
+import { thermalGradient, buildings, demoFloor, demoRooms, rateRooms, recommend, sameFloor, scenario } from './model'
 import type { Direction, FloorRef, RoomRating } from './model'
 
 export default function App() {
@@ -14,7 +15,9 @@ export default function App() {
   const viewport = useRef<HTMLDivElement>(null)
   const activeBuilding = buildings.find(({ id }) => id === floor.buildingId)!
   const ratings = rateRooms(demoRooms, equipment, scenario)
-  const hasPlan = sameFloor(floor, demoFloor)
+  const drawing = getFloorDrawing(floor)
+  const hasThermalData = sameFloor(floor, demoFloor)
+  const selectedZone = drawing?.rooms.find(({ id }) => id === selectedRoom)
   const results = direction ? recommend(ratings, direction, scenario) : null
 
   function openFloor(next: FloorRef, room?: string) {
@@ -48,11 +51,11 @@ export default function App() {
     if (!entries.length) return null
     return (
       <div className="result-group">
-        <p>{optimal ? 'Priorité équipement' : `${entries[0].band.label}${entries.length > 1 ? ' · ex æquo' : ''}`}</p>
+        <p>{optimal ? 'Priorité équipement' : entries.length > 1 ? 'Écart faible · ex æquo' : 'Meilleur résultat hors équipements'}</p>
         <div className="result-buttons">
-          {entries.map(({ room, band }) => (
+          {entries.map(({ room, fill }) => (
             <button type="button" key={room.id} onClick={() => locate(room.id)} aria-label={`Repérer ${room.id} sur le plan`}>
-              <span className="swatch" style={{ background: band.fill }} />{room.id}<ArrowRight size={13} />
+              <span className="swatch" style={{ background: fill }} />{room.id}<ArrowRight size={13} />
             </button>
           ))}
         </div>
@@ -82,7 +85,7 @@ export default function App() {
           <div className="coverage" aria-label="Périmètre et couverture du prototype">
             <div><strong>{buildings.length}</strong><span>Bâtiments</span></div>
             <div><strong>{buildings.reduce((sum, building) => sum + building.levels.length, 0)}</strong><span>Niveaux prévus</span></div>
-            <div><strong>1</strong><span>Plan de démo</span></div>
+            <div><strong>{buildings.reduce((sum, { id, levels }) => sum + levels.filter((level) => getFloorDrawing({ buildingId: id, level })).length, 0)}</strong><span>Plans disponibles</span></div>
           </div>
         </section>
 
@@ -91,16 +94,16 @@ export default function App() {
             <h2 id="explore-title"><Layers size={18} aria-hidden="true" /> Explorer le campus</h2>
             <p className="support">Choisissez un bâtiment puis un niveau.</p>
             <div className="building-list" role="group" aria-label="Bâtiments">
-              {buildings.map(({ id }) => {
+              {buildings.map(({ id, levels }) => {
                 const selected = floor.buildingId === id
-                const preview = demoFloor.buildingId === id
-                const firstLevel = buildings.find((item) => item.id === id)!.levels[0]
+                const previewFloor = { buildingId: id, level: id === demoFloor.buildingId ? demoFloor.level : levels[0] }
+                const previewDrawing = getFloorDrawing(previewFloor)
                 return (
-                  <button className={`building ${selected ? 'selected' : ''}`} type="button" key={id} aria-pressed={selected} onClick={() => openFloor({ buildingId: id, level: preview ? demoFloor.level : firstLevel })}>
-                    <span className={`building-thumbnail ${preview ? 'has-preview' : ''}`}>
-                      {preview ? <FloorPlan ratings={ratings} compact /> : <Building2 size={19} strokeWidth={1.45} aria-hidden="true" />}
+                  <button className={`building ${selected ? 'selected' : ''}`} type="button" key={id} aria-pressed={selected} onClick={() => openFloor(previewFloor)}>
+                    <span className={`building-thumbnail ${previewDrawing ? 'has-preview' : ''}`}>
+                      {previewDrawing ? <FloorPlan floor={previewFloor} drawing={previewDrawing} ratings={sameFloor(previewFloor, demoFloor) ? ratings : []} compact /> : <Building2 size={19} strokeWidth={1.45} aria-hidden="true" />}
                     </span>
-                    <span className="building-text"><strong>Bâtiment {id}</strong><small>{preview ? `Aperçu · niveau ${demoFloor.level}` : 'Aucun plan disponible'}</small></span>
+                    <span className="building-text"><strong>Bâtiment {id}</strong><small>{previewDrawing ? `Aperçu · niveau ${previewFloor.level}` : 'Aucun plan disponible'}</small></span>
                     <ChevronRight className="building-arrow" size={16} aria-hidden="true" />
                   </button>
                 )
@@ -110,9 +113,9 @@ export default function App() {
               <p className="field-label" id="levels-label">Niveaux du bâtiment {activeBuilding.id}</p>
               <div className="level-buttons" role="group" aria-labelledby="levels-label">
                 {activeBuilding.levels.map((level) => {
-                  const available = sameFloor({ buildingId: activeBuilding.id, level }, demoFloor)
+                  const available = !!getFloorDrawing({ buildingId: activeBuilding.id, level })
                   const selected = floor.level === level
-                  return <button key={level} type="button" aria-pressed={selected} aria-label={`Niveau ${level}${available ? ', plan de démonstration' : ', plan non renseigné'}`} onClick={() => openFloor({ buildingId: activeBuilding.id, level })}>{level}{available && <span className="level-dot" aria-hidden="true" />}</button>
+                  return <button key={level} type="button" aria-pressed={selected} aria-label={`Niveau ${level}${available ? ', plan disponible' : ', plan non renseigné'}`} onClick={() => openFloor({ buildingId: activeBuilding.id, level })}>{level}{available && <span className="level-dot" aria-hidden="true" />}</button>
                 })}
               </div>
             </div>
@@ -124,20 +127,19 @@ export default function App() {
                 <div className="map-kicker"><Map size={14} aria-hidden="true" /> Plan thermique</div>
                 <h2 id="map-title" ref={mapHeading} tabIndex={-1}>Bâtiment {floor.buildingId}<span className="title-dot" aria-hidden="true">·</span><span className="title-level">Niveau {floor.level}</span></h2>
               </div>
-              <button type="button" className="equipment-toggle" role="switch" aria-checked={equipment} onClick={() => setEquipment(!equipment)} aria-describedby="mode-detail">
+              <button type="button" className="equipment-toggle" hidden={!hasThermalData} role="switch" aria-checked={equipment} onClick={() => setEquipment(!equipment)} aria-describedby="mode-detail">
                 <SlidersHorizontal size={15} aria-hidden="true" /> Avec équipements <span className="switch-track" aria-hidden="true" />
               </button>
             </div>
-            <p className="mode-detail" id="mode-detail">{equipment ? 'Scénario fictif : climatisation en fonctionnement.' : 'Classement hors effet du chauffage et de la climatisation.'}</p>
+            <p className="mode-detail" id="mode-detail">{!hasThermalData ? (drawing ? 'Aucune donnée thermique pour ce niveau.' : 'Aucun plan disponible pour ce niveau.') : equipment ? 'Scénario fictif : climatisation en fonctionnement.' : 'Classement hors effet du chauffage et de la climatisation.'}</p>
 
-            <div className={`map-frame ${hasPlan ? '' : 'map-frame-empty'}`}>
-              {hasPlan ? <>
-                <div className="map-tag"><span /> {selectedRoom ? `Salle repérée : ${selectedRoom}` : `${ratings.length} salles fictives`}</div>
-                <div className="north-mark" aria-hidden="true"><b>N</b><svg viewBox="0 0 26 30" width="23" height="28"><path d="M13 2 23 26 13 20 3 26Z" fill="#f9faf5" stroke="#346059" strokeWidth="1.4" /><path d="M13 2v18L3 26Z" fill="#346059" /></svg></div>
-                <div className="plan-viewport" ref={viewport} aria-label="Zone du plan" tabIndex={zoom > 1 ? 0 : undefined}>
-                  <div className="plan-stage" style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%` }}><FloorPlan ratings={ratings} selectedRoom={selectedRoom} /></div>
+            <div className={`map-frame ${drawing ? '' : 'map-frame-empty'}`}>
+              {drawing ? <>
+                <div className="map-tag" role="status"><span /> {selectedZone ? `Sélection : ${selectedZone.name ?? selectedZone.id}` : `${drawing.rooms.length} zones · plan schématique`}</div>
+                
+                <div className={zoom > 1 ? 'plan-viewport is-zoomed' : 'plan-viewport'} ref={viewport} aria-label="Zone du plan" tabIndex={zoom > 1 ? 0 : undefined}>
+                  <div className={floor.buildingId === 'D' ? 'plan-stage plan-stage-d' : 'plan-stage'} style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%` }}><FloorPlan floor={floor} drawing={drawing} ratings={hasThermalData ? ratings : []} selectedRoom={selectedRoom} onSelectRoom={(id) => setSelectedRoom((current) => current === id ? undefined : id)} /></div>
                 </div>
-                <div className="plan-note">Schématique · non à l’échelle</div>
                 <div className="zoom-controls" role="group" aria-label="Zoom du plan">
                   <button type="button" aria-label="Zoomer" title="Zoomer" disabled={zoom >= 2} onClick={() => changeZoom(zoom + .25)}><Plus size={16} /></button>
                   <button type="button" aria-label="Dézoomer" title="Dézoomer" disabled={zoom <= 1} onClick={() => changeZoom(zoom - .25)}><Minus size={16} /></button>
@@ -146,23 +148,25 @@ export default function App() {
               </> : <div className="empty-state">
                 <span className="empty-icon"><Map size={25} strokeWidth={1.55} aria-hidden="true" /></span>
                 <h3>Plan non renseigné</h3>
-                <p>Ce niveau n’a pas encore de plan. Seul le niveau {demoFloor.level} du bâtiment {demoFloor.buildingId} est illustré dans la démonstration.</p>
-                <button type="button" onClick={() => locate()}>Voir le plan de démo <ArrowRight size={16} /></button>
+                <p>Ce niveau n’a pas encore de plan. Les niveaux 0 à 3 des bâtiments A, C et D sont disponibles.</p>
+                <button type="button" onClick={() => locate()}>Voir le plan du bâtiment A <ArrowRight size={16} /></button>
               </div>}
             </div>
 
-            <div className="legend" aria-label="Échelle thermique commune">
+            {!!drawing?.referenceSpaces?.length && <p className="reference-key">Espaces visibles, hors carte thermique</p>}
+             <div className="legend" hidden={!hasThermalData} aria-label="Échelle thermique commune">
               <div className="legend-label"><strong>Échelle thermique</strong><span>Classement relatif</span></div>
-              <ol className="legend-bands">
-                {bands.map(({ id, fill, label }) => <li key={id}><span style={{ background: fill }} /><span>{label}</span></li>)}
-              </ol>
+              <div className="legend-range">
+                <div className="legend-gradient" style={{ backgroundImage: thermalGradient }} aria-hidden="true" />
+                <div className="legend-endpoints"><span>Plus frais</span><span>Plus chaud</span></div>
+              </div>
             </div>
-            {hasPlan && equipment && <div className="optimal-note"><Snowflake size={15} aria-hidden="true" /> Flocon : salle prioritaire pour trouver du frais dans ce scénario.</div>}
+            {hasThermalData && equipment && <div className="optimal-note"><Snowflake size={15} aria-hidden="true" /> Flocon : salle prioritaire dans ce scénario. La couleur reste celle du classement sans équipement.</div>}
           </section>
 
           <section className="panel finder" aria-labelledby="find-title">
             <h2 id="find-title"><Compass size={18} aria-hidden="true" /> Trouver une salle</h2>
-            <p className="support">Comparez les salles du plan de démo.</p>
+            <p className="support">Comparez les salles de l’étage 1 avec les données fictives.</p>
             <div className="find-buttons" role="group" aria-label="Confort recherché">
               <button type="button" className="find-cool" aria-pressed={direction === 'cool'} onClick={() => { setDirection(direction === 'cool' ? null : 'cool'); setSelectedRoom(undefined) }}><Snowflake size={16} aria-hidden="true" /> Du frais</button>
               <button type="button" className="find-warm" aria-pressed={direction === 'warm'} onClick={() => { setDirection(direction === 'warm' ? null : 'warm'); setSelectedRoom(undefined) }}><Sun size={16} aria-hidden="true" /> Du chaud</button>
@@ -179,9 +183,9 @@ export default function App() {
           </section>
         </div>
 
+        <WeatherPanel />
         <footer className="footer">
           <p><FlaskConical size={16} aria-hidden="true" /><span><strong>Données fictives.</strong> Ni mesure de température, ni classement validé.</span></p>
-          <span className="footer-weather"><ArrowDownRight size={14} aria-hidden="true" /> Pas de météo en direct</span>
         </footer>
       </main>
     </>

@@ -1,21 +1,110 @@
 {
   "buildings": [
-    { "id": "A", "levels": [1, 2, 3, 4] },
-    { "id": "B", "levels": [1, 2, 3, 4] },
-    { "id": "D", "levels": [1, 2, 3, 4] }
+    {
+      "id": "A",
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "C",
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": "D",
+      "levels": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
   ],
-  "floor": { "buildingId": "A", "level": 1 },
+  "floor": {
+    "buildingId": "A",
+    "level": 1
+  },
   "scenario": "cooling",
   "rooms": [
-    { "id": "A101", "band": "very-cool", "cooling": false, "heating": true },
-    { "id": "A102", "band": "cool", "cooling": true, "heating": true },
-    { "id": "A103", "band": "neutral", "cooling": false, "heating": true },
-    { "id": "A104", "band": "warm", "cooling": false, "heating": true },
-    { "id": "A105", "band": "very-warm", "cooling": false, "heating": true },
-    { "id": "A106", "band": "cool", "cooling": false, "heating": true },
-    { "id": "A107", "band": "neutral", "cooling": false, "heating": true },
-    { "id": "A108", "band": "warm", "cooling": true, "heating": true },
-    { "id": "A109", "band": "very-warm", "cooling": false, "heating": true },
-    { "id": "A110", "band": "warm", "cooling": false, "heating": true }
+    {
+      "id": "A101",
+      "score": 43,
+      "cooling": false,
+      "heating": true
+    },
+    {
+      "id": "A102",
+      "score": 44,
+      "cooling": true,
+      "heating": true
+    },
+    {
+      "id": "A103",
+      "score": 49,
+      "cooling": false,
+      "heating": true
+    },
+    {
+      "id": "A104",
+      "score": 54,
+      "cooling": false,
+      "heating": true
+    },
+    {
+      "id": "A105",
+      "score": 58,
+      "cooling": false,
+      "heating": true
+    },
+    {
+      "id": "A106",
+      "score": 46,
+      "cooling": false,
+      "heating": true
+    },
+    {
+      "id": "A107",
+      "score": 50,
+      "cooling": false,
+      "heating": true
+    },
+    {
+      "id": "A108",
+      "score": 53,
+      "cooling": true,
+      "heating": true
+    },
+    {
+      "id": "A109",
+      "score": 57,
+      "cooling": false,
+      "heating": true
+    },
+    {
+      "id": "A110",
+      "score": 55,
+      "cooling": false,
+      "heating": true
+    },
+    {
+      "id": "A111",
+      "score": 51,
+      "cooling": false,
+      "heating": true
+    },
+    {
+      "id": "A112",
+      "score": 52,
+      "cooling": false,
+      "heating": true
+    }
   ]
 }
