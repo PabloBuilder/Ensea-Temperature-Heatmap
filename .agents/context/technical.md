@@ -1,10 +1,10 @@
 # Technical architecture decisions
 
-Intent: React, TypeScript, Vite, CSS, Vitest, SVG, CSV, JSON, Open-Meteo, SunCalc, fallback, hébergement gratuit. Sources below describe a local implementation; no production deployment verified.
+Intent: React, TypeScript, Vite, CSS, Vitest, SVG, CSV, JSON, Open-Meteo, SunCalc, fallback, hébergement gratuit. Sources below describe the implementation. A public Pages build was observed; production identity and email configuration were not verified.
 
 ## Stack and runtime owners
 
-- [`package.json`](../../package.json) and [`vite.config.ts`](../../vite.config.ts): client-side React + TypeScript + Vite, CSS, relative build base and Vitest. Use `npm run dev`, `npm run build`, `npm test`. The map and finder need no application server or database. Optional synchronization uses Supabase with a public key; the GitHub Pages workflow and SMTP setup require configuration. No public deployment or physical-device check is implied.
+- [`package.json`](../../package.json) and [`vite.config.ts`](../../vite.config.ts): client-side React + TypeScript + Vite, CSS, relative build base and Vitest. Use `npm run dev`, `npm run build`, `npm test`. The map and finder need no application server or database. Optional synchronization uses Supabase with a public key; the GitHub Pages workflow and SMTP setup require configuration. See [delivery and profile boundaries](webapp.md#delivery).
 - [`App.tsx`](../../src/App.tsx) orchestrates the map and views; [webapp context](webapp.md) routes interaction, finder and Expert features. [`thermal-simulation.ts`](../../src/thermal-simulation.ts) is the browser model/weather normalization; [`use-thermal-simulation.ts`](../../src/use-thermal-simulation.ts) owns the hourly request lifecycle. [`simulate-5r1c.py`](../../scripts/simulate-5r1c.py) is the independent offline calculation/reference tooling; it is not called by the browser.
 
 ## Plans: photos to schematic SVG

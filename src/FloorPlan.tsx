@@ -53,13 +53,14 @@ export function FloorPlan({ floor, drawing, ratings, compact = false, selectedRo
 }) {
   const byId = new Map(ratings.map((item) => [item.room.id, item]))
   const interactive = !compact && !locatedRoom && !!onSelectRoom
+  const focusedRoom = locatedRoom ?? selectedRoom
   // C's original drawing is 680 × 460, with the bridge at the top.
   const rotated = floor.buildingId === 'C'
   const upright = (x: number, y: number, angle = 0) => rotated || angle ? `rotate(${angle + (rotated ? 90 : 0)} ${x} ${y})` : undefined
   return (
     <svg className={compact ? 'mini-plan' : 'floor-plan'} viewBox={rotated ? '0 0 460 680' : drawing.viewBox ?? (compact ? '10 14 660 478' : '0 0 680 500')}
       aria-hidden={compact || undefined}
-      aria-label={compact ? undefined : `Bâtiment ${floor.buildingId} — niveau ${floor.level}`}
+      aria-label={compact ? undefined : `Bâtiment ${floor.buildingId} - niveau ${floor.level}`}
       aria-description={compact ? undefined : locatedRoom ? `Salle repérée : ${locatedRoom}. Les autres salles sont atténuées.` : `Plan schématique non coté. ${ratings.length ? 'Les couleurs représentent des températures simulées sans chauffage ni climatisation.' : 'Aucune donnée thermique pour ce niveau.'}`}
       role={compact ? undefined : interactive ? 'group' : 'img'}>
       <g transform={rotated ? 'translate(0 680) rotate(-90)' : undefined}>
@@ -79,7 +80,7 @@ export function FloorPlan({ floor, drawing, ratings, compact = false, selectedRo
         const selected = selectedRoom === id
         const hovered = hoveredRoom === id
         const pending = !item && pendingRooms?.has(id)
-        const dimmed = !!locatedRoom && locatedRoom !== id
+        const dimmed = !!focusedRoom && focusedRoom !== id
         return (
           <g key={id} data-room-id={id} className={`plan-room${selected ? ' is-selected' : ''}${hovered ? ' is-hovered' : ''}${dimmed ? ' is-dimmed' : ''}`}
             role={interactive ? 'button' : undefined} tabIndex={interactive ? 0 : undefined}
@@ -87,17 +88,14 @@ export function FloorPlan({ floor, drawing, ratings, compact = false, selectedRo
             aria-pressed={interactive ? selected : undefined} aria-describedby={interactive && (selected || hovered) ? infoId : undefined}
             onPointerEnter={interactive ? e => { if (e.pointerType === 'mouse') onHoverRoom?.(id, e) } : undefined}
             onPointerLeave={interactive ? e => { if (e.pointerType === 'mouse') onHoverRoom?.() } : undefined}
-            onClick={interactive ? e => {
-              const pointer = 'pointerType' in e.nativeEvent ? e.nativeEvent.pointerType : undefined
-              if (!e.detail || pointer === 'touch' || pointer === 'pen' || (!pointer && !window.matchMedia('(hover: hover)').matches)) onSelectRoom?.(id)
-            } : undefined}
+            onClick={interactive ? () => onSelectRoom?.(id) : undefined}
             onKeyDown={interactive ? (event) => {
               if (event.key === 'Enter' || event.key === ' ') {
                 event.preventDefault()
                 if (!event.repeat) onSelectRoom?.(id)
               }
             } : undefined}>
-            <path className="room-surface" d={d} fill={dimmed ? 'var(--plan-fixture)' : item?.fill ?? 'var(--plan-uncomputed)'} stroke="var(--plan-stroke)" strokeWidth={compact ? 4 : 1.65} />
+            <path className="room-surface" d={d} fill={item?.fill ?? 'var(--plan-uncomputed)'} stroke="var(--plan-stroke)" strokeWidth={compact ? 4 : 1.65} />
             {!compact && <g pointerEvents="none" aria-hidden={interactive || undefined}>
               <g transform={upright(x, y)}>
               <text x={x} y={y} textAnchor="middle" dominantBaseline="middle" fill={item ? (isDarkFill(item.fill) ? '#ffffff' : '#1d1d1b') : 'var(--ink)'} className={`room-label${floor.buildingId === 'D' ? ' room-label-d' : ''}${label.length > 3 ? ' room-label-long' : ''}${item && isDarkFill(item.fill) ? ' room-label-light' : ''}`}>{label}</text>
@@ -114,6 +112,9 @@ export function FloorPlan({ floor, drawing, ratings, compact = false, selectedRo
           </g>
         )
       })}
+      {!compact && focusedRoom && drawing.rooms.filter(({ id }) => id === focusedRoom).map(({ id, d }) => (
+        <path key={`outline-${id}-${d}`} d={d} fill="none" className="room-selected-outline" aria-hidden="true" pointerEvents="none" />
+      ))}
       {!compact && <g aria-hidden="true" pointerEvents="none">
         {drawing.details && <path d={drawing.details} fill="none" stroke="var(--plan-detail)" strokeWidth="1.4" />}
         <g className="corridor-label" textAnchor="middle" fill="var(--muted)">

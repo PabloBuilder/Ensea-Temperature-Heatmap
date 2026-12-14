@@ -11,14 +11,11 @@ Purpose / keywords: formule custom, hiérarchie, météo, température extérieu
 - Solar weather is in scope. Static facade/window orientation, glazing and protections connect room characteristics to solar exposure. Recent hourly weather initializes inertia in the [whole-map 5R1C implementation](thermal-model-5r1c.md).
 - Solar azimuth/elevation, not merely daylight hours, determine potential facade exposure. Horizontal irradiance cannot be applied unchanged to every window; UV index is not a substitute for solar irradiance.
 
-## Active scenario vs deferred equipment priority
+## Passive simulation and equipment priority
 
-1. **Implemented passive view:** windows closed, no activity gains or active heating/cooling; estimates use common weather plus room inputs.
-2. **Deferred equipment view:** previous design treated relevant operating equipment as a priority/override, not a second temperature model. The live app does not expose this switch.
-
-Assume installed equipment works, per user decision. Ask the school for operating periods/hours and differences by room/building; those facts are currently unavailable. Do not invent season dates or activation thresholds. A room may be optimal by equipment assumption without having a known indoor temperature.
-
-The user expects this distinction to be most useful in summer because cooling is less widespread than heating; actual equipment inventory is pending.
+- The hourly simulation and map colors remain passive: closed windows, no activity gains or active heating/cooling. The optional equipment switch prioritizes relevant equipment in recommendations without changing temperatures or inventing a thermal gap. See [finder and map behavior](webapp.md#campus-wide-finder).
+- [`equipment.ts`](../../src/equipment.ts) holds user-reported room equipment; missing entries/fields are unknown, not absent. Cooling is relevant to cool searches, heating to warm searches. Assume listed equipment works, but actual operation, schedules and inventory remain unverified; do not invent activation thresholds or seasons. An equipped room can be recommended without a calculated temperature.
+- D241 is reported cooled but is not mapped. No heating entries are currently listed. School confirmation of inventory and operating periods remains necessary.
 
 ## Scientific boundaries / recurring traps
 
@@ -32,7 +29,6 @@ The user expects this distinction to be most useful in summer because cooling is
 
 - The runtime uses a common dynamic campus scale and a 0.2 °C finder tie tolerance; test whether the presentation and recommendation criteria work in practice. Do not equate this tolerance with scientific precision.
 - Refine/verify room properties, facade registration, coverage and uncertainty; see [assumptions](thermal-model-assumptions.md).
-- How optimal equipment rooms appear in both warm-seeking and cool-seeking recommendations without implying a temperature or an intra-group ranking not calculated.
 - Validation protocol and acceptable ranking error: see [data and validation](data-validation.md).
 
 Evidence: current user decisions/corrections in brainstorming; historical equation in [formula sketch](../../formule%20de%20la%20température%20intérieur.md) and [original proposal](../../idée_de_Projet.md). The legacy demo score fixtures in [model.ts](../../src/model.ts) are not used to color the live map.

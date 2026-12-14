@@ -64,7 +64,7 @@ const sources = [
   },
   {
     tag: 'Vitrages · g',
-    title: 'AGC Glass — Pocket Value (2024)',
+    title: 'AGC Glass - Pocket Value (2024)',
     detail: 'Données fabricants pour le facteur solaire g de vitrages nus de référence (g = 0,57).',
     href: 'https://www.agc-yourglass.com/sites/default/files/2024-08/Pocket_Value_07-2024_EN.pdf',
   },
@@ -148,7 +148,7 @@ export function TechnicalView({ onBack }: { onBack: () => void }) {
       <section className="vulgarisation-banner" aria-label="Vulgarisation du fonctionnement">
         <div className="vulg-icon"><Lightbulb size={18} aria-hidden="true" /></div>
         <div className="vulg-body">
-          <strong>En bref — comment fonctionne le calcul ?</strong>
+          <strong>En bref - comment fonctionne le calcul ?</strong>
           <p>
             Chaque salle est modélisée comme une <strong>boîte thermique passive</strong> (sans chauffage ni clim). Ses murs agissent comme une <em>éponge à chaleur</em> qui mémorise la météo des jours précédents, pendant que le soleil chauffe les vitrages et que l’air extérieur s’infiltre doucement. Heure par heure, la norme <strong>EN ISO 13790 (5R1C)</strong> fait ce bilan d’énergie pour estimer la température d’air intérieur.
           </p>
@@ -397,6 +397,14 @@ export function TechnicalView({ onBack }: { onBack: () => void }) {
             ))}
           </div>
         </CollapsibleSection>
+
+        <section className="panel tech-hero-card" aria-labelledby="credits-title">
+          <h2 id="credits-title">Crédits</h2>
+          <p>Projet créé par Pablo Cantini et Ilan Hagege.</p>
+          <a href="https://github.com/PabloBuilder/Ensea-Temperature-Heatmap" target="_blank" rel="noreferrer">
+            Dépôt GitHub du projet <ExternalLink size={13} aria-hidden="true" />
+          </a>
+        </section>
       </div>
     </div>
   )

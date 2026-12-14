@@ -1,38 +1,18 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { useRoomProfile } from './room-profile'
+import type { RoomPreferences, WorkMode } from './room-usage'
 
 type Profile = ReturnType<typeof useRoomProfile>
 
-export function RoomProfilePanel({ profile }: { profile: Profile }) {
+function AccountPanel({ profile }: { profile: Profile }) {
   const [email, setEmail] = useState('')
   const [sentTo, setSentTo] = useState('')
   const [code, setCode] = useState('')
   const [confirmRemoval, setConfirmRemoval] = useState(false)
-  const { preferences, updatePreferences, account, busy, loadingProfile } = profile
+  const { account, busy, loadingProfile } = profile
 
   return (
-    <details className="usage-profile">
-      <summary>Préciser mon besoin · facultatif</summary>
-      <label className="profile-field">
-        Je cherche à
-        <select value={preferences.workMode} onChange={event => {
-          const mode = event.currentTarget.value
-          updatePreferences({ ...preferences, workMode: mode === 'solo' || mode === 'group' ? mode : 'any' })
-        }}>
-          <option value="any">Indifférent</option>
-          <option value="solo">Travailler seul</option>
-          <option value="group">Travailler en groupe</option>
-        </select>
-      </label>
-      <label className="profile-check">
-        <input type="checkbox" checked={preferences.needsWorkstation}
-          onChange={event => updatePreferences({ ...preferences, needsWorkstation: event.currentTarget.checked })} />
-        J’ai besoin d’un poste informatique sur place
-      </label>
-      <p className="profile-note">Les usages sont déduits des types de salles. Le nombre de places et l’occupation ne sont pas vérifiés.</p>
-
       <div className="profile-cloud">
-        <strong>Mon profil</strong>
         {!profile.configured ? (
           <p className="profile-note">La sauvegarde en ligne n’est pas configurée. Vous pouvez utiliser vos préférences pour cette visite.</p>
         ) : !profile.ready ? (
@@ -42,7 +22,6 @@ export function RoomProfilePanel({ profile }: { profile: Profile }) {
             {account.email && <p className="profile-note">Connecté : {account.email}</p>}
             {loadingProfile && <p className="profile-note">Chargement du profil…</p>}
             <div className="profile-actions">
-              <button type="button" disabled={busy || loadingProfile} onClick={() => void profile.save()}>Sauvegarder mes préférences</button>
               <button type="button" disabled={busy} onClick={() => { setConfirmRemoval(false); setEmail(''); setSentTo(''); setCode(''); void profile.signOut() }}>Se déconnecter</button>
               {!confirmRemoval && <button type="button" disabled={busy || loadingProfile} onClick={() => setConfirmRemoval(true)}>Supprimer le profil</button>}
             </div>
@@ -82,6 +61,96 @@ export function RoomProfilePanel({ profile }: { profile: Profile }) {
         )}
         <p className="profile-note" role="status">{profile.notice}</p>
       </div>
-    </details>
+  )
+}
+
+export type ProfileDialogMode = 'entry' | 'account' | 'questions'
+
+export function RoomProfileDialog({ profile, mode, fromGoogle, onGoogle, onClose, onQuestions, onGuest, onComplete, onResume }: {
+  profile: Profile
+  mode: ProfileDialogMode
+  fromGoogle: boolean
+  onGoogle: () => void
+  onClose: () => void
+  onQuestions: () => void
+  onGuest: () => void
+  onComplete: (draft: RoomPreferences) => void
+  onResume: () => void
+}) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  const title = useRef<HTMLHeadingElement>(null)
+  useEffect(() => {
+    const node = dialog.current
+    const trigger = document.activeElement
+    node?.showModal()
+    return () => {
+      if (node?.open) node.close()
+      requestAnimationFrame(() => {
+        if (trigger instanceof HTMLElement && !document.querySelector('dialog[open]')) trigger.focus()
+      })
+    }
+  }, [])
+  useEffect(() => { title.current?.focus() }, [mode])
+
+  const accountReady = !!profile.account && !profile.loadingProfile
+  useEffect(() => {
+    if (mode !== 'entry' || !accountReady) return
+    if (profile.hasSavedProfile) onResume()
+    else onQuestions()
+  }, [mode, accountReady, profile.hasSavedProfile, onResume, onQuestions])
+
+  return (
+    <dialog ref={dialog} className="profile-dialog" aria-labelledby="profile-title"
+      onCancel={event => { event.preventDefault(); onClose() }}>
+      <button className="profile-close" type="button" aria-label="Fermer" onClick={onClose}>×</button>
+      <h2 id="profile-title" ref={title} tabIndex={-1}>{mode === 'questions' ? 'Préciser mon besoin' : profile.account ? 'Mon profil' : 'Connexion'}</h2>
+      {mode === 'questions' ? <Questions initial={profile.preferences} connected={!!profile.account} onComplete={onComplete} /> : (
+        <>
+          {profile.configured && profile.ready && !profile.account && (
+            <div className="profile-actions">
+              <button type="button" disabled={profile.busy} onClick={onGoogle}>Continuer avec Google</button>
+            </div>
+          )}
+          {fromGoogle && profile.ready && !profile.account && !profile.busy && !profile.notice && (
+            <p className="profile-note" role="status">La connexion Google n’a pas abouti. Vous pouvez réessayer ou continuer sans compte.</p>
+          )}
+          <AccountPanel profile={profile} />
+          <div className="profile-actions">
+            {mode === 'entry' && !profile.account && <button type="button" onClick={onGuest}>Continuer sans compte</button>}
+            {mode === 'account' && profile.account && <button type="button" onClick={onQuestions}>Modifier mes besoins</button>}
+          </div>
+        </>
+      )}
+    </dialog>
+  )
+}
+
+function Questions({ initial, connected, onComplete }: {
+  initial: RoomPreferences
+  connected: boolean
+  onComplete: (draft: RoomPreferences) => void
+}) {
+  const [step, setStep] = useState(1)
+  const [draft, setDraft] = useState(initial)
+  const stepTitle = useRef<HTMLLegendElement>(null)
+  useEffect(() => { stepTitle.current?.focus() }, [step])
+  const options: [WorkMode, string][] = [['solo', 'Travailler seul'], ['group', 'Travailler en groupe'], ['any', 'Indifférent']]
+  return (
+    <form onSubmit={event => { event.preventDefault(); if (step === 1) setStep(2); else onComplete(draft) }}>
+      <p className="profile-note">Question {step} sur 2</p>
+      <fieldset className="profile-options">
+        <legend ref={stepTitle} tabIndex={-1}>{step === 1 ? 'Comment voulez-vous travailler ?' : 'Avez-vous besoin d’un poste informatique sur place ?'}</legend>
+        {step === 1 ? options.map(([value, label]) => (
+          <label key={value}><input type="radio" name="work-mode" checked={draft.workMode === value} onChange={() => setDraft({ ...draft, workMode: value })} />{label}</label>
+        )) : [true, false].map(value => (
+          <label key={String(value)}><input type="radio" name="workstation" checked={draft.needsWorkstation === value} onChange={() => setDraft({ ...draft, needsWorkstation: value })} />{value ? 'Oui, il me faut un poste' : 'Non, pas nécessaire'}</label>
+        ))}
+      </fieldset>
+      {step === 2 && <p className="profile-note">{connected ? 'Vos réponses seront enregistrées dans votre profil.' : 'Vos réponses seront utilisées pour cette visite uniquement.'}</p>}
+      <div className="profile-actions">
+        {step === 2 && <button type="button" onClick={() => setStep(1)}>Retour</button>}
+        <button className="profile-primary" type="submit">{step === 1 ? 'Suivant' : 'Voir les salles'}</button>
+      </div>
+    </form>
   )
 }

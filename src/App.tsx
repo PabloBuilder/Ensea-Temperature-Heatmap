@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, BookOpen, Building2, ChevronRight, FlaskConical, Map as MapIcon, Minus, Moon, Plus, RotateCcw, Snowflake, Sun } from 'lucide-react'
+import { ArrowRight, BookOpen, Building2, ChevronRight, FlaskConical, Map as MapIcon, Minus, Moon, Plus, RotateCcw, Snowflake, Sun, UserRound } from 'lucide-react'
 import { FloorPlan, getFloorDrawing } from './FloorPlan'
 import { findCampusRooms, findEquipmentRooms } from './campus-finder'
 import { hasRelevantEquipment, roomEquipment } from './equipment'
-import { RoomProfilePanel } from './RoomProfilePanel'
-import { useRoomProfile } from './room-profile'
-import { matchesRoomPreferences, roomUsage } from './room-usage'
+import { RoomProfileDialog, type ProfileDialogMode } from './RoomProfilePanel'
+import { googleReturn, useRoomProfile } from './room-profile'
+import { matchesRoomPreferences, roomUsage, type RoomPreferences } from './room-usage'
 import { WeatherPanel } from './WeatherPanel'
 import { TechnicalView } from './TechnicalView'
 import { thermalColor, thermalGradient, buildings, demoFloor } from './model'
@@ -45,6 +45,13 @@ export default function App() {
   const [selectedRoom, setSelectedRoom] = useState<string>()
   const [locatedRoom, setLocatedRoom] = useState<string>()
   const profile = useRoomProfile()
+  const avatar = profile.account?.avatar
+  const [unavailableAvatar, setUnavailableAvatar] = useState<string>()
+  const [dialogMode, setDialogMode] = useState<ProfileDialogMode | undefined>(googleReturn ? 'entry' : undefined)
+  const [pendingDirection, setPendingDirection] = useState<Direction | undefined>(googleReturn?.direction)
+  const [fromGoogle, setFromGoogle] = useState(!!googleReturn)
+  const [answeredNeeds, setAnsweredNeeds] = useState(false)
+  const [continuesAsGuest, setContinuesAsGuest] = useState(false)
   const [hover, setHover] = useState<{ id: string; left: number; top: number; above: boolean }>()
   const [zoom, setZoom] = useState(1)
   const [expertMode, setExpertMode] = useState(readExpertPreference)
@@ -110,6 +117,40 @@ export default function App() {
     setSelectedRoom(undefined)
   }
 
+  function startSearch(next: Direction, toggle = false) {
+    if (!answeredNeeds && !profile.hasSavedProfile) {
+      setPendingDirection(next)
+      setDialogMode(continuesAsGuest && !profile.account ? 'questions' : 'entry')
+      return
+    }
+    setDirection(toggle && direction === next ? null : next)
+    clearLocation()
+  }
+
+  function closeProfile() {
+    setFromGoogle(false)
+    setDialogMode(undefined)
+    setPendingDirection(undefined)
+  }
+
+  function resumeSearch() {
+    if (pendingDirection) {
+      setDirection(pendingDirection)
+      clearLocation()
+    }
+    closeProfile()
+  }
+
+  function completeQuestions(draft: RoomPreferences) {
+    profile.updatePreferences(draft)
+    setAnsweredNeeds(true)
+    if (profile.account) void profile.save(draft)
+    setTab('map')
+    setDirection(pendingDirection ?? direction ?? 'cool')
+    clearLocation()
+    closeProfile()
+  }
+
   function openFloor(next: FloorRef, room?: string) {
     setFloor(next)
     clearLocation()
@@ -157,6 +198,15 @@ export default function App() {
       <header className="site-header">
         <div className="shell topbar">
           <div className="brand-group">
+            <button type="button" className="profile-trigger" aria-haspopup="dialog" onClick={() => {
+              setPendingDirection(undefined)
+              setDialogMode(profile.account ? 'account' : 'entry')
+            }}>
+              {avatar && avatar !== unavailableAvatar
+                ? <img className="profile-avatar" src={avatar} alt="" width={26} height={26} referrerPolicy="no-referrer" onError={() => setUnavailableAvatar(avatar)} />
+                : <UserRound size={17} aria-hidden="true" />}
+              <span>{profile.account ? 'Mon profil' : 'Se connecter'}</span>
+            </button>
             <img
               className="ensea-logo"
               src={`${import.meta.env.BASE_URL}ensea-logo.png`}
@@ -353,12 +403,11 @@ export default function App() {
                             equipmentLabel={equipmentLabel}
                             onSelectRoom={id => { if (locatedRoom) return; setHover(undefined); setSelectedRoom(current => current === id ? undefined : id) }}
                             onHoverRoom={(id, point) => {
-                              if (locatedRoom) return
+                              if (locatedRoom || selectedRoom) return
                               const bounds = frame.current?.getBoundingClientRect()
                               if (!id || !point || !bounds) { setHover(undefined); return }
                               const y = point.clientY - bounds.top
                               const above = y > bounds.height / 2
-                              setSelectedRoom(undefined)
                               setHover({ id, above, left: Math.max(8, Math.min(point.clientX - bounds.left + 12, bounds.width - 230)), top: y + (above ? -10 : 10) })
                             }}
                           />
@@ -380,7 +429,7 @@ export default function App() {
                           {selectedUsage?.type && selectedUsage.type !== selectedZone.name && <span className="room-info-name">{selectedUsage.type}</span>}
                           {selectedUsage?.access === 'excluded' && <span className="room-info-issue">Non recommandée selon l’inventaire</span>}
                           {selectedUsage?.access === 'unknown' && <span className="room-info-issue">Accès non renseigné pour le Localisateur</span>}
-                          {activeRoom && equipmentRooms.has(activeRoom) && <span className="room-info-name">{equipmentLabel} présente — fonctionnement supposé. Température simulée sans équipement.</span>}
+                          {activeRoom && equipmentRooms.has(activeRoom) && <span className="room-info-name">{equipmentLabel} présente - fonctionnement supposé. Température simulée sans équipement.</span>}
                           {selectedEstimate && 'temperature' in selectedEstimate ? (
                             <strong className="room-info-temperature mono">{degrees(selectedEstimate.temperature)}</strong>
                           ) : (
@@ -438,13 +487,13 @@ export default function App() {
 
               <section className="panel finder" aria-label="Trouver une salle fraîche ou chaude">
                 <div className="finder-head">
-                  <h2>Repérer dans toute l’école</h2>
+                  <h2><button className="finder-launch" type="button" onClick={() => startSearch(direction ?? 'cool')}>Repérer dans toute l’école</button></h2>
                   <div className="find-buttons" role="group" aria-label="Confort recherché">
                     <button
                       type="button"
                       className="find-cool"
                       aria-pressed={direction === 'cool'}
-                      onClick={() => { setDirection(direction === 'cool' ? null : 'cool'); clearLocation() }}
+                      onClick={() => startSearch('cool', true)}
                     >
                       <Snowflake size={15} aria-hidden="true" /> Frais
                     </button>
@@ -452,14 +501,18 @@ export default function App() {
                       type="button"
                       className="find-warm"
                       aria-pressed={direction === 'warm'}
-                      onClick={() => { setDirection(direction === 'warm' ? null : 'warm'); clearLocation() }}
+                      onClick={() => startSearch('warm', true)}
                     >
                       <Sun size={15} aria-hidden="true" /> Chaud
                     </button>
                   </div>
                 </div>
 
-                <RoomProfilePanel profile={profile} />
+                <button className="profile-edit" type="button" aria-haspopup="dialog" onClick={() => {
+                  setPendingDirection(undefined)
+                  setDialogMode('questions')
+                }}>Modifier mes besoins</button>
+                {!dialogMode && profile.notice && <p className="profile-note" role="status">{profile.notice}</p>}
                 <label className="equipment-toggle">
                   <input type="checkbox" checked={withEquipment} onChange={event => setWithEquipment(event.target.checked)} />
                   Prendre en compte les équipements
@@ -521,6 +574,11 @@ export default function App() {
           </>
         )}
       </main>
+      {dialogMode && <RoomProfileDialog profile={profile} mode={dialogMode}
+        fromGoogle={fromGoogle} onGoogle={() => void profile.signInWithGoogle(pendingDirection)}
+        onClose={closeProfile} onQuestions={() => setDialogMode('questions')}
+        onGuest={() => { setContinuesAsGuest(true); setDialogMode('questions') }}
+        onComplete={completeQuestions} onResume={resumeSearch} />}
     </>
   )
 }

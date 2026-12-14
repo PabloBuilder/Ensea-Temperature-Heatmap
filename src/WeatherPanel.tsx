@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Clock, Compass, Sun, Thermometer } from 'lucide-react'
+import { Clock, Compass, Info, Sun, Thermometer } from 'lucide-react'
 import { cacheKey, fetchWeather, refreshMs, sunPosition, usableWeather } from './weather'
 import type { Weather } from './weather'
 
@@ -67,7 +67,7 @@ export function WeatherPanel({
       ? 'Calcul…'
       : simulationError
         ? 'Hors ligne'
-        : '—'
+        : '-'
 
   return (
     <section className="telemetry-bar" aria-label="Conditions extérieures et état de simulation · Cergy">
@@ -75,21 +75,25 @@ export function WeatherPanel({
         <div className="telemetry-item">
           <Thermometer size={14} aria-hidden="true" />
           <span className="telemetry-label">Ext. Cergy</span>
-          <strong className="mono">{weather ? `${number.format(weather.temperature)} °C` : status === 'loading' ? '…' : '—'}</strong>
+          <strong className="mono">{weather ? `${number.format(weather.temperature)} °C` : status === 'loading' ? '…' : '-'}</strong>
         </div>
         <div className="telemetry-item">
           <Sun size={14} aria-hidden="true" />
           <span className="telemetry-label">Rayonnement</span>
-          <strong className="mono">{weather ? `${number.format(weather.irradiance)} W/m²` : '—'}</strong>
+          <strong className="mono">{weather ? `${number.format(weather.irradiance)} W/m²` : '-'}</strong>
         </div>
         <div className="telemetry-item">
           <Compass size={14} aria-hidden="true" />
           <span className="telemetry-label">Soleil</span>
           <strong className="mono">{sun.aboveHorizon ? `${Math.round(sun.bearing)}° · h ${Math.round(sun.elevation)}°` : 'Sous l’horizon'}</strong>
         </div>
-        <div className={`telemetry-item telemetry-sim${simulationError ? ' is-warn' : ''}`} role="status">
+        <div className={`telemetry-item telemetry-sim${simulationError ? ' is-warn' : ''}`}>
           <Clock size={14} aria-hidden="true" />
-          <strong className="mono">{simLabel}</strong>
+          <strong className="mono" role="status">{simLabel}</strong>
+          <details className="simulation-info">
+            <summary aria-label="Que signifie Sim. ?"><Info size={15} aria-hidden="true" /></summary>
+            <p><strong>Sim. = Simulation.</strong> L’heure indique à quel moment correspondent les températures estimées sur la carte. Elles ne sont pas mesurées par des capteurs dans les salles.</p>
+          </details>
         </div>
       </div>
     </section>

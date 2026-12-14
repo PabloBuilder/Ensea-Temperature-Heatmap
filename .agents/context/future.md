@@ -17,17 +17,9 @@ The [5R1C model](thermal-model-5r1c.md) now carries thermal mass forward from ho
 - Do not automatically amplify only poorly insulated rooms: insulation, inertia and cooling opportunities are different properties, not all known from construction year.
 - Physical characterization and experiment boundaries: [data and validation](data-validation.md).
 
-## Confirmed deferred directions
+### Optional profiles and guidance
 
-### Optional accounts and personalized guidance
-
-- Public map remains available without login. Logged-in users receive a view/recommendations adapted to their self-declared profile and intended uses.
-- A profile form may capture school role, individual/group work and equipment needs; exact questions and stored fields remain undefined.
-- Self-declaration is enough for advice. No school identity approval, physical access authorization or door-control integration is intended.
-- Incompatible rooms remain visible but marked as inaccessible to that profile and excluded from its recommendations. Do not describe this as live occupancy availability.
-- The shared thermal calculation/color meaning does not change by user; recommendation eligibility does.
-- Before implementation: define room eligibility rules, authentication/profile storage, privacy/data minimization, account deletion and hosting implications. These are design questions, not selected services or an approved database schema.
-- Detailed experience boundary: [webapp](webapp.md#deferred-personalization).
+[Saved preferences](webapp.md#optional-saved-preferences) are implemented. The guest and signed-in paths use the same access rules and thermal estimates; accounts only synchronize needs. Role-based advice and institutional SSO are outside the current scope.
 
 ## Incremental school coverage
 
@@ -37,7 +29,6 @@ Use the same room identity and school-wide color semantics across coverage; do n
 
 ## Possible enabling work, not separately approved features
 
-- Persistent profile storage and authentication may be needed for accounts; do not introduce them into the initial account-free release preemptively.
 - Model comparison, richer validation and documented uncertainty can support later scientific improvements; methods and acceptance criteria remain open.
 - School reorganization is an existing core purpose, not approval for an automated scheduling engine. Any future allocation feature would require separate discussion of pedagogical, capacity, equipment and access constraints.
 

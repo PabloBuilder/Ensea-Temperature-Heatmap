@@ -16,7 +16,7 @@ Purpose / keywords: idée globale, école, confort thermique, réorganisation, d
 
 - Static room inputs, hourly Open-Meteo history and SunCalc drive the [passive 5R1C implementation](thermal-model-5r1c.md).
 - Colors represent the current source model’s temperature scale; room cards show simulated °C, not measurements or local accuracy guarantees.
-- Browse by floor or search the whole campus for the coolest/warmest calculated rooms. Active heating/cooling is not modeled or switched on in the current view. See [webapp](webapp.md).
+- Browse by floor or search the whole campus for the coolest/warmest calculated rooms. Active heating/cooling is not modeled; an optional equipment-priority switch affects recommendations and markers, not simulated temperatures. See [webapp](webapp.md).
 - No indoor sensor feed, real-time occupancy tracking, reservation system or physical access control.
 - Measurements are for experimental validation only.
 
