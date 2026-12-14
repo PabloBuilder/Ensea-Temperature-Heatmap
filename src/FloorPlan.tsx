@@ -36,7 +36,15 @@ export function getFloorDrawing({ buildingId, level }: FloorRef) {
   return undefined
 }
 
-export function FloorPlan({ floor, drawing, ratings, compact = false, selectedRoom, locatedRoom, hoveredRoom, infoId, pendingRooms, equipmentRooms, equipmentLabel, onSelectRoom, onHoverRoom }: {
+function PresenceMarker({ x, y, mine = false }: { x: number; y: number; mine?: boolean }) {
+  return <g transform={`translate(${x} ${y})`} className={`presence-marker${mine ? ' is-mine' : ''}`}>
+    <circle r="8" className="presence-marker-bg" />
+    <circle cy="-2.2" r="1.7" fill="none" stroke="currentColor" strokeWidth="1.15" />
+    <path d="M-3.5 4V3a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" />
+  </g>
+}
+
+export function FloorPlan({ floor, drawing, ratings, compact = false, selectedRoom, locatedRoom, hoveredRoom, infoId, pendingRooms, equipmentRooms, equipmentLabel, presenceCounts, myRoom, onSelectRoom, onHoverRoom }: {
   floor: FloorRef
   drawing: FloorDrawing
   ratings: RoomRating[]
@@ -48,6 +56,8 @@ export function FloorPlan({ floor, drawing, ratings, compact = false, selectedRo
   pendingRooms?: ReadonlySet<string>
   equipmentRooms?: ReadonlySet<string>
   equipmentLabel?: string
+  presenceCounts?: Readonly<Record<string, number>>
+  myRoom?: string | null
   onSelectRoom?: (id: string) => void
   onHoverRoom?: (id?: string, point?: { clientX: number; clientY: number }) => void
 }) {
@@ -84,7 +94,7 @@ export function FloorPlan({ floor, drawing, ratings, compact = false, selectedRo
         return (
           <g key={id} data-room-id={id} className={`plan-room${selected ? ' is-selected' : ''}${hovered ? ' is-hovered' : ''}${dimmed ? ' is-dimmed' : ''}`}
             role={interactive ? 'button' : undefined} tabIndex={interactive ? 0 : undefined}
-            aria-label={interactive ? `${name ?? `Salle ${label}`}${item ? '' : pending ? ', en attente de météo' : ', température non calculée'}${equipmentRooms?.has(id) ? `, ${equipmentLabel}` : ''}` : undefined}
+            aria-label={interactive ? `${name ?? `Salle ${label}`}${item ? '' : pending ? ', en attente de météo' : ', température non calculée'}${equipmentRooms?.has(id) ? `, ${equipmentLabel}` : ''}${myRoom === id ? ', votre présence' : ''}${presenceCounts?.[id] ? `, ${presenceCounts[id]} présence(s) déclarée(s)` : ''}` : undefined}
             aria-pressed={interactive ? selected : undefined} aria-describedby={interactive && (selected || hovered) ? infoId : undefined}
             onPointerEnter={interactive ? e => { if (e.pointerType === 'mouse') onHoverRoom?.(id, e) } : undefined}
             onPointerLeave={interactive ? e => { if (e.pointerType === 'mouse') onHoverRoom?.() } : undefined}
@@ -115,6 +125,17 @@ export function FloorPlan({ floor, drawing, ratings, compact = false, selectedRo
       {!compact && focusedRoom && drawing.rooms.filter(({ id }) => id === focusedRoom).map(({ id, d }) => (
         <path key={`outline-${id}-${d}`} d={d} fill="none" className="room-selected-outline" aria-hidden="true" pointerEvents="none" />
       ))}
+      {!compact && <g aria-hidden="true" pointerEvents="none">
+        {drawing.rooms.map(({ id, x, y }) => {
+          const mine = myRoom === id
+          const others = (presenceCounts?.[id] ?? 0) > (mine ? 1 : 0)
+          if (!mine && !others) return null
+          return <g key={id} transform={upright(x, y)}>
+            {mine && <PresenceMarker x={x - (others ? 8 : 0)} y={y - 18} mine />}
+            {others && <PresenceMarker x={x + (mine ? 8 : 0)} y={y - 18} />}
+          </g>
+        })}
+      </g>}
       {!compact && <g aria-hidden="true" pointerEvents="none">
         {drawing.details && <path d={drawing.details} fill="none" stroke="var(--plan-detail)" strokeWidth="1.4" />}
         <g className="corridor-label" textAnchor="middle" fill="var(--muted)">

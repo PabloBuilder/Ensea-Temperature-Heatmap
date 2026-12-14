@@ -263,11 +263,20 @@ export default function App() {
       </header>
 
       <main className="shell app-main">
+        {presence.mine && <div className="presence-current">
+          <UserRound size={16} aria-hidden="true" />
+          <span role="status">Tu es en salle <strong>{presence.mine}</strong></span>
+          <button type="button" className="presence-action" disabled={presence.busy} onClick={() => void presence.declare(null)}>
+            {presence.busy ? 'Mise à jour…' : 'Quitter la salle'}
+          </button>
+          {presence.notice && <span className="profile-note" role="status">{presence.notice}</span>}
+        </div>}
         {expertMode && tab === 'method' ? (
           <TechnicalView onBack={() => setTab('map')} />
         ) : (
           <>
             <WeatherPanel
+              expertMode={expertMode}
               simulationHour={snapshot?.hour}
               simulationLoading={loading}
               simulationError={error}
@@ -406,6 +415,8 @@ export default function App() {
                             pendingRooms={pendingRooms}
                             equipmentRooms={equipmentRooms}
                             equipmentLabel={equipmentLabel}
+                            presenceCounts={presence.counts}
+                            myRoom={presence.mine}
                             onSelectRoom={id => { if (locatedRoom) return; setHover(undefined); setSelectedRoom(current => current === id ? undefined : id) }}
                             onHoverRoom={(id, point) => {
                               if (locatedRoom || selectedRoom) return
@@ -446,10 +457,17 @@ export default function App() {
                             </>
                           )}
                           {presenceLabel(presence.counts, selectedZone.id) && <span className="room-info-issue">{presenceLabel(presence.counts, selectedZone.id)}</span>}
-                          {!hover && profile.account && <button className="presence-action" type="button" disabled={presence.busy || presence.unavailable}
-                            onClick={() => void presence.declare(presence.mine === selectedZone.id ? null : selectedZone.id)}>
-                            {presence.mine === selectedZone.id ? 'J’ai quitté la salle' : 'Je suis dans cette salle'}
-                          </button>}
+                          {!hover && profile.account && <>
+                            <button className="presence-action" type="button" disabled={presence.busy || presence.unavailable}
+                              onClick={() => void presence.declare(presence.mine === selectedZone.id ? null : selectedZone.id)}>
+                              {presence.busy ? 'Mise à jour…' : presence.mine === selectedZone.id ? 'J’ai quitté la salle' : 'Je suis dans cette salle'}
+                            </button>
+                            <span className="room-info-issue" role="status">
+                              {presence.busy ? 'Mise à jour de la présence…'
+                                : presence.notice || (presence.unavailable ? 'Le service de présence est indisponible.'
+                                  : presence.mine === selectedZone.id ? 'Votre présence est enregistrée jusqu’à minuit, heure de Paris.' : '')}
+                            </span>
+                          </>}
                           {!hover && !profile.account && profile.configured && <span className="room-info-issue">Connectez-vous pour signaler votre présence.</span>}
                           {expertMode && selectedDetails?.inputs && (
                             <dl className="room-expert-params mono">
@@ -490,6 +508,8 @@ export default function App() {
                   </div>
                   <div className="map-micro-keys">
                     <span className="key-uncomputed">Non calculé</span>
+                    {drawing?.rooms.some(({ id }) => presence.mine === id) && <span className="presence-key is-mine"><UserRound size={12} aria-hidden="true" /> Vous</span>}
+                    {drawing?.rooms.some(({ id }) => (presence.counts?.[id] ?? 0) > (presence.mine === id ? 1 : 0)) && <span className="presence-key"><UserRound size={12} aria-hidden="true" /> Autres présences</span>}
                     {withEquipment && direction && <span><span className="equipment-badge">{direction === 'cool' ? 'C' : 'R'}</span> {equipmentLabel} présente</span>}
                     {!!drawing?.referenceSpaces?.length && <span className="key-ref">Hors carte</span>}
                   </div>
@@ -524,11 +544,7 @@ export default function App() {
                   setDialogMode('questions')
                 }}>Modifier mes besoins</button>
                 {!dialogMode && profile.notice && <p className="profile-note" role="status">{profile.notice}</p>}
-                {presence.mine && <div className="presence-current">
-                  <span>Présence déclarée : <strong>{presence.mine}</strong></span>
-                  <button type="button" className="presence-action" disabled={presence.busy} onClick={() => void presence.declare(null)}>J’ai quitté la salle</button>
-                </div>}
-                {presence.notice && <p className="profile-note" role="status">{presence.notice}</p>}
+                {presence.notice && !selectedRoom && !presence.mine && <p className="profile-note" role="status">{presence.notice}</p>}
                 <label className="profile-field">Écart accepté avec la meilleure estimation
                   <select value={delta} onChange={event => setDelta(Number(event.currentTarget.value))}>
                     {[0, .5, 1, 2].map(value => <option key={value} value={value}>{degrees(value)}</option>)}

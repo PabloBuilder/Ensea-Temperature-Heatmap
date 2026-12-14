@@ -17,10 +17,12 @@ export function WeatherPanel({
   simulationHour,
   simulationLoading,
   simulationError,
+  expertMode = false,
 }: {
   simulationHour?: number
   simulationLoading?: boolean
   simulationError?: string
+  expertMode?: boolean
 }) {
   const [sample, setSample] = useState(cachedWeather)
   const [status, setStatus] = useState<'loading' | 'ok' | 'error'>('loading')
@@ -77,6 +79,7 @@ export function WeatherPanel({
           <span className="telemetry-label">Ext. Cergy</span>
           <strong className="mono">{weather ? `${number.format(weather.temperature)} °C` : status === 'loading' ? '…' : '-'}</strong>
         </div>
+        {expertMode && <>
         <div className="telemetry-item">
           <Sun size={14} aria-hidden="true" />
           <span className="telemetry-label">Rayonnement</span>
@@ -87,6 +90,7 @@ export function WeatherPanel({
           <span className="telemetry-label">Soleil</span>
           <strong className="mono">{sun.aboveHorizon ? `${Math.round(sun.bearing)}° · h ${Math.round(sun.elevation)}°` : 'Sous l’horizon'}</strong>
         </div>
+        </>}
         <div className={`telemetry-item telemetry-sim${simulationError ? ' is-warn' : ''}`}>
           <Clock size={14} aria-hidden="true" />
           <strong className="mono" role="status">{simLabel}</strong>

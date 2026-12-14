@@ -264,9 +264,16 @@ svg { flex-shrink: 0; }
 .result-buttons button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-strong); background: var(--surface); border-radius: 7px; font-size: .78rem; font-weight: 740; min-height: 32px; padding: 4px 9px; }
 .result-buttons button:hover { border-color: var(--ensea); background: var(--ensea-soft); }
 .result-presence { color: var(--muted); font-weight: 500; }
-.presence-current { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; font-size: .82rem; }
+.presence-current { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 12px; padding: 8px 12px; border: 1px solid var(--ensea); border-radius: 9px; background: var(--ensea-soft); font-size: .85rem; }
+.presence-current .presence-action { margin-inline-start: auto; }
 .presence-action { text-align: left; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); padding: 4px 8px; min-height: 28px; }
 .presence-action:hover:not(:disabled) { border-color: var(--ensea); background: var(--ensea-soft); }
+.presence-marker { color: #fff; }
+.presence-marker-bg { fill: #626c79; stroke: var(--surface); stroke-width: 1.4; }
+.presence-marker.is-mine .presence-marker-bg { fill: #a80052; }
+.presence-key { display: inline-flex; align-items: center; gap: 4px; }
+.presence-key svg { box-sizing: content-box; padding: 2px; color: #fff; background: #626c79; border-radius: 50%; }
+.presence-key.is-mine svg { background: #a80052; }
 .swatch { width: 9px; height: 9px; border-radius: 2px; border: 1px solid rgba(29, 29, 27, .18); }
 .result-empty { font-size: .78rem; color: var(--muted); }
 
