@@ -222,7 +222,6 @@ svg { flex-shrink: 0; }
 .finder-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .profile-trigger, .finder-launch, .profile-edit { border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); padding: 7px 10px; min-height: 36px; }
 .profile-trigger { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font-size: .78rem; font-weight: 750; }
-.profile-avatar { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
 .finder-launch { text-align: left; font-weight: 800; border-color: var(--ensea); }
 .profile-edit { margin-top: 10px; font-size: .8rem; }
 .profile-trigger:hover, .finder-launch:hover, .profile-edit:hover { background: var(--ensea-soft); }

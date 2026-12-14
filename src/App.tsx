@@ -4,7 +4,7 @@ import { FloorPlan, getFloorDrawing } from './FloorPlan'
 import { findCampusRooms, findEquipmentRooms } from './campus-finder'
 import { hasRelevantEquipment, roomEquipment } from './equipment'
 import { RoomProfileDialog, type ProfileDialogMode } from './RoomProfilePanel'
-import { googleReturn, useRoomProfile } from './room-profile'
+import { useRoomProfile } from './room-profile'
 import { matchesRoomPreferences, roomUsage, type RoomPreferences } from './room-usage'
 import { WeatherPanel } from './WeatherPanel'
 import { TechnicalView } from './TechnicalView'
@@ -45,11 +45,8 @@ export default function App() {
   const [selectedRoom, setSelectedRoom] = useState<string>()
   const [locatedRoom, setLocatedRoom] = useState<string>()
   const profile = useRoomProfile()
-  const avatar = profile.account?.avatar
-  const [unavailableAvatar, setUnavailableAvatar] = useState<string>()
-  const [dialogMode, setDialogMode] = useState<ProfileDialogMode | undefined>(googleReturn ? 'entry' : undefined)
-  const [pendingDirection, setPendingDirection] = useState<Direction | undefined>(googleReturn?.direction)
-  const [fromGoogle, setFromGoogle] = useState(!!googleReturn)
+  const [dialogMode, setDialogMode] = useState<ProfileDialogMode>()
+  const [pendingDirection, setPendingDirection] = useState<Direction>()
   const [answeredNeeds, setAnsweredNeeds] = useState(false)
   const [continuesAsGuest, setContinuesAsGuest] = useState(false)
   const [hover, setHover] = useState<{ id: string; left: number; top: number; above: boolean }>()
@@ -128,7 +125,6 @@ export default function App() {
   }
 
   function closeProfile() {
-    setFromGoogle(false)
     setDialogMode(undefined)
     setPendingDirection(undefined)
   }
@@ -202,9 +198,7 @@ export default function App() {
               setPendingDirection(undefined)
               setDialogMode(profile.account ? 'account' : 'entry')
             }}>
-              {avatar && avatar !== unavailableAvatar
-                ? <img className="profile-avatar" src={avatar} alt="" width={26} height={26} referrerPolicy="no-referrer" onError={() => setUnavailableAvatar(avatar)} />
-                : <UserRound size={17} aria-hidden="true" />}
+              <UserRound size={17} aria-hidden="true" />
               <span>{profile.account ? 'Mon profil' : 'Se connecter'}</span>
             </button>
             <img
@@ -215,7 +209,7 @@ export default function App() {
             <span className="brand-divider" aria-hidden="true" />
             <div className="brand-copy">
               <span className="brand-kicker">Campus de Cergy</span>
-              <span className="brand-title">Atlas thermique</span>
+              <span className="brand-title">Ensea Temperature Heatmap</span>
             </div>
           </div>
 
@@ -575,7 +569,6 @@ export default function App() {
         )}
       </main>
       {dialogMode && <RoomProfileDialog profile={profile} mode={dialogMode}
-        fromGoogle={fromGoogle} onGoogle={() => void profile.signInWithGoogle(pendingDirection)}
         onClose={closeProfile} onQuestions={() => setDialogMode('questions')}
         onGuest={() => { setContinuesAsGuest(true); setDialogMode('questions') }}
         onComplete={completeQuestions} onResume={resumeSearch} />}

@@ -19,13 +19,18 @@ it('takes eligibility from the CSV, not from the floor or the fact that a temper
 })
 
 it('recommends corrected air-conditioned rooms without requiring a thermal calculation', () => {
-  const ids = ['D041', 'D055', 'D057', 'D059', 'D061', 'D063', 'D065', 'D067', 'D069', 'D071']
+  const ids = ['D055', 'D057', 'D059', 'D061', 'D063', 'D065', 'D067', 'D069', 'D071']
   const results = findEquipmentRooms('cool', finderExclusions, roomEquipment, id => matchesRoomPreferences(id, defaultPreferences)).map(x => x.id)
   for (const id of ids) {
     expect(roomUsage(id).access).toBe('allowed')
     expect(results).toContain(id)
   }
   expect(roomUsage('D039').access).toBe('excluded')
+  for (const id of ['D041', 'D297']) {
+    expect(roomUsage(id).access).toBe('excluded')
+    expect(results).not.toContain(id)
+  }
+  expect(roomEquipment.D041?.cooling).toBe(true)
 })
 
 it('only suggests rooms with matching uses and does not infer PCs from a generic study space', () => {
@@ -37,7 +42,7 @@ it('only suggests rooms with matching uses and does not infer PCs from a generic
   expect(matchesRoomPreferences('C17', solo)).toBe(false)
   expect(matchesRoomPreferences('D151', group)).toBe(true)
   expect(matchesRoomPreferences('D151', { ...group, needsWorkstation: true })).toBe(false)
-  expect(matchesRoomPreferences('D297', { ...group, needsWorkstation: true })).toBe(true)
+  expect(matchesRoomPreferences('D297', { ...group, needsWorkstation: true })).toBe(false)
 })
 
 it('filters before ranking, including when equipment priority is enabled', () => {

@@ -1,4 +1,4 @@
-# Atlas thermique ENSEA
+# Ensea Temperature Heatmap
 
 **Des plans du campus de Cergy à une carte des températures intérieures estimées.**
 
@@ -10,9 +10,9 @@
 
 *Bâtiment A, niveau 1. Les couleurs représentent une simulation horaire, pas des relevés de capteurs.*
 
-## À quoi sert l’Atlas ?
+## À quoi sert le projet ?
 
-Quand on cherche une salle pour travailler, la plus fraîche n’est pas forcément accessible ni adaptée. L’Atlas permet de parcourir les bâtiments **A, C et D**, de comparer les températures estimées et de repérer une salle selon son besoin : travail seul ou en groupe, avec ou sans poste informatique sur place.
+Quand on cherche une salle pour travailler, la plus fraîche n’est pas forcément accessible ni adaptée. Ensea Temperature Heatmap permet de parcourir les bâtiments **A, C et D**, de comparer les températures estimées et de repérer une salle selon son besoin : travail seul ou en groupe, avec ou sans poste informatique sur place.
 
 La carte et le Localisateur sont **accessibles sans compte**. Le compte sert uniquement à retrouver ses préférences sur un autre appareil.
 
@@ -89,8 +89,6 @@ Les deux scripts acceptent `--check` pour vérifier que les fichiers générés 
 | Supabase / SMTP | Pour les utilisateurs hors équipe du projet, configurer un [service SMTP personnalisé](https://supabase.com/docs/guides/auth/auth-smtp) et vérifier ses quotas. |
 | Vite local | Copier `.env.example` vers `.env.local` et renseigner l’URL HTTPS du projet et la clé `sb_publishable_…` ; ne jamais utiliser une clé `service_role` ou secrète. |
 | GitHub Pages | Dans **Settings → Pages**, sélectionner **GitHub Actions**. Renseigner les deux mêmes variables publiques dans **Actions → Variables** au niveau du dépôt. Le workflow construit et publie le site sur `main`. |
-
-**Connexion Google (facultative).** Dans Google Cloud, créer un client OAuth de type **Application Web** et ajouter comme URI de redirection celle fournie par Supabase dans **Authentication → Sign In / Providers → Google** (`https://<projet>.supabase.co/auth/v1/callback`). Activer ce fournisseur dans Supabase et y renseigner l’identifiant et le secret Google. Dans **Authentication → URL Configuration**, définir la *Site URL* et autoriser l’URL complète du site GitHub Pages (avec le chemin du dépôt et le `/` final), ainsi que `http://localhost:5173/` pour le développement si nécessaire. Si l’application OAuth Google est en mode test, y ajouter les comptes de test. Le secret Google reste dans Supabase, jamais dans GitHub ni dans Vite. [Documentation Supabase](https://supabase.com/docs/guides/auth/social-login/auth-google).
 
 Supprimer un profil efface ses préférences dans `room_profiles` ; cela ne supprime pas l’identité de connexion gérée par Supabase Auth. Aucun e-mail n’est recopié dans la table des préférences.
 

@@ -1,5 +1,5 @@
 import catalog from './data/room-catalog.json'
-import { confirmedUsableRooms } from './room-access-overrides'
+import { confirmedRestrictedRooms, confirmedUsableRooms } from './room-access-overrides'
 
 export type WorkMode = 'any' | 'solo' | 'group'
 export type RoomPreferences = { workMode: WorkMode; needsWorkstation: boolean }
@@ -18,7 +18,7 @@ const excludedBuildingA = new Set(Array.from({ length: 13 }, (_, i) => `A${305 +
 
 export function roomUsage(id: string) {
   const entry = rooms[id]
-  const type = confirmedUsableRooms.has(id) ? '' : entry?.type ?? ''
+  const type = id === 'D297' ? 'Bureau de professeur' : confirmedUsableRooms.has(id) ? '' : entry?.type ?? ''
   const normalizedType = type.toLocaleLowerCase('fr')
   const status = entry?.status.toLocaleLowerCase('fr') ?? ''
   const studySpace = normalizedType === 'salle des élèves' || normalizedType === 'foyer étudiant'
@@ -28,7 +28,7 @@ export function roomUsage(id: string) {
   const restricted = normalizedType.includes('accès restreint')
   return {
     type,
-    access: restricted || excludedBuildingA.has(id) ? 'excluded' : confirmedBuildingA.has(id) || confirmedUsableRooms.has(id) || status === 'exploitable' ? 'allowed' : status ? 'excluded' : 'unknown',
+    access: restricted || excludedBuildingA.has(id) || confirmedRestrictedRooms.has(id) ? 'excluded' : confirmedBuildingA.has(id) || confirmedUsableRooms.has(id) || status === 'exploitable' ? 'allowed' : status ? 'excluded' : 'unknown',
     solo: studySpace || workstation || normalizedType === 'centre de documentation',
     group: studySpace || workstation || groupSpace,
     workstation,

@@ -1,6 +1,6 @@
 import data from './data/thermal-zones.json'
 import { campus, sunPosition } from './weather'
-import { confirmedUsableRooms } from './room-access-overrides'
+import { confirmedRestrictedRooms, confirmedUsableRooms } from './room-access-overrides'
 
 export const hourMs = 3_600_000
 const fields = ['temperature_2m', 'direct_normal_irradiance', 'diffuse_radiation', 'shortwave_radiation'] as const
@@ -29,9 +29,10 @@ export function thermalZoneDetails(room: string): { zoneId: string; inputs?: Inp
   if (zone) return { zoneId, inputs: zone }
   return { zoneId, blocker: 'Données thermiques non renseignées.' }
 }
-export const finderExclusions: Readonly<Record<string, string | undefined>> = Object.fromEntries(
-  Object.entries(data.finderExclusions).filter(([id]) => !confirmedUsableRooms.has(id)),
-)
+export const finderExclusions: Readonly<Record<string, string | undefined>> = {
+  ...Object.fromEntries(Object.entries(data.finderExclusions).filter(([id]) => !confirmedUsableRooms.has(id))),
+  ...Object.fromEntries(Array.from(confirmedRestrictedRooms, id => [id, 'Accès restreint confirmé'])),
+}
 
 function asRecord(value: unknown): Record<string, unknown> {
   if (!value || typeof value !== 'object') throw new Error('Réponse météo non valide')

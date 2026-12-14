@@ -14,7 +14,7 @@ The heatmap uses a browser-side passive hourly simulation, not local measurement
 | approximation de température intérieure, base scientifique, ISO 13790, 5R1C, typologie | [Physical room-temperature estimation](thermal-model-research.md) | Find research evidence, model reference and project design |
 | azimut, orientation façade, nord/sud, Google Maps, SVG vs réalité | [Facade registration and runtime model](thermal-model-5r1c.md#facade-registration) | Diagnose real bearings independently of display rotation |
 | données, patrimoine, isolation, construction, capteur, tests | [Data and validation](data-validation.md) | Prepare collection, resolve missing evidence or design experiments |
-| heatmap, couleurs, badge, popup, téléphone, repérer, chaud/frais, mode Expert, compte, Google, profils | [Webapp and delivery](webapp.md) | Find implemented interactions and deferred personalization |
+| heatmap, couleurs, badge, popup, téléphone, repérer, chaud/frais, mode Expert, compte, profils | [Webapp and delivery](webapp.md) | Find implemented interactions and deferred personalization |
 | code, React, TypeScript, Vite, SVG, CSV, JSON, API météo, Open-Meteo, SunCalc, soleil, fallback, hébergement | [Technical architecture](technical.md) | Find implementation, data build and weather owners |
 
 ## Existing evidence / assets

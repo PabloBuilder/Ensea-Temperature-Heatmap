@@ -66,11 +66,9 @@ function AccountPanel({ profile }: { profile: Profile }) {
 
 export type ProfileDialogMode = 'entry' | 'account' | 'questions'
 
-export function RoomProfileDialog({ profile, mode, fromGoogle, onGoogle, onClose, onQuestions, onGuest, onComplete, onResume }: {
+export function RoomProfileDialog({ profile, mode, onClose, onQuestions, onGuest, onComplete, onResume }: {
   profile: Profile
   mode: ProfileDialogMode
-  fromGoogle: boolean
-  onGoogle: () => void
   onClose: () => void
   onQuestions: () => void
   onGuest: () => void
@@ -106,14 +104,6 @@ export function RoomProfileDialog({ profile, mode, fromGoogle, onGoogle, onClose
       <h2 id="profile-title" ref={title} tabIndex={-1}>{mode === 'questions' ? 'Préciser mon besoin' : profile.account ? 'Mon profil' : 'Connexion'}</h2>
       {mode === 'questions' ? <Questions initial={profile.preferences} connected={!!profile.account} onComplete={onComplete} /> : (
         <>
-          {profile.configured && profile.ready && !profile.account && (
-            <div className="profile-actions">
-              <button type="button" disabled={profile.busy} onClick={onGoogle}>Continuer avec Google</button>
-            </div>
-          )}
-          {fromGoogle && profile.ready && !profile.account && !profile.busy && !profile.notice && (
-            <p className="profile-note" role="status">La connexion Google n’a pas abouti. Vous pouvez réessayer ou continuer sans compte.</p>
-          )}
           <AccountPanel profile={profile} />
           <div className="profile-actions">
             {mode === 'entry' && !profile.account && <button type="button" onClick={onGuest}>Continuer sans compte</button>}
