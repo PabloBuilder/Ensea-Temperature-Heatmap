@@ -204,7 +204,7 @@ def write_table(name, headers, rows, check):
     content = output.getvalue().encode('utf-8-sig')
     target = DATA / name
     if check:
-        if target.read_bytes() != content:
+        if target.read_bytes().replace(b'\r\n', b'\n') != content:
             raise SystemExit(f'Stale output: {target}')
     else:
         target.write_bytes(content)

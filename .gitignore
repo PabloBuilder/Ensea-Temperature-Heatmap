@@ -1,4 +1,12 @@
 node_modules/
 dist/
 *.local
+.env
+.env.*
+!.env.example
 coverage/
+
+# Fichiers locaux : brouillon de rendu et état de la CLI Supabase.
+/rendu/main.c
+/supabase/.temp/
+/supabase/.branches/

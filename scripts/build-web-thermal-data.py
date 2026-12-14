@@ -14,6 +14,26 @@ model = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(model)
 
 
+def source_types(filename):
+    with (model.DATA / filename).open(encoding='utf-8-sig', newline='') as source:
+        is_c = filename == 'Batiment_C_44_salles.csv'
+        reader = csv.reader(source, delimiter=';' if is_c else ',')
+        if not is_c:
+            for _ in range(3):
+                next(reader)
+        column = next(reader).index('Type de salle')
+        return {reader.line_num: row[column].strip() for row in reader if len(row) > column}
+
+
+def write_generated(path, content, check):
+    data = content.encode('utf-8')
+    if check:
+        if not path.exists() or path.read_bytes().replace(b'\r\n', b'\n') != data:
+            raise SystemExit(f'Stale generated file: {path.name}')
+    else:
+        path.write_bytes(data)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true')
@@ -27,12 +47,20 @@ def main():
     zone_by_room = {}
     zones = {}
     finder_exclusions = {}
+    types = {filename: source_types(filename) for filename in (
+        'bat A tab.csv', 'Batiment_C_44_salles.csv', 'bat D tab.csv',
+    )}
+    catalog = {}
     for row in rows:
         room, zone = (row[k] for k in ('id_carte', 'id_zone_thermique'))
         if room in zone_by_room:
             raise ValueError(f'Duplicate room: {room}')
         zone_by_room[room] = zone
-        usage = row['statut_usage_csv']
+        usage = row['statut_usage_csv'].strip()
+        filename, line = row['fichier_csv_source'], row['ligne_csv_source']
+        room_type = types[filename][int(line)] if filename and line else ''
+        if room_type or usage:
+            catalog[room] = dict(type=room_type, status=usage)
         if usage.casefold().startswith(('non utilisable', 'non exploitable')):
             finder_exclusions[room] = usage
         inputs, issue = model.prepare_room(row, contacts.get(zone, {}))
@@ -48,12 +76,9 @@ def main():
         compact.extend('    ' + json.dumps(key) + ': ' + json.dumps(value, ensure_ascii=False) + (',' if j < len(entries)-1 else '')
                        for j, (key, value) in enumerate(entries.items()))
         compact.append('  }' + (',' if i < len(data)-1 else ''))
-    result = '\n'.join([*compact, '}']) + '\n'
-    if args.check:
-        if target.read_bytes() != result.encode('utf-8'):
-            raise SystemExit('Browser inputs are stale')
-    else:
-        target.write_bytes(result.encode('utf-8'))
+    write_generated(target, '\n'.join([*compact, '}']) + '\n', args.check)
+    entries = [f'  {json.dumps(key)}: {json.dumps(value, ensure_ascii=False)}' for key, value in catalog.items()]
+    write_generated(target.with_name('room-catalog.json'), '{\n' + ',\n'.join(entries) + '\n}\n', args.check)
     print(f'{len(zone_by_room)} room polygons, {len(zones)} thermal zones')
 
 

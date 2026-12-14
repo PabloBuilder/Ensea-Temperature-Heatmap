@@ -1,7 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrowRight, BookOpen, Building2, ChevronRight, FlaskConical, Map as MapIcon, Minus, Moon, Plus, RotateCcw, Snowflake, Sun } from 'lucide-react'
 import { FloorPlan, getFloorDrawing } from './FloorPlan'
-import { findCampusRooms } from './campus-finder'
+import { findCampusRooms, findEquipmentRooms } from './campus-finder'
+import { hasRelevantEquipment, roomEquipment } from './equipment'
+import { RoomProfilePanel } from './RoomProfilePanel'
+import { useRoomProfile } from './room-profile'
+import { matchesRoomPreferences, roomUsage } from './room-usage'
 import { WeatherPanel } from './WeatherPanel'
 import { TechnicalView } from './TechnicalView'
 import { thermalColor, thermalGradient, buildings, demoFloor } from './model'
@@ -37,7 +41,10 @@ function readThemePreference(): boolean {
 export default function App() {
   const [floor, setFloor] = useState<FloorRef>(demoFloor)
   const [direction, setDirection] = useState<Direction | null>(null)
+  const [withEquipment, setWithEquipment] = useState(false)
   const [selectedRoom, setSelectedRoom] = useState<string>()
+  const [locatedRoom, setLocatedRoom] = useState<string>()
+  const profile = useRoomProfile()
   const [hover, setHover] = useState<{ id: string; left: number; top: number; above: boolean }>()
   const [zoom, setZoom] = useState(1)
   const [expertMode, setExpertMode] = useState(readExpertPreference)
@@ -84,15 +91,28 @@ export default function App() {
   const hasThermalData = ratings.length > 0
   const activeRoom = hover?.id ?? selectedRoom
   const selectedZone = drawing?.rooms.find(({ id }) => id === activeRoom)
+  const selectedUsage = activeRoom ? roomUsage(activeRoom) : undefined
   const selectedEstimate = activeRoom ? snapshot?.rooms[activeRoom] : undefined
   const selectedBlocker = activeRoom ? thermalBlocker(activeRoom) : undefined
   const selectedDetails = activeRoom && expertMode ? thermalZoneDetails(activeRoom) : undefined
   const pendingRooms = new Set(snapshot ? [] : drawing?.rooms.filter(({ id }) => !thermalBlocker(id)).map(({ id }) => id))
-  const results = direction ? findCampusRooms(ratingsById.values(), direction, finderExclusions) : null
+  const equipmentLabel = direction === 'warm' ? 'Chauffage' : 'Climatisation'
+  const eligible = (id: string) => matchesRoomPreferences(id, profile.preferences)
+  const equipmentResults = withEquipment && direction ? findEquipmentRooms(direction, finderExclusions, roomEquipment, eligible) : []
+  const equipmentResultIds = new Set(equipmentResults.map(({ id }) => id))
+  // Mark all known equipped rooms on the plan, even when excluded from recommendations.
+  const equipmentRooms = new Set(withEquipment && direction ? (drawing?.rooms ?? []).filter(({ id }) => hasRelevantEquipment(id, direction)).map(({ id }) => id) : [])
+  const results = direction ? findCampusRooms(ratingsById.values(), direction, finderExclusions, equipmentResultIds, eligible) : null
+
+  function clearLocation() {
+    setHover(undefined)
+    setLocatedRoom(undefined)
+    setSelectedRoom(undefined)
+  }
 
   function openFloor(next: FloorRef, room?: string) {
     setFloor(next)
-    setHover(undefined)
+    clearLocation()
     setSelectedRoom(room)
     setZoom(1)
     if (viewport.current) viewport.current.scrollTo(0, 0)
@@ -100,6 +120,7 @@ export default function App() {
 
   function locate(target: FloorRef = demoFloor, room?: string) {
     openFloor(target, room)
+    setLocatedRoom(room)
     requestAnimationFrame(() => {
       mapHeading.current?.focus({ preventScroll: true })
       mapHeading.current?.scrollIntoView({ block: 'nearest' })
@@ -295,10 +316,16 @@ export default function App() {
                   </span>
                 </div>
 
+                {locatedRoom && (
+                  <div className="map-location">
+                    <span>Salle repérée : <strong>{locatedRoom}</strong></span>
+                    <button type="button" onClick={() => { clearLocation(); mapHeading.current?.focus() }}>Revenir à la heatmap</button>
+                  </div>
+                )}
                 <div
                   className={`map-frame${drawing ? '' : ' map-frame-empty'}`}
                   ref={frame}
-                  onKeyDown={e => { if (e.key === 'Escape') { setHover(undefined); setSelectedRoom(undefined) } }}
+                  onKeyDown={e => { if (e.key === 'Escape') clearLocation() }}
                 >
                   {drawing ? (
                     <>
@@ -318,11 +345,15 @@ export default function App() {
                             drawing={drawing}
                             ratings={ratings}
                             selectedRoom={selectedRoom}
+                            locatedRoom={locatedRoom}
                             hoveredRoom={hover?.id}
                             infoId="room-info"
                             pendingRooms={pendingRooms}
-                            onSelectRoom={id => { setHover(undefined); setSelectedRoom(current => current === id ? undefined : id) }}
+                            equipmentRooms={equipmentRooms}
+                            equipmentLabel={equipmentLabel}
+                            onSelectRoom={id => { if (locatedRoom) return; setHover(undefined); setSelectedRoom(current => current === id ? undefined : id) }}
                             onHoverRoom={(id, point) => {
+                              if (locatedRoom) return
                               const bounds = frame.current?.getBoundingClientRect()
                               if (!id || !point || !bounds) { setHover(undefined); return }
                               const y = point.clientY - bounds.top
@@ -346,6 +377,10 @@ export default function App() {
                             <span>Niv. {floor.level}</span>
                           </div>
                           {selectedZone.name && <span className="room-info-name">{selectedZone.name}</span>}
+                          {selectedUsage?.type && selectedUsage.type !== selectedZone.name && <span className="room-info-name">{selectedUsage.type}</span>}
+                          {selectedUsage?.access === 'excluded' && <span className="room-info-issue">Non recommandée selon l’inventaire</span>}
+                          {selectedUsage?.access === 'unknown' && <span className="room-info-issue">Accès non renseigné pour le Localisateur</span>}
+                          {activeRoom && equipmentRooms.has(activeRoom) && <span className="room-info-name">{equipmentLabel} présente — fonctionnement supposé. Température simulée sans équipement.</span>}
                           {selectedEstimate && 'temperature' in selectedEstimate ? (
                             <strong className="room-info-temperature mono">{degrees(selectedEstimate.temperature)}</strong>
                           ) : (
@@ -395,6 +430,7 @@ export default function App() {
                   </div>
                   <div className="map-micro-keys">
                     <span className="key-uncomputed">Non calculé</span>
+                    {withEquipment && direction && <span><span className="equipment-badge">{direction === 'cool' ? 'C' : 'R'}</span> {equipmentLabel} présente</span>}
                     {!!drawing?.referenceSpaces?.length && <span className="key-ref">Hors carte</span>}
                   </div>
                 </div>
@@ -408,7 +444,7 @@ export default function App() {
                       type="button"
                       className="find-cool"
                       aria-pressed={direction === 'cool'}
-                      onClick={() => { setDirection(direction === 'cool' ? null : 'cool'); setSelectedRoom(undefined) }}
+                      onClick={() => { setDirection(direction === 'cool' ? null : 'cool'); clearLocation() }}
                     >
                       <Snowflake size={15} aria-hidden="true" /> Frais
                     </button>
@@ -416,17 +452,35 @@ export default function App() {
                       type="button"
                       className="find-warm"
                       aria-pressed={direction === 'warm'}
-                      onClick={() => { setDirection(direction === 'warm' ? null : 'warm'); setSelectedRoom(undefined) }}
+                      onClick={() => { setDirection(direction === 'warm' ? null : 'warm'); clearLocation() }}
                     >
                       <Sun size={15} aria-hidden="true" /> Chaud
                     </button>
                   </div>
                 </div>
 
+                <RoomProfilePanel profile={profile} />
+                <label className="equipment-toggle">
+                  <input type="checkbox" checked={withEquipment} onChange={event => setWithEquipment(event.target.checked)} />
+                  Prendre en compte les équipements
+                </label>
+                {withEquipment && <p className="equipment-note">{direction ? 'Équipement connu supposé fonctionnel ; températures simulées sans équipement. Inventaire incomplet : absence de repère ne signifie pas absence d’équipement.' : 'Choisissez Frais ou Chaud pour afficher les équipements correspondants.'}</p>}
+
                 <div aria-live="polite">
                   {results && (
                     <div className="results">
+                      {equipmentResults.length > 0 && <>
+                        <p className="equipment-group">Équipées en priorité · sans ordre thermique</p>
+                        <div className="result-buttons">
+                          {equipmentResults.map(({ id, floor: target }) => <button type="button" key={id} onClick={() => locate(target, id)} aria-label={`Repérer ${id}, ${equipmentLabel}, bâtiment ${target.buildingId}, niveau ${target.level}`}>
+                            <span className="equipment-badge">{direction === 'cool' ? 'C' : 'R'}</span>
+                            <span>{id} · niv. {target.level}</span><span>{equipmentLabel}</span><ArrowRight size={13} aria-hidden="true" />
+                          </button>)}
+                        </div>
+                      </>}
                       {results.length ? (
+                        <>
+                        {equipmentResults.length > 0 && <p className="equipment-group">Meilleures simulations passives restantes</p>}
                         <div className="result-buttons">
                           {results.map(({ room, fill, floor: target }) => (
                             <button type="button" key={room.id} onClick={() => locate(target, room.id)} aria-label={`Repérer ${room.id}, bâtiment ${target.buildingId}, niveau ${target.level}`}>
@@ -437,9 +491,10 @@ export default function App() {
                             </button>
                           ))}
                         </div>
-                      ) : (
-                        <p className="result-empty">Aucune salle calculée et recommandable sur le campus.</p>
-                      )}
+                        </>
+                      ) : equipmentResults.length === 0 ? (
+                        <p className="result-empty">{loading ? 'Calcul en cours…' : !snapshot ? 'Le classement thermique est indisponible sans données météo.' : 'Aucune salle calculée ne correspond à ces critères parmi les salles exploitables.'}</p>
+                      ) : null}
                     </div>
                   )}
                 </div>

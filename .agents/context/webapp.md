@@ -12,7 +12,8 @@ Intent: heatmap, plans 2D, mobile/PC, badge, fiche salle, couleurs, repérer du 
 ## Campus-wide finder
 
 - [`findCampusRooms`](../../src/campus-finder.ts) ranks currently simulated, mapped rooms across all displayed buildings and floors, not the current floor. Includes temperatures within 0.2 °C of the best in the requested direction. Selecting a result opens its exact building/floor and selects the room. [`campus-finder.test.ts`](../../src/campus-finder.test.ts) checks cross-floor rankings and exclusions.
-- Known inventory restrictions remove rooms from recommendations without necessarily removing their heatmap estimate. Missing access data is not authorization. No live occupancy, availability or reservations are displayed. Historical summer scenario rankings are not finder inputs. No active-equipment switch in the live view.
+- [`room-usage.ts`](../../src/room-usage.ts) requires CSV `Exploitable` and no explicit restricted-access type; missing statuses stay out of recommendations, including when searching without a profile or using the optional equipment branch. Eligible rooms can be filtered by solo/group work and an on-site workstation before thermal ranking. Excluded rooms can still have estimates. No occupancy, schedules or reservations are checked.
+- Selecting a recommendation puts the exact plan into a focus view: the target keeps its thermal color, other rooms are muted, and **Revenir à la heatmap** restores normal exploration. Normal map interaction does not activate this view.
 
 ## Expert and method views
 
@@ -21,8 +22,8 @@ Intent: heatmap, plans 2D, mobile/PC, badge, fiche salle, couleurs, repérer du 
 
 ## Delivery
 
-The React/Vite app runs without an application server, account system or database. Free static hosting is the target, not a deployment claim. See [technical architecture](technical.md) for builds, weather and data generation.
+The React/Vite app and finder run without an account or database. The GitHub Pages workflow builds `dist/`; it does not provision Supabase or confirm a deployment. See [configuration](../../README.md) and [technical architecture](technical.md).
 
-## Deferred personalization
+## Optional saved preferences
 
-Optional future self-declared profiles may filter advice without changing common thermal meaning. No school identity validation, door control, profile storage or role-filtering implementation selected. Compatibility advice is not live occupancy or access control. See [future directions](future.md).
+[`RoomProfilePanel.tsx`](../../src/RoomProfilePanel.tsx) holds the optional needs form. [`room-profile.ts`](../../src/room-profile.ts) connects to Supabase with a public key when configured: code by email, explicit save, load and deletion of preferences. The [migration](../../supabase/migrations/20260101000000_room_profiles.sql) restricts each account to its own profile. Guest preferences are session-only. No institutional SSO, role filtering or door access control.

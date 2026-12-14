@@ -36,20 +36,23 @@ export function getFloorDrawing({ buildingId, level }: FloorRef) {
   return undefined
 }
 
-export function FloorPlan({ floor, drawing, ratings, compact = false, selectedRoom, hoveredRoom, infoId, pendingRooms, onSelectRoom, onHoverRoom }: {
+export function FloorPlan({ floor, drawing, ratings, compact = false, selectedRoom, locatedRoom, hoveredRoom, infoId, pendingRooms, equipmentRooms, equipmentLabel, onSelectRoom, onHoverRoom }: {
   floor: FloorRef
   drawing: FloorDrawing
   ratings: RoomRating[]
   compact?: boolean
   selectedRoom?: string
+  locatedRoom?: string
   hoveredRoom?: string
   infoId?: string
   pendingRooms?: ReadonlySet<string>
+  equipmentRooms?: ReadonlySet<string>
+  equipmentLabel?: string
   onSelectRoom?: (id: string) => void
   onHoverRoom?: (id?: string, point?: { clientX: number; clientY: number }) => void
 }) {
   const byId = new Map(ratings.map((item) => [item.room.id, item]))
-  const interactive = !compact && !!onSelectRoom
+  const interactive = !compact && !locatedRoom && !!onSelectRoom
   // C's original drawing is 680 × 460, with the bridge at the top.
   const rotated = floor.buildingId === 'C'
   const upright = (x: number, y: number, angle = 0) => rotated || angle ? `rotate(${angle + (rotated ? 90 : 0)} ${x} ${y})` : undefined
@@ -57,7 +60,7 @@ export function FloorPlan({ floor, drawing, ratings, compact = false, selectedRo
     <svg className={compact ? 'mini-plan' : 'floor-plan'} viewBox={rotated ? '0 0 460 680' : drawing.viewBox ?? (compact ? '10 14 660 478' : '0 0 680 500')}
       aria-hidden={compact || undefined}
       aria-label={compact ? undefined : `Bâtiment ${floor.buildingId} — niveau ${floor.level}`}
-      aria-description={compact ? undefined : `Plan schématique non coté. ${ratings.length ? 'Les couleurs représentent des températures simulées sans chauffage ni climatisation.' : 'Aucune donnée thermique pour ce niveau.'}`}
+      aria-description={compact ? undefined : locatedRoom ? `Salle repérée : ${locatedRoom}. Les autres salles sont atténuées.` : `Plan schématique non coté. ${ratings.length ? 'Les couleurs représentent des températures simulées sans chauffage ni climatisation.' : 'Aucune donnée thermique pour ce niveau.'}`}
       role={compact ? undefined : interactive ? 'group' : 'img'}>
       <g transform={rotated ? 'translate(0 680) rotate(-90)' : undefined}>
       {drawing.exteriorLines && <path d={drawing.exteriorLines} fill="none" stroke="var(--plan-detail)" strokeWidth={compact ? 3 : 1.4} opacity=".75" aria-hidden="true" pointerEvents="none" />}
@@ -76,10 +79,11 @@ export function FloorPlan({ floor, drawing, ratings, compact = false, selectedRo
         const selected = selectedRoom === id
         const hovered = hoveredRoom === id
         const pending = !item && pendingRooms?.has(id)
+        const dimmed = !!locatedRoom && locatedRoom !== id
         return (
-          <g key={id} data-room-id={id} className={`plan-room${selected ? ' is-selected' : ''}${hovered ? ' is-hovered' : ''}`}
+          <g key={id} data-room-id={id} className={`plan-room${selected ? ' is-selected' : ''}${hovered ? ' is-hovered' : ''}${dimmed ? ' is-dimmed' : ''}`}
             role={interactive ? 'button' : undefined} tabIndex={interactive ? 0 : undefined}
-            aria-label={interactive ? `${name ?? `Salle ${label}`}${item ? '' : pending ? ', en attente de météo' : ', température non calculée'}` : undefined}
+            aria-label={interactive ? `${name ?? `Salle ${label}`}${item ? '' : pending ? ', en attente de météo' : ', température non calculée'}${equipmentRooms?.has(id) ? `, ${equipmentLabel}` : ''}` : undefined}
             aria-pressed={interactive ? selected : undefined} aria-describedby={interactive && (selected || hovered) ? infoId : undefined}
             onPointerEnter={interactive ? e => { if (e.pointerType === 'mouse') onHoverRoom?.(id, e) } : undefined}
             onPointerLeave={interactive ? e => { if (e.pointerType === 'mouse') onHoverRoom?.() } : undefined}
@@ -93,16 +97,16 @@ export function FloorPlan({ floor, drawing, ratings, compact = false, selectedRo
                 if (!event.repeat) onSelectRoom?.(id)
               }
             } : undefined}>
-            <path className="room-surface" d={d} fill={item?.fill ?? 'var(--plan-uncomputed)'} stroke="var(--plan-stroke)" strokeWidth={compact ? 4 : 1.65} />
+            <path className="room-surface" d={d} fill={dimmed ? 'var(--plan-fixture)' : item?.fill ?? 'var(--plan-uncomputed)'} stroke="var(--plan-stroke)" strokeWidth={compact ? 4 : 1.65} />
             {!compact && <g pointerEvents="none" aria-hidden={interactive || undefined}>
               <g transform={upright(x, y)}>
               <text x={x} y={y} textAnchor="middle" dominantBaseline="middle" fill={item ? (isDarkFill(item.fill) ? '#ffffff' : '#1d1d1b') : 'var(--ink)'} className={`room-label${floor.buildingId === 'D' ? ' room-label-d' : ''}${label.length > 3 ? ' room-label-long' : ''}${item && isDarkFill(item.fill) ? ' room-label-light' : ''}`}>{label}</text>
               {!item && <g className="room-no-estimate" transform={`translate(${x} ${y + (floor.buildingId === 'D' ? 16 : 18)})`}>
                 <circle r="5" /><path fill="none" d={pending ? 'M0 -2.5V0L2 1.5' : 'M-2.25 0h4.5'} />
               </g>}
-              {item?.optimal && <g transform={`translate(${badge?.[0] ?? x} ${badge?.[1] ?? y + 25})`}>
+              {equipmentRooms?.has(id) && <g transform={`translate(${badge?.[0] ?? x} ${badge?.[1] ?? y + 25})`}>
                 <circle r="8.5" fill="#174b53" />
-                <path d="M0-4V4M-3.5-2L3.5 2M-3.5 2L3.5-2" stroke="#fff" strokeWidth="1.15" strokeLinecap="round" />
+                <text textAnchor="middle" dominantBaseline="central" fill="#fff" fontSize="11" fontWeight="700">{equipmentLabel === 'Climatisation' ? 'C' : 'R'}</text>
               </g>}
               </g>
               <path className="room-highlight" d={d} fill="none" />

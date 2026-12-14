@@ -208,7 +208,25 @@ svg { flex-shrink: 0; }
 
 /* ── Finder ────────────────────────────────────────────────────────── */
 .finder { padding: 12px; }
+.equipment-toggle { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: .82rem; font-weight: 700; cursor: pointer; }
+.equipment-toggle input { accent-color: var(--ensea-solid); }
+.equipment-note { margin: 6px 0 0; color: var(--muted); font-size: .74rem; line-height: 1.4; }
+.equipment-group { margin: 12px 0 6px; font-size: .78rem; font-weight: 700; }
+.equipment-badge { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; flex: 0 0 18px; border-radius: 50%; background: #174b53; color: #fff; font-size: 11px; font-weight: 700; }
 .finder-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.usage-profile { margin-top: 12px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 7px; font-size: .82rem; }
+.usage-profile summary { font-weight: 720; cursor: pointer; }
+.profile-field, .profile-check, .profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; margin-top: 9px; }
+.profile-field input, .profile-field select { min-width: 0; max-width: 100%; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 5px; padding: 4px 6px; }
+.profile-check input { accent-color: var(--ensea-solid); }
+.profile-note { margin: 6px 0 0; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
+.profile-note:empty { margin: 0; }
+.profile-cloud { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+.map-location { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; font-size: .82rem; padding: 8px 0; }
+.profile-actions button, .map-location button { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 6px; padding: 4px 8px; min-height: 32px; }
+.profile-actions button:hover:not(:disabled), .map-location button:hover { border-color: var(--ensea); background: var(--ensea-soft); }
+.plan-room.is-dimmed { opacity: .46; }
+.plan-room.is-dimmed .room-label { fill: var(--ink); }
 .finder h2 { font-size: .9rem; font-weight: 800; letter-spacing: -.02em; }
 .find-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; flex: 1 1 180px; max-width: 260px; }
 .find-buttons button { display: inline-flex; justify-content: center; align-items: center; gap: 6px; min-height: 36px; padding: 5px 10px; border: 1px solid; border-radius: 8px; font-size: .8rem; font-weight: 760; transition: background 120ms ease, border-color 120ms ease; }
@@ -405,3 +423,77 @@ svg { flex-shrink: 0; }
 :root[data-theme='dark'] .formula-hero { background: linear-gradient(180deg, rgba(227, 75, 141, .08) 0%, rgba(227, 75, 141, .16) 100%); }
 :root[data-theme='dark'] .formula-badge { background: var(--surface); }
 :root[data-theme='dark'] .chain-input { background: rgba(56, 198, 232, .08); border-color: rgba(56, 198, 232, .28); }
+
+/* ── Airy Collapsible Technical View & Animations ─────────────────── */
+.tech-hero-card { padding: 18px 20px; display: grid; gap: 16px; border-top: 3px solid var(--ensea); }
+.flow-header .step-tag { display: inline-flex; align-items: center; gap: 6px; color: var(--ensea); }
+
+.flow-track { display: grid; gap: 10px; }
+.flow-segment { display: grid; gap: 8px; align-items: center; }
+.flow-node { display: grid; gap: 3px; text-align: left; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface-alt); transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease, background 180ms ease; }
+.flow-node:hover { border-color: var(--ensea-border); transform: translateY(-2px); }
+.flow-node.is-selected { border-color: var(--ensea); background: var(--ensea-soft); box-shadow: 0 6px 18px rgba(166, 0, 76, .12); }
+.flow-node.flow-input.is-selected { border-color: var(--cyan); background: rgba(0, 170, 208, .1); box-shadow: 0 6px 18px rgba(0, 126, 155, .14); }
+.flow-kicker { font-size: .66rem; font-weight: 760; text-transform: uppercase; letter-spacing: .05em; color: var(--subtle); }
+.flow-node.is-selected .flow-kicker { color: var(--ensea); }
+.flow-node.flow-input.is-selected .flow-kicker { color: var(--cyan); }
+.flow-node strong { font-size: .9rem; font-weight: 820; color: var(--ink); }
+.flow-symbol { font-size: .74rem; color: var(--muted); }
+
+.flow-connector { position: relative; width: 2px; height: 22px; margin-inline: auto; background: var(--line-strong); border-radius: 99px; overflow: hidden; }
+.flow-pulse { position: absolute; left: -2px; top: -10px; width: 6px; height: 10px; border-radius: 99px; background: var(--ensea); animation: flowVertical 1.8s ease-in-out infinite; }
+
+@keyframes flowVertical {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(32px); opacity: 0; }
+}
+
+@keyframes flowHorizontal {
+  0% { transform: translateX(0); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(40px); opacity: 0; }
+}
+
+@keyframes panelFadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.flow-caption { padding: 10px 14px; border-radius: 8px; background: var(--surface-alt); border: 1px solid var(--line); font-size: .83rem; color: var(--muted); line-height: 1.5; animation: panelFadeIn 200ms ease; }
+.flow-caption strong { color: var(--ink); }
+
+.accordion-stack { display: grid; gap: 12px; }
+.tech-accordion { overflow: hidden; transition: border-color 160ms ease, box-shadow 160ms ease; }
+.tech-accordion.is-open { border-color: var(--line-strong); box-shadow: 0 4px 16px rgba(29, 29, 27, .05); }
+.accordion-trigger { width: 100%; display: flex; align-items: center; gap: 13px; padding: 15px 18px; border: 0; background: transparent; text-align: left; transition: background 140ms ease; }
+.accordion-trigger:hover { background: var(--surface-alt); }
+.accordion-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--ensea-soft); color: var(--ensea); flex-shrink: 0; }
+.accordion-head { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.accordion-head strong { font-size: .96rem; font-weight: 810; color: var(--ink); letter-spacing: -.015em; }
+.accordion-head small { font-size: .78rem; color: var(--muted); line-height: 1.35; }
+.accordion-chevron { color: var(--subtle); flex-shrink: 0; transition: transform 220ms ease, color 160ms ease; }
+.tech-accordion.is-open .accordion-chevron { transform: rotate(180deg); color: var(--ensea); }
+.accordion-body { padding: 4px 18px 18px; border-top: 1px solid var(--line); display: grid; gap: 14px; animation: panelFadeIn 220ms ease; }
+
+.formula-steps-col { display: grid; gap: 12px; }
+.tech-two-col { display: grid; gap: 18px; align-items: start; }
+.limits-box { display: grid; gap: 10px; padding: 14px 16px; border-radius: 9px; background: var(--surface-alt); border: 1px solid var(--line); }
+.limits-box h3 { display: flex; align-items: center; gap: 7px; font-size: .88rem; font-weight: 800; color: var(--ink); }
+.limits-box h3 svg { color: var(--ensea); }
+
+@media (min-width: 960px) {
+  .flow-track { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  .flow-segment { grid-template-columns: minmax(0, 1fr) 32px; gap: 0; }
+  .flow-segment:last-child { grid-template-columns: minmax(0, 1fr); }
+  .flow-connector { width: 32px; height: 2px; margin-inline: 0; }
+  .flow-pulse { top: -2px; left: -10px; width: 12px; height: 6px; animation-name: flowHorizontal; }
+  .tech-two-col { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-pulse, .flow-caption, .accordion-body { animation: none !important; }
+  .flow-node, .accordion-chevron { transition: none !important; }
+}

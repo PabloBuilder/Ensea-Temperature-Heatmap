@@ -4,7 +4,7 @@ Intent: React, TypeScript, Vite, CSS, Vitest, SVG, CSV, JSON, Open-Meteo, SunCal
 
 ## Stack and runtime owners
 
-- [`package.json`](../../package.json) and [`vite.config.ts`](../../vite.config.ts): client-side React + TypeScript + Vite, CSS, relative build base and Vitest. Use `npm run dev`, `npm run build`, `npm test`. No server, database or credentials required by the current app. Free hosting and mobile usability are project targets, not verified deployment or physical-device checks.
+- [`package.json`](../../package.json) and [`vite.config.ts`](../../vite.config.ts): client-side React + TypeScript + Vite, CSS, relative build base and Vitest. Use `npm run dev`, `npm run build`, `npm test`. The map and finder need no application server or database. Optional synchronization uses Supabase with a public key; the GitHub Pages workflow and SMTP setup require configuration. No public deployment or physical-device check is implied.
 - [`App.tsx`](../../src/App.tsx) orchestrates the map and views; [webapp context](webapp.md) routes interaction, finder and Expert features. [`thermal-simulation.ts`](../../src/thermal-simulation.ts) is the browser model/weather normalization; [`use-thermal-simulation.ts`](../../src/use-thermal-simulation.ts) owns the hourly request lifecycle. [`simulate-5r1c.py`](../../scripts/simulate-5r1c.py) is the independent offline calculation/reference tooling; it is not called by the browser.
 
 ## Plans: photos to schematic SVG
@@ -18,7 +18,7 @@ Intent: React, TypeScript, Vite, CSS, Vitest, SVG, CSV, JSON, Open-Meteo, SunCal
 ## Collection and application data
 
 1. Source CSVs + [room crosswalk and plan observations](data-validation.md#evidence-and-next-owners) → [`scripts/build-room-geometry.py`](../../scripts/build-room-geometry.py) → `agregaded data/geometrie-par-salle.csv` and `facades-reperees.csv`.
-2. Geometry + SVG outline contacts from [`read-svg-facades.cjs`](../../scripts/read-svg-facades.cjs) → [`build-web-thermal-data.py`](../../scripts/build-web-thermal-data.py) → [`thermal-zones.json`](../../src/data/thermal-zones.json). This bundles inputs, room-to-zone IDs, blockers and finder exclusions, **not precomputed temperatures**. Run `python -B scripts/build-room-geometry.py` then `python -B scripts/build-web-thermal-data.py` after input changes; both accept `--check`. Keep generated data synchronized with the sources; the Vite build consumes JSON, it does not regenerate it. Python `zoneinfo` must resolve `Europe/Paris` for the offline tools.
+2. Geometry + SVG outline contacts from [`read-svg-facades.cjs`](../../scripts/read-svg-facades.cjs) → [`build-web-thermal-data.py`](../../scripts/build-web-thermal-data.py) → [`thermal-zones.json`](../../src/data/thermal-zones.json). This bundles inputs, room-to-zone IDs, blockers and finder exclusions, **not precomputed temperatures**. The same build emits [`room-catalog.json`](../../src/data/room-catalog.json) with CSV types and statuses keyed by map ID. Run `python -B scripts/build-room-geometry.py` then `python -B scripts/build-web-thermal-data.py` after input changes; both accept `--check`. Keep generated data synchronized with the sources; the Vite build consumes JSON, it does not regenerate it. Python `zoneinfo` must resolve `Europe/Paris` for the offline tools.
 3. Historical scenario reports from [`compare-5r1c-episodes.py`](../../scripts/compare-5r1c-episodes.py) are analysis only. Do not substitute them for current weather-driven results.
 
 ## Approved weather behavior
