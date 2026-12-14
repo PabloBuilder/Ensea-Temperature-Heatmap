@@ -1,0 +1,33 @@
+name: Supabase health check
+
+on:
+  schedule:
+    # Monday and Thursday, 08:23 UTC.
+    - cron: '23 8 * * 1,4'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    env:
+      SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      - name: Check database response
+        shell: bash
+        run: |
+          if [[ "$SUPABASE_URL" != https://* || "$SUPABASE_PUBLISHABLE_KEY" != sb_publishable_* ]]; then
+            echo 'Missing or invalid Supabase repository variables.' >&2
+            exit 1
+          fi
+          response=$(curl --fail --silent --show-error --max-time 15 --retry 2 --retry-max-time 45 \
+            --header "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+            "${SUPABASE_URL%/}/rest/v1/rpc/health_check")
+          if [[ "$response" != true ]]; then
+            echo 'Unexpected database health check response.' >&2
+            exit 1
+          fi
+          echo 'Supabase database responded.'
