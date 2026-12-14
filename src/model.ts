@@ -1,18 +1,28 @@
 import data from './data/demo.json'
 
-// Fixed demo scale shared by every view. Never stretch it to the visible rooms.
+// Fixed thermographic scale shared by every view. Never stretch it to the visible rooms.
 const scale = [
-  [127, 180, 204],
-  [224, 228, 205],
-  [229, 155, 134],
+  [38, 92, 168],
+  [76, 158, 214],
+  [245, 238, 178],
+  [239, 134, 58],
+  [208, 52, 42],
 ] as const
 const rgb = (channels: readonly number[]) => `rgb(${channels.join(', ')})`
 export const thermalGradient = `linear-gradient(90deg in srgb, ${scale.map(rgb).join(', ')})`
 
 export function thermalColor(score: number): string {
-  const position = Math.max(0, Math.min(100, score)) / 50
-  const segment = Math.min(1, Math.floor(position))
+  const maxSegment = scale.length - 1
+  const position = (Math.max(0, Math.min(100, score)) / 100) * maxSegment
+  const segment = Math.min(maxSegment - 1, Math.floor(position))
   return rgb(scale[segment].map((start, i) => Math.round(start + (scale[segment + 1][i] - start) * (position - segment))))
+}
+
+export function isDarkFill(fill?: string): boolean {
+  const match = fill?.match(/\d+/g)
+  if (!match || match.length < 3) return false
+  const [r, g, b] = match.map(Number)
+  return (0.2126 * r + 0.7152 * g + 0.0722 * b) < 138
 }
 
 export type Season = 'cooling' | 'heating'

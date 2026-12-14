@@ -1,0 +1,811 @@
+{
+  "size_inches": [
+    13.333333333333334,
+    7.5
+  ],
+  "layout_count": 5,
+  "slides": [
+    {
+      "index": 0,
+      "part": "/ppt/slides/slide1.xml",
+      "layout": "Diapositive de titre",
+      "shapes": [
+        {
+          "id": 4,
+          "name": "Rectangle 3",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 3.1731,
+            "top": 3.3507,
+            "width": 10.1603,
+            "height": 2.4219
+          },
+          "text_preview": "",
+          "fonts": []
+        },
+        {
+          "id": 5,
+          "name": "Titre 1",
+          "type": "TEXT_BOX (17)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 4.1111,
+            "top": 3.6159,
+            "width": 6.0944,
+            "height": 1.2068
+          },
+          "text_preview": "EMPLACEMENT TITRE\nDE PRESENTATION",
+          "fonts": [
+            "Myriad Pro:34.0"
+          ]
+        },
+        {
+          "id": 6,
+          "name": "Titre 1",
+          "type": "TEXT_BOX (17)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 4.1111,
+            "top": 4.8603,
+            "width": 6.0944,
+            "height": 0.4725
+          },
+          "text_preview": "Sous-titre",
+          "fonts": [
+            "Myriad Pro:23.0"
+          ]
+        },
+        {
+          "id": 7,
+          "name": "Image 6",
+          "type": "PICTURE (13)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 7.3603,
+            "top": 0.6947,
+            "width": 1.7604,
+            "height": 1.9028
+          },
+          "text_preview": null,
+          "fonts": []
+        }
+      ],
+      "layout_part": "/ppt/slideLayouts/slideLayout1.xml"
+    },
+    {
+      "index": 1,
+      "part": "/ppt/slides/slide2.xml",
+      "layout": "Diapositive de titre",
+      "shapes": [
+        {
+          "id": 2,
+          "name": "Rectangle 1",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 1.2213,
+            "top": 1.2023,
+            "width": 3.2162,
+            "height": 4.8132
+          },
+          "text_preview": "Mensarum enim voragines et varias voluptatum inlecebras, ne longius progrediar, praetermitto illuc t",
+          "fonts": [
+            "Myriad Pro:14.0"
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Sous-titre 2",
+          "type": "TEXT_BOX (17)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 1.2213,
+            "top": 0.6218,
+            "width": 3.9603,
+            "height": 0.5187
+          },
+          "text_preview": "TITRE DE PARAGRAPHE",
+          "fonts": [
+            "Myriad Pro:20.0"
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Rectangle 3",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 8.5937,
+            "top": 1.1998,
+            "width": 3.2162,
+            "height": 1.7503
+          },
+          "text_preview": "Mensarum enim voragines et varias voluptatum inlecebras, ne longius progrediar, praetermitto illuc t",
+          "fonts": [
+            "Myriad Pro:14.0"
+          ]
+        },
+        {
+          "id": 5,
+          "name": "Rectangle 4",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 9.7896,
+            "top": 7.0756,
+            "width": 3.2162,
+            "height": 0.2524
+          },
+          "text_preview": "Prénom NOM - Date",
+          "fonts": [
+            "Myriad Pro:9.0"
+          ]
+        },
+        {
+          "id": 6,
+          "name": "Sous-titre 2",
+          "type": "TEXT_BOX (17)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 9.5106,
+            "top": 3.2164,
+            "width": 2.2993,
+            "height": 0.4219
+          },
+          "text_preview": "Texte camembert",
+          "fonts": [
+            "Myriad Pro:18.0"
+          ]
+        },
+        {
+          "id": 7,
+          "name": "Image 6",
+          "type": "PICTURE (13)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 8.9175,
+            "top": 3.7672,
+            "width": 3.5139,
+            "height": 2.625
+          },
+          "text_preview": null,
+          "fonts": []
+        },
+        {
+          "id": 8,
+          "name": "Rectangle 7",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 4.9164,
+            "top": 1.1937,
+            "width": 3.2162,
+            "height": 4.8132
+          },
+          "text_preview": "Mensarum enim voragines et varias voluptatum inlecebras, ne longius progrediar, praetermitto illuc t",
+          "fonts": [
+            "Myriad Pro:14.0"
+          ]
+        },
+        {
+          "id": 9,
+          "name": "Rectangle 8",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 11.1497,
+            "top": 7.0034,
+            "width": 1.7718,
+            "height": 0.05
+          },
+          "text_preview": "",
+          "fonts": []
+        }
+      ],
+      "layout_part": "/ppt/slideLayouts/slideLayout2.xml"
+    },
+    {
+      "index": 2,
+      "part": "/ppt/slides/slide3.xml",
+      "layout": "Diapositive de titre",
+      "shapes": [
+        {
+          "id": 6,
+          "name": "Rectangle 5",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 3.1719,
+            "top": 3.0556,
+            "width": 10.1615,
+            "height": 1.463
+          },
+          "text_preview": "",
+          "fonts": []
+        },
+        {
+          "id": 7,
+          "name": "Titre 1",
+          "type": "TEXT_BOX (17)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 3.7604,
+            "top": 3.0185,
+            "width": 4.3576,
+            "height": 1.463
+          },
+          "text_preview": "EMPLACEMENT TITRE\nDE PRESENTATION",
+          "fonts": [
+            "Myriad Pro:22.0"
+          ]
+        }
+      ],
+      "layout_part": "/ppt/slideLayouts/slideLayout3.xml"
+    },
+    {
+      "index": 3,
+      "part": "/ppt/slides/slide4.xml",
+      "layout": "Diapositive de titre",
+      "shapes": [
+        {
+          "id": 2,
+          "name": "Rectangle 1",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 1.2213,
+            "top": 1.2023,
+            "width": 3.2162,
+            "height": 4.8132
+          },
+          "text_preview": "Mensarum enim voragines et varias voluptatum inlecebras, ne longius progrediar, praetermitto illuc t",
+          "fonts": [
+            "Myriad Pro:14.0"
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Rectangle 2",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 8.5937,
+            "top": 1.1998,
+            "width": 3.2162,
+            "height": 4.8132
+          },
+          "text_preview": "Mensarum enim voragines et varias voluptatum inlecebras, ne longius progrediar, praetermitto illuc t",
+          "fonts": [
+            "Myriad Pro:14.0"
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Rectangle 3",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 9.7896,
+            "top": 7.0756,
+            "width": 3.2162,
+            "height": 0.2524
+          },
+          "text_preview": "Prénom NOM - Date",
+          "fonts": [
+            "Myriad Pro:9.0"
+          ]
+        },
+        {
+          "id": 5,
+          "name": "Rectangle 4",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 4.9164,
+            "top": 1.1937,
+            "width": 3.2162,
+            "height": 4.8132
+          },
+          "text_preview": "Mensarum enim voragines et varias voluptatum inlecebras, ne longius progrediar, praetermitto illuc t",
+          "fonts": [
+            "Myriad Pro:14.0"
+          ]
+        },
+        {
+          "id": 6,
+          "name": "Rectangle 5",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 11.1497,
+            "top": 7.0034,
+            "width": 1.7718,
+            "height": 0.05
+          },
+          "text_preview": "",
+          "fonts": []
+        }
+      ],
+      "layout_part": "/ppt/slideLayouts/slideLayout4.xml"
+    },
+    {
+      "index": 4,
+      "part": "/ppt/slides/slide5.xml",
+      "layout": "Diapositive de titre",
+      "shapes": [
+        {
+          "id": 2,
+          "name": "Rectangle 1",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 1.2213,
+            "top": 1.2023,
+            "width": 3.2162,
+            "height": 4.8132
+          },
+          "text_preview": "• Mensarum enim voragines \n• Varias voluptatum inlecebras\n• Longius progrediar\n• Praetermitto illuc ",
+          "fonts": [
+            "Myriad Pro:14.0"
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Rectangle 3",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 9.7896,
+            "top": 7.0756,
+            "width": 3.2162,
+            "height": 0.2524
+          },
+          "text_preview": "Prénom NOM - Date",
+          "fonts": [
+            "Myriad Pro:9.0"
+          ]
+        },
+        {
+          "id": 6,
+          "name": "Rectangle 5",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 11.1497,
+            "top": 7.0034,
+            "width": 1.7718,
+            "height": 0.05
+          },
+          "text_preview": "",
+          "fonts": []
+        }
+      ],
+      "layout_part": "/ppt/slideLayouts/slideLayout4.xml"
+    },
+    {
+      "index": 5,
+      "part": "/ppt/slides/slide6.xml",
+      "layout": "Diapositive de titre",
+      "shapes": [
+        {
+          "id": 4,
+          "name": "Rectangle 3",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 9.7896,
+            "top": 7.0756,
+            "width": 3.2162,
+            "height": 0.2524
+          },
+          "text_preview": "Prénom NOM - Date",
+          "fonts": [
+            "Myriad Pro:9.0"
+          ]
+        },
+        {
+          "id": 6,
+          "name": "Rectangle 5",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 11.1497,
+            "top": 7.0034,
+            "width": 1.7718,
+            "height": 0.05
+          },
+          "text_preview": "",
+          "fonts": []
+        },
+        {
+          "id": 7,
+          "name": "Rectangle 6",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 0.9711,
+            "top": 1.2023,
+            "width": 10.7178,
+            "height": 5.5201
+          },
+          "text_preview": "Mensarum enim voragines et varias voluptatum inlecebras, ne longius progrediar, praetermitto illuc t",
+          "fonts": [
+            "Myriad Pro:14.0"
+          ]
+        }
+      ],
+      "layout_part": "/ppt/slideLayouts/slideLayout4.xml"
+    },
+    {
+      "index": 6,
+      "part": "/ppt/slides/slide7.xml",
+      "layout": "Diapositive de titre",
+      "shapes": [
+        {
+          "id": 25,
+          "name": "Rectangle 24",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 0.9711,
+            "top": 1.0868,
+            "width": 6.14,
+            "height": 0.3366
+          },
+          "text_preview": "Les couleurs préconisées sur les différents documents sont les suivantes :",
+          "fonts": [
+            "Myriad Pro:14.0"
+          ]
+        },
+        {
+          "id": 26,
+          "name": "Sous-titre 2",
+          "type": "TEXT_BOX (17)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 0.9711,
+            "top": 0.6218,
+            "width": 5.8438,
+            "height": 0.5187
+          },
+          "text_preview": "COLORIMETRIE DES DOCUMENTS",
+          "fonts": [
+            "Myriad Pro:20.0"
+          ]
+        },
+        {
+          "id": 27,
+          "name": "Rectangle 26",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 3.5751,
+            "top": 2.6442,
+            "width": 0.4724,
+            "height": 0.4537
+          },
+          "text_preview": "",
+          "fonts": []
+        },
+        {
+          "id": 28,
+          "name": "Rectangle 27",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 4.1328,
+            "top": 2.572,
+            "width": 0.8067,
+            "height": 0.6059
+          },
+          "text_preview": "R : 166\nV : 0\nB : 76",
+          "fonts": [
+            "Myriad Pro:10.0"
+          ]
+        },
+        {
+          "id": 29,
+          "name": "Rectangle 28",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 5.7626,
+            "top": 2.6442,
+            "width": 0.4724,
+            "height": 0.4537
+          },
+          "text_preview": "",
+          "fonts": []
+        },
+        {
+          "id": 30,
+          "name": "Rectangle 29",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 6.3203,
+            "top": 2.572,
+            "width": 0.8067,
+            "height": 0.6059
+          },
+          "text_preview": "R : 149\nV : 196\nB : 31",
+          "fonts": [
+            "Myriad Pro:10.0"
+          ]
+        },
+        {
+          "id": 31,
+          "name": "Rectangle 30",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 7.9432,
+            "top": 2.6442,
+            "width": 0.4724,
+            "height": 0.4537
+          },
+          "text_preview": "",
+          "fonts": []
+        },
+        {
+          "id": 32,
+          "name": "Rectangle 31",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 8.5008,
+            "top": 2.572,
+            "width": 0.8067,
+            "height": 0.6059
+          },
+          "text_preview": "R : 222\nV : 220\nB : 0",
+          "fonts": [
+            "Myriad Pro:10.0"
+          ]
+        },
+        {
+          "id": 33,
+          "name": "Rectangle 32",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 3.5861,
+            "top": 3.8174,
+            "width": 0.4724,
+            "height": 0.4537
+          },
+          "text_preview": "",
+          "fonts": []
+        },
+        {
+          "id": 34,
+          "name": "Rectangle 33",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 4.1438,
+            "top": 3.7452,
+            "width": 0.8067,
+            "height": 0.6059
+          },
+          "text_preview": "R : 0\nV : 170\nB : 208",
+          "fonts": [
+            "Myriad Pro:10.0"
+          ]
+        },
+        {
+          "id": 35,
+          "name": "Rectangle 34",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 5.7736,
+            "top": 3.8174,
+            "width": 0.4724,
+            "height": 0.4537
+          },
+          "text_preview": "",
+          "fonts": []
+        },
+        {
+          "id": 36,
+          "name": "Rectangle 35",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 6.3313,
+            "top": 3.7452,
+            "width": 0.8067,
+            "height": 0.6059
+          },
+          "text_preview": "R : 233\nV : 81\nB : 27",
+          "fonts": [
+            "Myriad Pro:10.0"
+          ]
+        },
+        {
+          "id": 37,
+          "name": "Rectangle 36",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 3.5861,
+            "top": 5.0012,
+            "width": 0.4724,
+            "height": 0.4537
+          },
+          "text_preview": "",
+          "fonts": []
+        },
+        {
+          "id": 38,
+          "name": "Rectangle 37",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 4.1438,
+            "top": 4.929,
+            "width": 0.8067,
+            "height": 0.6059
+          },
+          "text_preview": "R : 156\nV : 155\nB : 155",
+          "fonts": [
+            "Myriad Pro:10.0"
+          ]
+        },
+        {
+          "id": 39,
+          "name": "Rectangle 38",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 5.7736,
+            "top": 5.0012,
+            "width": 0.4724,
+            "height": 0.4537
+          },
+          "text_preview": "",
+          "fonts": []
+        },
+        {
+          "id": 40,
+          "name": "Rectangle 39",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 6.3313,
+            "top": 4.929,
+            "width": 0.8067,
+            "height": 0.6059
+          },
+          "text_preview": "R : 112\nV : 111\nB : 111",
+          "fonts": [
+            "Myriad Pro:10.0"
+          ]
+        },
+        {
+          "id": 41,
+          "name": "Rectangle 40",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 7.9542,
+            "top": 5.0012,
+            "width": 0.4724,
+            "height": 0.4537
+          },
+          "text_preview": "",
+          "fonts": []
+        },
+        {
+          "id": 42,
+          "name": "Rectangle 41",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 8.5008,
+            "top": 4.929,
+            "width": 0.8067,
+            "height": 0.6059
+          },
+          "text_preview": "R : 29\nV : 29\nB : 27",
+          "fonts": [
+            "Myriad Pro:10.0"
+          ]
+        }
+      ],
+      "layout_part": "/ppt/slideLayouts/slideLayout4.xml"
+    },
+    {
+      "index": 7,
+      "part": "/ppt/slides/slide8.xml",
+      "layout": "Diapositive de titre",
+      "shapes": [
+        {
+          "id": 2,
+          "name": "Rectangle 1",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 6.8263,
+            "top": 2.2397,
+            "width": 3.2162,
+            "height": 1.7503
+          },
+          "text_preview": "Mensarum enim voragines et varias voluptatum inlecebras, ne longius progrediar, praetermitto illuc t",
+          "fonts": [
+            "Myriad Pro:14.0"
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Rectangle 3",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 9.7896,
+            "top": 7.0756,
+            "width": 3.2162,
+            "height": 0.2524
+          },
+          "text_preview": "Prénom NOM - Date",
+          "fonts": [
+            "Myriad Pro:9.0"
+          ]
+        },
+        {
+          "id": 5,
+          "name": "Rectangle 4",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 11.1497,
+            "top": 7.0034,
+            "width": 1.7718,
+            "height": 0.05
+          },
+          "text_preview": "",
+          "fonts": []
+        },
+        {
+          "id": 6,
+          "name": "Image 5",
+          "type": "PICTURE (13)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 3.2107,
+            "top": 2.0675,
+            "width": 3.03,
+            "height": 2.23
+          },
+          "text_preview": null,
+          "fonts": []
+        },
+        {
+          "id": 7,
+          "name": "Rectangle 6",
+          "type": "AUTO_SHAPE (1)",
+          "placeholder": false,
+          "bounds_inches": {
+            "left": 6.4127,
+            "top": 2.1578,
+            "width": 0.05,
+            "height": 1.9544
+          },
+          "text_preview": "",
+          "fonts": []
+        }
+      ],
+      "layout_part": "/ppt/slideLayouts/slideLayout5.xml"
+    }
+  ],
+  "slide_master_count": 5,
+  "layouts_per_master": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}

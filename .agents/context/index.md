@@ -2,7 +2,7 @@
 
 ## Status and evidence
 
-Prototype plus design discovery. `src/model.ts` still uses demo room scores and `src/weather.ts` requests current weather; no scientific room-temperature calculation was verified. Distinguish source behavior from design decisions. Read only the relevant branch.
+The heatmap uses a browser-side passive hourly simulation, not local measurements. `src/App.tsx` consumes `useThermalSimulation`; demo scores retained in `src/model.ts` are not live inputs. See [runtime thermal design](thermal-model-5r1c.md) for entities, limitations and verification. Read only the relevant branch.
 
 ## Intent routes
 
@@ -12,9 +12,10 @@ Prototype plus design discovery. `src/model.ts` still uses demo room scores and 
 | voies futures, évolution, roadmap, étapes, historique, ensoleillement, personnalisation | [Future directions](future.md) | Explore deferred directions, prerequisites and non-commitments |
 | formule, indice, classement, température extérieure, climatisation, chauffage | [Thermal indicator](indicator.md) | Discuss calculation, scientific limits or equipment rules |
 | approximation de température intérieure, base scientifique, ISO 13790, 5R1C, typologie | [Physical room-temperature estimation](thermal-model-research.md) | Find research evidence, model reference and project design |
+| azimut, orientation façade, nord/sud, Google Maps, SVG vs réalité | [Facade registration and runtime model](thermal-model-5r1c.md#facade-registration) | Diagnose real bearings independently of display rotation |
 | données, patrimoine, isolation, construction, capteur, tests | [Data and validation](data-validation.md) | Prepare collection, resolve missing evidence or design experiments |
-| heatmap, couleurs, bâtiment, étage, téléphone, meilleurs endroits, compte | [Webapp and delivery](webapp.md) | Design navigation, recommendations or personalization |
-| code, React, TypeScript, Vite, SVG, CSV, JSON, API météo, Open-Meteo, SunCalc, soleil, fallback, hébergement | [Technical architecture](technical.md) | Select implementation boundaries, prepare assets/data or implement weather resilience |
+| heatmap, couleurs, badge, popup, téléphone, repérer, chaud/frais, mode Expert, compte | [Webapp and delivery](webapp.md) | Find implemented interactions and deferred personalization |
+| code, React, TypeScript, Vite, SVG, CSV, JSON, API météo, Open-Meteo, SunCalc, soleil, fallback, hébergement | [Technical architecture](technical.md) | Find implementation, data build and weather owners |
 
 ## Existing evidence / assets
 
@@ -22,7 +23,7 @@ Prototype plus design discovery. `src/model.ts` still uses demo room scores and 
 - [Original temperature formula](../../formule%20de%20la%20température%20intérieur.md): initial formula sketch, not a validated or finalized specification.
 - [School plans PDF](../../Plans%20ENSEA.pdf) and [building D floor image](../../Batiment%20D-%203%20éme%20etage%20.png): existing assets; contents, coverage, geometry and reuse suitability not inspected during bootstrap.
 
-Latest direction: scientific approximation of indoor air temperature by room, not guaranteed exact temperatures. Keep equipment priority separate from passive thermal estimation. Earlier ranking-only scope does not preclude the research prototype; public temperature display remains undecided.
+Current direction: show explicitly labeled estimates in the webapp and rank across the campus. Active equipment is outside the live passive model. The [project report](../../rendu/V1%20rendu.md) and [sensor protocol](../../rendu/Protocole%20capteur%20temp%C3%A9rture.md) are project evidence, not proof of a measured campaign or deployment.
 
 ## Navigation boundaries
 

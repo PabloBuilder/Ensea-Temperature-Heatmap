@@ -1,0 +1,245 @@
+﻿batiment;niveau;id_carte;id_zone_thermique;cas_frais;cas_comparables;cas_attendus;statut;scenarios_hors_groupe_frais;scenarios_perd_groupe_frais_vs_reference;motifs_non_comparables
+A;0;A01;A01+A02;0;0;140;données insuffisantes;;;Zone commune A01+A02 : enveloppe directionnelle commune non résolue
+A;0;A02;A01+A02;0;0;140;données insuffisantes;;;Zone commune A01+A02 : enveloppe directionnelle commune non résolue
+A;0;A03;A03;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+A;0;A04;A04;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+A;0;A05;A05;140;140;140;parmi les plus fraîches dans les cas testés;;;
+A;0;A06;A06;140;140;140;parmi les plus fraîches dans les cas testés;;;
+A;0;A07;A07;140;140;140;parmi les plus fraîches dans les cas testés;;;
+A;0;A08;A08;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;0;A09;A09;0;0;140;données insuffisantes;;;Calcul différé ou zone non exploitable
+A;0;A09-regie;A09-regie;0;0;140;données insuffisantes;;;"volume_calcule_m3; mur_exterieur_total_estime_m2; vitrage_total_estime_sans_reduction_m2; mur_opaque_total_estime_m2"
+A;0;A015;A015;0;0;140;données insuffisantes;;;"volume_calcule_m3; mur_exterieur_total_estime_m2; vitrage_total_estime_sans_reduction_m2; mur_opaque_total_estime_m2"
+A;1;A101;A101;2;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;1;A102;A102;140;140;140;parmi les plus fraîches dans les cas testés;;;
+A;1;A103;A103;140;140;140;parmi les plus fraîches dans les cas testés;;;
+A;1;A104;A104;54;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_legere | vitrage_g_haut | volets_attenuation_faible;
+A;1;A105;A105;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;1;A106;A106;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;1;A107;A107;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;1;A108;A108;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;1;A109;A109;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;1;A110;A110;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;1;A111;A111;140;140;140;parmi les plus fraîches dans les cas testés;;;
+A;1;A112;A112;140;140;140;parmi les plus fraîches dans les cas testés;;;
+A;2;A201;A201;2;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;2;A202;A202;74;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_lourde | vitrage_g_haut | volets_attenuation_faible;
+A;2;A203;A203;140;140;140;parmi les plus fraîches dans les cas testés;;;
+A;2;A204;A204;54;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_legere | vitrage_g_haut | volets_attenuation_faible;
+A;2;A205;A205;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;2;A206;A206;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;2;A207;A207;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;2;A208;A208;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;2;A209;A209;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;2;A210;A210;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;2;A211;A211;140;140;140;parmi les plus fraîches dans les cas testés;;;
+A;2;A212;A212;140;140;140;parmi les plus fraîches dans les cas testés;;;
+A;3;A301;A301;140;140;140;parmi les plus fraîches dans les cas testés;;;
+A;3;A302;A302;140;140;140;parmi les plus fraîches dans les cas testés;;;
+A;3;A303;A303;140;140;140;parmi les plus fraîches dans les cas testés;;;
+A;3;A304;A304;134;140;140;pas de recommandation stable;inertie_legere | vitrage_g_haut | volets_attenuation_faible;inertie_legere | vitrage_g_haut | volets_attenuation_faible;
+A;3;A305;A305;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;3;A306;A306;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;3;A307;A307;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;3;A308;A308;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;3;A309;A309;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;3;A310;A310;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;3;A311;A311;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;3;A312;A312;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;3;A313;A313;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;3;A314;A314;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;3;A315;A315;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+A;3;A316;A316;140;140;140;parmi les plus fraîches dans les cas testés;;;
+A;3;A317;A317;140;140;140;parmi les plus fraîches dans les cas testés;;;
+A;3;A318;A318;0;0;140;données insuffisantes;;;"surface_sol_m2; volume_calcule_m3; mur_exterieur_total_estime_m2; vitrage_total_estime_sans_reduction_m2; mur_opaque_total_estime_m2"
+C;0;C01;C01;0;0;140;données insuffisantes;;;"volume_calcule_m3; mur_exterieur_total_estime_m2; vitrage_total_estime_sans_reduction_m2; mur_opaque_total_estime_m2"
+C;0;C04;C04;0;0;140;données insuffisantes;;;"volume_calcule_m3; mur_exterieur_total_estime_m2; vitrage_total_estime_sans_reduction_m2; mur_opaque_total_estime_m2"
+C;0;C05;C05;0;0;140;données insuffisantes;;;Initialisation encore sensible (0.47 °C) : historique plus long nécessaire | Initialisation encore sensible (0.50 °C) : historique plus long nécessaire | Initialisation encore sensible (0.51 °C) : historique plus long nécessaire | Initialisation encore sensible (0.75 °C) : historique plus long nécessaire | Initialisation encore sensible (0.79 °C) : historique plus long nécessaire | Initialisation encore sensible (0.81 °C) : historique plus long nécessaire | absente du groupe commun
+C;0;C06;C06;0;0;140;données insuffisantes;;;Initialisation encore sensible (0.21 °C) : historique plus long nécessaire | Initialisation encore sensible (0.23 °C) : historique plus long nécessaire | Initialisation encore sensible (0.24 °C) : historique plus long nécessaire | absente du groupe commun
+C;0;C07;C07;0;0;140;données insuffisantes;;;Calcul différé ou zone non exploitable
+C;0;C08;C08;0;0;140;données insuffisantes;;;Calcul différé ou zone non exploitable
+C;0;C09;C09;0;0;140;données insuffisantes;;;Calcul différé ou zone non exploitable
+C;0;C10;C10;0;0;140;données insuffisantes;;;Calcul différé ou zone non exploitable
+C;0;C11;C11;0;0;140;données insuffisantes;;;Calcul différé ou zone non exploitable
+C;0;C12;C12;0;0;140;données insuffisantes;;;Calcul différé ou zone non exploitable
+C;0;C13;C13;0;0;140;données insuffisantes;;;Initialisation encore sensible (0.39 °C) : historique plus long nécessaire | Initialisation encore sensible (0.42 °C) : historique plus long nécessaire | Initialisation encore sensible (0.43 °C) : historique plus long nécessaire | absente du groupe commun
+C;0;C14;C14;0;0;140;données insuffisantes;;;Calcul différé ou zone non exploitable
+C;0;C15;C15;0;0;140;données insuffisantes;;;Calcul différé ou zone non exploitable
+C;0;C16;C16;0;0;140;données insuffisantes;;;Calcul différé ou zone non exploitable
+C;0;C17;C17;0;0;140;données insuffisantes;;;"mur_exterieur_total_estime_m2; vitrage_total_estime_sans_reduction_m2; mur_opaque_total_estime_m2"
+C;0;C19;C19;0;0;140;données insuffisantes;;;Calcul différé ou zone non exploitable
+C;0;C20;C20;0;0;140;données insuffisantes;;;Calcul différé ou zone non exploitable
+C;1;C103;C103;0;0;140;données insuffisantes;;;Initialisation encore sensible (0.37 °C) : historique plus long nécessaire | Initialisation encore sensible (0.40 °C) : historique plus long nécessaire | Initialisation encore sensible (0.41 °C) : historique plus long nécessaire | absente du groupe commun
+C;1;C104;C104;0;0;140;données insuffisantes;;;Initialisation encore sensible (0.37 °C) : historique plus long nécessaire | Initialisation encore sensible (0.40 °C) : historique plus long nécessaire | Initialisation encore sensible (0.41 °C) : historique plus long nécessaire | absente du groupe commun
+C;1;C105;C105;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+C;1;C106;C106;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+C;1;C107;C107;69;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_legere | inertie_lourde | vitrage_g_haut | volets_attenuation_faible;
+C;1;C108;C108;80;80;140;pas de recommandation stable;;;Initialisation encore sensible (0.20 °C) : historique plus long nécessaire | absente du groupe commun
+C;1;C109;C109;80;80;140;pas de recommandation stable;;;Initialisation encore sensible (0.20 °C) : historique plus long nécessaire | absente du groupe commun
+C;1;C110;C110;80;80;140;pas de recommandation stable;;;Initialisation encore sensible (0.20 °C) : historique plus long nécessaire | absente du groupe commun
+C;2;C201;C201;87;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;inertie_lourde;
+C;2;C202;C202;8;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_faibles | inertie_lourde | vitrage_g_haut | volets_attenuation_forte;
+C;2;C203;C203;0;0;140;données insuffisantes;;;Initialisation encore sensible (0.37 °C) : historique plus long nécessaire | Initialisation encore sensible (0.39 °C) : historique plus long nécessaire | Initialisation encore sensible (0.40 °C) : historique plus long nécessaire | absente du groupe commun
+C;2;C204;C204;0;0;140;données insuffisantes;;;Initialisation encore sensible (0.37 °C) : historique plus long nécessaire | Initialisation encore sensible (0.39 °C) : historique plus long nécessaire | Initialisation encore sensible (0.40 °C) : historique plus long nécessaire | absente du groupe commun
+C;2;C205;C205;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+C;2;C206;C206;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+C;2;C207;C207;67;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_legere | inertie_lourde | vitrage_g_haut | volets_attenuation_faible;
+C;2;C208;C208;80;80;140;pas de recommandation stable;;;Initialisation encore sensible (0.20 °C) : historique plus long nécessaire | absente du groupe commun
+C;2;C209;C209;80;80;140;pas de recommandation stable;;;Initialisation encore sensible (0.20 °C) : historique plus long nécessaire | absente du groupe commun
+C;2;C210;C210;80;80;140;pas de recommandation stable;;;Initialisation encore sensible (0.20 °C) : historique plus long nécessaire | absente du groupe commun
+C;3;C301;C301;131;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible;volets_attenuation_faible;
+C;3;C302;C302;63;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;inertie_lourde | volets_attenuation_faible;
+C;3;C303;C303;30;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+C;3;C304;C304;30;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+C;3;C305;C305;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+C;3;C306;C306;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+C;3;C307;C307;2;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+C;3;C308;C308;116;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_legere | vitrage_g_bas | volets_attenuation_faible;
+C;3;C309;C309;116;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_legere | vitrage_g_bas | volets_attenuation_faible;
+C;3;C310;C310;116;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_legere | vitrage_g_bas | volets_attenuation_faible;
+D;0;D041;D041;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;0;D039;D039;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;0;D037;D037;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;0;D037-1;D037-1;0;0;140;données insuffisantes;;;"surface_sol_m2; volume_calcule_m3; mur_exterieur_total_estime_m2; vitrage_total_estime_sans_reduction_m2; mur_opaque_total_estime_m2"
+D;0;D035;D035;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;0;D033;D033;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;0;D038-1;D038-1;0;0;140;données insuffisantes;;;"surface_sol_m2; volume_calcule_m3; mur_exterieur_total_estime_m2; vitrage_total_estime_sans_reduction_m2; mur_opaque_total_estime_m2"
+D;0;D038;D038;0;0;140;données insuffisantes;;;"surface_sol_m2; volume_calcule_m3; mur_exterieur_total_estime_m2; vitrage_total_estime_sans_reduction_m2; mur_opaque_total_estime_m2"
+D;0;D036;D036;0;0;140;données insuffisantes;;;"surface_sol_m2; volume_calcule_m3; mur_exterieur_total_estime_m2; vitrage_total_estime_sans_reduction_m2; mur_opaque_total_estime_m2"
+D;0;D034;D034;0;0;140;données insuffisantes;;;"surface_sol_m2; volume_calcule_m3; mur_exterieur_total_estime_m2; vitrage_total_estime_sans_reduction_m2; mur_opaque_total_estime_m2"
+D;0;D032;D032;0;0;140;données insuffisantes;;;"surface_sol_m2; volume_calcule_m3; mur_exterieur_total_estime_m2; vitrage_total_estime_sans_reduction_m2; mur_opaque_total_estime_m2"
+D;0;D052;D052;123;132;140;pas de recommandation stable;fuites_fortes | inertie_legere | inertie_lourde | vitrage_g_bas | volets_attenuation_faible;fuites_fortes | inertie_legere | inertie_lourde | vitrage_g_bas | volets_attenuation_faible;étage non départageable
+D;0;D058;D058;0;0;140;données insuffisantes;;;Protection solaire inconnue sur la période chaude
+D;0;D062;D062;0;0;140;données insuffisantes;;;Protection solaire inconnue sur la période chaude
+D;0;D068;D068;123;132;140;pas de recommandation stable;fuites_fortes | inertie_legere | inertie_lourde | vitrage_g_bas | volets_attenuation_faible;fuites_fortes | inertie_legere | inertie_lourde | vitrage_g_bas | volets_attenuation_faible;étage non départageable
+D;0;D050;D050;0;0;140;données insuffisantes;;;Protection solaire inconnue sur la période chaude
+D;0;D060;D060;0;0;140;données insuffisantes;;;Protection solaire inconnue sur la période chaude
+D;0;D070;D070;0;0;140;données insuffisantes;;;Protection solaire inconnue sur la période chaude
+D;0;D055;D055;68;132;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_legere | murs_identiques | vitrage_g_haut | volets_attenuation_faible;étage non départageable
+D;0;D057;D057;68;132;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_legere | murs_identiques | vitrage_g_haut | volets_attenuation_faible;étage non départageable
+D;0;D059;D059;0;0;140;données insuffisantes;;;Protection solaire inconnue sur la période chaude
+D;0;D061;D061;68;132;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_legere | murs_identiques | vitrage_g_haut | volets_attenuation_faible;étage non départageable
+D;0;D063;D063;68;132;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_legere | murs_identiques | vitrage_g_haut | volets_attenuation_faible;étage non départageable
+D;0;D065;D065;0;0;140;données insuffisantes;;;Protection solaire inconnue sur la période chaude
+D;0;D067;D067;68;132;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_legere | murs_identiques | vitrage_g_haut | volets_attenuation_faible;étage non départageable
+D;0;D069;D069;132;132;140;pas de recommandation stable;;;étage non départageable
+D;0;D071;D071;132;132;140;pas de recommandation stable;;;étage non départageable
+D;0;DCurium;DCurium;0;0;140;données insuffisantes;;;"surface_sol_m2; volume_calcule_m3; mur_exterieur_total_estime_m2; vitrage_total_estime_sans_reduction_m2; mur_opaque_total_estime_m2"
+D;1;D143;D143;0;0;140;données insuffisantes;;;Protection solaire inconnue sur la période chaude
+D;1;D141;D141;0;0;140;données insuffisantes;;;Protection solaire inconnue sur la période chaude
+D;1;D139;D139;0;0;140;données insuffisantes;;;Protection solaire inconnue sur la période chaude
+D;1;D137;D137;0;0;140;données insuffisantes;;;Protection solaire inconnue sur la période chaude
+D;1;D135;D135;0;0;140;données insuffisantes;;;Protection solaire inconnue sur la période chaude
+D;1;D133;D133;0;0;140;données insuffisantes;;;Protection solaire inconnue sur la période chaude
+D;1;D131;D131;0;0;140;données insuffisantes;;;Protection solaire inconnue sur la période chaude
+D;1;D165;D165;0;0;140;données insuffisantes;;;étage non départageable
+D;1;D163;D163;0;0;140;données insuffisantes;;;Protection solaire inconnue sur la période chaude
+D;1;D159;D159;0;0;140;données insuffisantes;;;Protection solaire inconnue sur la période chaude
+D;1;D151;D151;0;0;140;données insuffisantes;;;étage non départageable
+D;1;D183;D183;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;1;D181;D181;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;1;D177;D177;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;1;D175;D175;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;1;D171;D171;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;1;D173;D173;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;1;D101;D101;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D239;D239;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;2;D237;D237;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;2;D235;D235;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;2;D233;D233;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;2;D231;D231;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;2;D201;D201;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D203;D203;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D205;D205;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D207;D207;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D209;D209;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D211;D211;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D213;D213;0;0;140;données insuffisantes;;;"volume_calcule_m3; mur_exterieur_total_estime_m2; vitrage_total_estime_sans_reduction_m2; mur_opaque_total_estime_m2"
+D;2;D215;D215;0;0;140;données insuffisantes;;;"volume_calcule_m3; mur_exterieur_total_estime_m2; vitrage_total_estime_sans_reduction_m2; mur_opaque_total_estime_m2"
+D;2;D217;D217;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D206;D206;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D208;D208;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D210;D210;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D212;D212;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D214;D214;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D216;D216;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D267;D267;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;2;D285;D285;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D263;D263;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D261;D261;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;2;D289;D289;0;0;140;données insuffisantes;;;"surface_sol_m2; volume_calcule_m3; mur_exterieur_total_estime_m2; vitrage_total_estime_sans_reduction_m2; mur_opaque_total_estime_m2"
+D;2;D283;D283;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;2;D251;D251;140;140;140;parmi les plus fraîches dans les cas testés;;;
+D;2;D253;D253;140;140;140;parmi les plus fraîches dans les cas testés;;;
+D;2;D255;D255;140;140;140;parmi les plus fraîches dans les cas testés;;;
+D;2;D257;D257;140;140;140;parmi les plus fraîches dans les cas testés;;;
+D;2;D259;D259;75;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | volets_attenuation_faible;
+D;2;D271;D271;73;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_legere | volets_attenuation_faible;
+D;2;D273;D273;140;140;140;parmi les plus fraîches dans les cas testés;;;
+D;2;D275;D275;140;140;140;parmi les plus fraîches dans les cas testés;;;
+D;2;D277;D277;140;140;140;parmi les plus fraîches dans les cas testés;;;
+D;2;D279;D279;140;140;140;parmi les plus fraîches dans les cas testés;;;
+D;2;D281;D281;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;2;D291;D291;75;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | volets_attenuation_faible;
+D;2;D293;D293;140;140;140;parmi les plus fraîches dans les cas testés;;;
+D;2;D295;D295;140;140;140;parmi les plus fraîches dans les cas testés;;;
+D;2;D297;D297;140;140;140;parmi les plus fraîches dans les cas testés;;;
+D;3;D341;D341;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D339;D339;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D337;D337;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D335;D335;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D333;D333;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D331;D331;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D301;D301;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D303;D303;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D305;D305;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D307;D307;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D309;D309;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D311;D311;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D313;D313;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D315;D315;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D317;D317;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D304;D304;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D306;D306;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D308;D308;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D310;D310;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D312;D312;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D314;D314;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D316;D316;0;0;140;données insuffisantes;;;Orientation solaire non résolue
+D;3;D350;D350;32;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_faibles | inertie_legere | vitrage_g_haut | volets_attenuation_forte;
+D;3;D352;D352;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D354;D354;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D356;D356;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D358;D358;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D360;D360;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D362;D362;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D364;D364;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D366;D366;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D368;D368;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D370;D370;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D372;D372;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D374;D374;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D376;D376;12;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_faibles | inertie_legere | vitrage_g_haut | volets_attenuation_forte;
+D;3;D353;D353;94;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;inertie_legere | volets_attenuation_forte;
+D;3;D355;D355;94;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;inertie_legere | volets_attenuation_forte;
+D;3;D357;D357;94;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;inertie_legere | volets_attenuation_forte;
+D;3;D367;D367;102;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D369;D369;104;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D375;D375;92;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;inertie_legere | murs_identiques | volets_attenuation_forte;
+D;3;D377;D377;86;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;inertie_legere | murs_identiques | vitrage_g_haut | volets_attenuation_forte;
+D;3;D379;D379;0;0;140;données insuffisantes;;;Calcul différé ou zone non exploitable
+D;3;D380;D380;58;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible;
+D;3;D381;D381;138;140;140;pas de recommandation stable;volets_attenuation_faible;volets_attenuation_faible;
+D;3;D382;D382;138;140;140;pas de recommandation stable;volets_attenuation_faible;volets_attenuation_faible;
+D;3;D383;D383;138;140;140;pas de recommandation stable;volets_attenuation_faible;volets_attenuation_faible;
+D;3;D384;D384;140;140;140;parmi les plus fraîches dans les cas testés;;;
+D;3;D385;D385;137;140;140;pas de recommandation stable;volets_attenuation_faible;volets_attenuation_faible;
+D;3;D386;D386;138;140;140;pas de recommandation stable;volets_attenuation_faible;volets_attenuation_faible;
+D;3;D387;D387;138;140;140;pas de recommandation stable;volets_attenuation_faible;volets_attenuation_faible;
+D;3;D388;D388;138;140;140;pas de recommandation stable;volets_attenuation_faible;volets_attenuation_faible;
+D;3;D389;D389;138;140;140;pas de recommandation stable;volets_attenuation_faible;volets_attenuation_faible;
+D;3;D390;D390;137;140;140;pas de recommandation stable;volets_attenuation_faible;volets_attenuation_faible;
+D;3;D391;D391;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D392;D392;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D393;D393;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;
+D;3;D394;D394;0;140;140;pas de recommandation stable;fuites_faibles | fuites_fortes | inertie_legere | inertie_lourde | murs_identiques | reference | vitrage_g_bas | vitrage_g_haut | volets_attenuation_faible | volets_attenuation_forte;;

@@ -1,0 +1,635 @@
+
+--- PAGE 1 ---
+CHARTE D’IDENTITÉ
+VISUELLE LOGO ENSEA
+MARS 2021
+
+
+--- PAGE 2 ---
+Ce document définit et regroupe l’ensemble des règles fondamentales d’utilisation du logo­
+type ENSEA et de sa déclinaison ENSEA Beyond Engineering, créée pour la nouvelle stratégie 
+de l’établissement. Elles permettent ainsi, quels que soient les supports et les entités émet­
+trices, d’assurer la cohérence de notre image globale, et ainsi d’être reconnu visuellement. 
+La priorité est donnée à la lisibilité, c’est pourquoi le logotype est choisi en fonction du support.
+Quelle que soit l’utilisation faite du logotype, il est nécessaire de garantir son intégrité formelle 
+et de ne pas altérer sa composition.
+Chaque collaborateur ou élève de l’école doit en respecter les principes et se rapprocher du 
+service Communication s’il a des interrogations sur son application à un document spécifique.
+SOMMAIRE
+Charte graphique
+2
+Présentation	
+p. 3
+Logotype et colorimétrie	 p. 4
+Utilisations courantes
+Utilisations spécifiques
+Espace de sécurité	
+p. 7
+Taille du logo
+Lisibilité du logo
+Typographie	
+p. 14
+Applications types	
+p. 9
+Carte de visite et
+carte de correspondance	
+p. 9
+Modèle de présentation word :	
+p. 10
+Papier entête, compte-rendu,
+note, rapport...	
+Powerpoint	
+p. 11
+Couverture de polycopié	
+p. 12
+Signature mail	
+p. 13
+Colorimétrie
+des documents	
+p. 15
+
+
+--- PAGE 3 ---
+3
+L’ENSEA est une grande école généraliste publique qui forme des ingénieurs capables de penser « au-delà de 
+l’ingénierie ».
+Outre les connaissances, le savoir-faire et le savoir-être appris dans l’école, les étudiantes et les étudiants 
+sont encouragés à développer d’autres compétences qui sont aujourd’hui indispensables dans la vie 
+professionnelle. Ils peuvent ainsi relever les défis sociétaux, environnementaux et industriels actuels. 
+Avec une formation d’excellence, et grâce aux doubles-diplômes disponibles, à l’expérience internationale 
+obligatoire, à la vie associative riche et diversifiée, aux parcours enrichis et aux nombreuses options de
+personnalisation du cursus, les diplômés de l’ENSEA ont la possibilité de travailler dans tous les secteurs de
+l’électronique. Les débouchés se trouvent dans tous les domaines de la société, des télécommunications aux 
+transports, des biosciences à l’énergie…
+
+
+--- PAGE 4 ---
+4
+Dans le cas où le logo n’est pas lisible, il sera recommandé 
+d’utiliser une version monochrome noire (ci-dessous).
+LOGOTYPE ET COLORIMÉTRIE
+Charte graphique
+QUADRICHROMIE (CMJN)
+Utilisation courante 
+pour le papier entête.
+WEB (RVB)
+Utilisation courante 
+pour la signature mail.
+C : 0
+M : 100
+J : 40
+N : 20
+R : 166
+V : 0
+B : 76
+L’EPSILON est utilisé ponctuellement pour harmoniser 
+l’ensemble des documents : en blanc ou en noir 6%.
+Impression en Pantone :
+Les valeurs Pantone sont parfois déterminées pour 
+l’impression en ton direct.
+Le rouge ENSEA : Pantone 207
+C : 0
+M : 0
+J : 0
+N : 100
+R : 29
+V : 29
+B : 27
+
+
+--- PAGE 5 ---
+5
+Dans le cas où le logo n’est pas lisible, il sera recommandé 
+d’utiliser une version monochrome ou niveaux de gris de ce­
+lui-ci (voir p 6). 
+QUADRICHROMIE (CMJN)
+Utilisation courante 
+pour tout document imprimé.
+WEB (RVB)
+Utilisation courante 
+pour tout document web.
+C : 0
+M : 100
+J : 40
+N : 20
+C : 0
+M : 0
+J : 0
+N : 50
+R : 166
+V : 0
+B : 76
+R : 156
+V : 155
+B : 155
+L’EPSILON est utilisé ponctuellement pour harmoniser 
+l’ensemble des documents : en blanc ou en noir 6%.
+Impression en Pantone :
+Les valeurs Pantone sont déterminées pour l’impression de
+documents en deux couleurs.
+Le rouge ENSEA : Pantone 207
+Le gris ENSEA : Pantone 423
+LOGOTYPE ET COLORIMÉTRIE
+Charte graphique
+DÉCLINAISON
+Beyond Engineering
+
+
+--- PAGE 6 ---
+6
+LOGO ET COLORIMÉTRIE
+Charte graphique
+MONOCHROME BLANC
+Usage restreint aux couleurs
+de fonds ne pouvant accepter la
+déclinaison courante.
+MONOCHROME GRIS
+Usage restreint dans le cas où il n’est pas 
+possible d’imprimer le logo en couleur. 
+Le logo devient un noir tramé à 50 %.
+La lisibilité du logo est une priorité.
+NIVEAUX DE GRIS
+Usage restreint dans le cas où il n’est pas 
+possible d’imprimer le logo en couleur. 
+Le logo devient un noir tramé à 100% et à 50 %.
+La lisibilité du logo est une priorité.
+DÉCLINAISON
+Beyond Engineering
+C : 0
+M : 0
+J : 0
+N : 50
+R : 156
+V : 155
+B : 155
+C : 0
+M : 0
+J : 0
+N : 100
+R : 29
+V : 29
+B : 27
+C : 0
+M : 0
+J : 0
+N : 50
+R : 156
+V : 155
+B : 155
+
+
+--- PAGE 7 ---
+7
+ESPACE DE SÉCURITÉ
+Charte graphique
+ZONE DE PROTECTION
+Zone minimum de protection obligatoire.
+Une zone de réserve (ou blanc tournant)
+est appliquée autour du logotype de façon
+à garantir une bonne visibilité.
+Pour la déterminer : Pour le logo, prendre comme 
+référence la première lettre « E » du mot « ENSEA »
++ ses espaces avant et après.
+Prendre la taille de 1x la lettre + les 2 espaces qu’on 
+répercute uniformément autour du logo :
+verticalement pour le haut et le bas,
+horizontalement pour les côtés.
+TAILLE MINIMALE SUPPORT PRINT
+La taille d’usage du logotype est limitée
+à des minima par format.
+La taille minimum ne peut être inférieure
+à 25 mm de large pour de l’impression.
+X < 25 mm
+TAILLE MINIMALE SUPPORT WEB
+La taille d’usage du logotype est limitée
+à des minima par format.
+Cette taille ne peut être inférieure à 50 pixels de 
+large pour le logo sur une page web.
+X < 50 px
+
+
+--- PAGE 8 ---
+8
+ESPACE DE SÉCURITÉ
+Charte graphique
+ZONE DE PROTECTION
+Zone minimum de protection obligatoire.
+Une zone de réserve (ou blanc tournant)
+est appliquée autour du logotype de façon
+à garantir une bonne visibilité.
+Pour la déterminer : Pour le logo, prendre comme 
+référence la lettre « E » du mot « ENSEA ». 
+Prendre la taille de 1x la lettre qu’on répercute 
+uniformément autour du logo : verticalement pour 
+le haut et le bas, horizontalement pour les côtés.
+Valable pour toutes les déclinaisons du logo.
+TAILLE MINIMALE SUPPORT PRINT
+La taille d’usage du logotype est limitée
+à des minima par format.
+La taille minimum ne peut être inférieure
+à 25 mm de large pour de l’impression.
+X < 25 mm
+TAILLE MINIMALE SUPPORT WEB
+La taille d’usage du logotype est limitée
+à des minima par format.
+Cette taille ne peut être inférieure à 50 pixels de 
+large pour le logo sur une page web.
+X < 50 px
+DÉCLINAISON
+Beyond Engineering
+
+
+--- PAGE 9 ---
+APPLICATIONS TYPES
+Charte graphique
+9
+Laurence HAFEMEISTER
+Directrice Générale 
++ 33(0)1 30 73 66 66
+laurence.hafemeister@ensea.fr
+ENSEA • 6, avenue du Ponceau • 95000 Cergy • France
+www.ensea.fr 
+Ministère de l’Enseignement Supérieur, de la Recherche et de l’Innovation
+Ministère de l’Enseignement Supérieur, de la Recherche et de l’Innovation
+Ecole Nationale Supérieure
+Ecole Nationale Supérieure
+de l’Electronique et de ses Applications
+de l’Electronique et de ses Applications
+6, avenue du Ponceau • CS20707 Cergy • 95014 Cergy-Pontoise Cedex • France • 01 30 73 66 66 • www.ensea.fr 
+Ministère de l’Enseignement Supérieur, de la Recherche et de l’Innovation
+Ecole Nationale Supérieure de l’Electronique et de ses Applications
+Laurence HAFEMEISTER
+Directrice Générale 
+CARTE DE VISITE
+Recto
+Verso
+Recto
+CARTE DE CORRESPONDANCE
+
+
+--- PAGE 10 ---
+APPLICATIONS TYPES
+Charte graphique
+10
+MODÈLE DE
+PRÉSENTATION WORD : 
+PAPIER ENTÊTE,
+COMPTE-RENDU,
+NOTE, RAPPORT...
+6, avenue du Ponceau • CS20707 Cergy • 95014 Cergy-Pontoise Cedex • France
+01 30 73 66 66 • www.ensea.fr 
+ECOLE NATIONALE SUPERIEURE DE L’ELECTRONIQUE ET DE SES APPLICATIONS
+6, avenue du Ponceau • CS20707 Cergy • 95014 Cergy-Pontoise Cedex • France
+01 30 73 66 66 • www.ensea.fr 
+ECOLE NATIONALE SUPERIEURE DE L’ELECTRONIQUE ET DE SES APPLICATIONS
+Pour impression monochrome
+Pour impression en quadrichromie
+
+
+--- PAGE 11 ---
+APPLICATIONS TYPES
+Charte graphique
+11
+POWERPOINT
+EMPLACEMENT TITRE
+DE PRESENTATION
+Sous-titre
+Prénom NOM - Date
+• Mensarum enim voragines 
+• Varias voluptatum inlecebras
+• Longius progrediar
+• Praetermitto illuc transiturus
+• Quidam per ampla spatia urbis 
+• Subversasque silices sine
+• Periculi metu properantes equos 
+• Velut publicos signatis quod
+• Dicitur calceis agitant familiarium 
+• Agmina tamquam praedatorios 
+• Globos post terga
+• Trahentes ne Sannione quidem
+• Comicus, domi relicto
+• Imitatae matronae complures 
+• opertis capitibus et basternis
+• Latera civitatis cuncta
+• Discurrunt globos post terga
+• Trahentes ne Sannione quidem
+• Comicus, domi relicto
+• Matronae complures opertis
+TITRE DE PARAGRAPHE
+Mensarum enim voragines et varias 
+voluptatum inlecebras, ne longius 
+progrediar, praetermitto illuc transi-
+turus quod quidam per ampla spa-
+tia urbis subversasque silices sine 
+periculi metu properantes equos 
+velut publicos signatis quod dicitur 
+calceis agitant, familiarium agmina 
+tamquam praedatorios globos post 
+terga trahentes ne Sannione qui-
+dem, ut ait comicus, domi relicto. 
+quos imitatae matronae complures 
+opertis capitibus et basternis per 
+latera civitatis cuncta discurrunt. 
+globos post terga trahentes ne 
+Sannione quidem, ut ait comicus, 
+domi relicto. quos imitatae matro-
+nae complures opertis capitibus et 
+basternis per latera civitatis cuncta 
+discurrunt.
+Mensarum enim voragines et varias 
+voluptatum inlecebras, ne longius 
+progrediar, praetermitto illuc transi-
+turus quod quidam per ampla spatia 
+urbis subversasque silices sine peri-
+culi metu properantes equos velut 
+publicos.
+Prénom NOM - Date
+Activité ﬁnancière
+Recherche
+Gestion énergie
+Autres
+Télécommunications
+Technologies de
+l’information
+Société de
+conseils
+Industrie
+Texte camembert
+Prénom NOM - Date
+Mensarum enim voragines et varias voluptatum inlecebras, ne longius progre-
+diar, praetermitto illuc transiturus quod quidam per ampla spatia urbis sub-
+versasque silices sine periculi metu properantes equos velut publicos signatis 
+quod dicitur calceis agitant, familiarium agmina tamquam praedatorios globos 
+post terga trahentes ne Sannione quidem, ut ait comicus, domi relicto. quos 
+imitatae matronae complures opertis capitibus et basternis per latera civita-
+tis cuncta discurrunt. globos post terga trahentes ne Sannione quidem, ut ait 
+comicus, domi relicto. quos imitatae matronae complures opertis capitibus et 
+basternis per latera civitatis cuncta discurrunt.
+Mensarum enim voragines et varias voluptatum inlecebras, ne longius progre-
+diar, praetermitto illuc transiturus quod quidam per ampla spatia urbis subver-
+sasque silices sine periculi metu properantes equos velut publicos.
+Mensarum enim voragines et varias voluptatum inlecebras, ne longius progre-
+diar, praetermitto illuc transiturus quod quidam per ampla spatia urbis subver-
+sasque silices sine periculi metu properantes equos velut publicos.
+Mensarum enim voragines et varias voluptatum inlecebras, ne longius progre-
+diar, praetermitto illuc transiturus quod quidam per ampla spatia urbis subver-
+sasque silices sine periculi metu properantes equos velut publicos.
+Page 1 de présentation
+Page intérieure
+Page section version 2
+Page section version 3
+EMPLACEMENT TITRE
+DE CHAPITRE
+Les couleurs préconisées sur les différents documents sont les suivantes : 
+COLORIMETRIE DES DOCUMENTS 
+R : 166 
+V : 0 
+B : 76 
+R : 149 
+V : 196 
+B : 31 
+R : 222 
+V : 220 
+B : 0 
+R : 0 
+V : 170 
+B : 208 
+R : 233 
+V : 81 
+B : 27 
+R : 156 
+V : 155 
+B : 155 
+R : 112 
+V : 111 
+B : 111 
+R : 29 
+V : 29 
+B : 27 
+Prénom NOM - Date
+Mensarum enim voragines et varias 
+voluptatum inlecebras, ne longius 
+progrediar, praetermitto illuc transi-
+turus quod quidam per ampla spa-
+tia urbis subversasque silices sine 
+periculi metu properantes equos 
+velut publicos signatis quod dicitur 
+calceis agitant, familiarium agmina 
+tamquam praedatorios globos post 
+terga trahentes ne Sannione qui-
+dem, ut ait comicus, domi relicto. 
+quos imitatae matronae complures 
+opertis capitibus et basternis per 
+latera civitatis cuncta discurrunt. 
+globos post terga trahentes ne 
+Sannione quidem, ut ait comicus, 
+domi relicto. quos imitatae matro-
+nae complures opertis capitibus et 
+basternis per latera civitatis cuncta 
+discurrunt.
+Mensarum enim voragines et varias 
+voluptatum inlecebras, ne longius 
+progrediar, praetermitto illuc transi-
+turus quod quidam per ampla spatia 
+urbis subversasque silices sine peri-
+culi metu properantes equos velut 
+publicos.
+Mensarum enim voragines et varias 
+voluptatum inlecebras, ne longius 
+progrediar, praetermitto illuc transi-
+turus quod quidam per ampla spatia 
+urbis subversasque silices sine peri-
+culi metu properantes equos velut 
+publicos.
+Mensarum enim voragines et varias 
+voluptatum inlecebras, ne longius 
+progrediar, praetermitto illuc transi-
+turus quod quidam per ampla spatia 
+urbis subversasque silices sine peri-
+culi metu properantes equos.
+Mensarum enim voragines et varias 
+voluptatum inlecebras, ne longius 
+progrediar, praetermitto illuc transi-
+turus quod quidam per ampla spa-
+tia urbis subversasque silices sine 
+periculi metu properantes equos 
+velut publicos.
+Prénom NOM - Date
+Page début de chapitre
+Page section version 1
+Page colorimétrie
+Dernière page
+
+
+--- PAGE 12 ---
+APPLICATIONS TYPES
+Charte graphique
+12
+COUVERTURE DE POLYCOPIÉ
+EMPLACEMENT TITRE
+DE PRESENTATION
+Sous-titre
+Texte courant Texte courant Texte courant Texte courant
+Texte courant Texte courant Texte courant
+NOM Prénom
+Professeur Professeur
+
+
+--- PAGE 13 ---
+APPLICATIONS TYPES
+Charte graphique
+13
+SIGNATURE MAIL
+Laurence HAFEMEISTER
+Directrice Générale
+laurence.hafemeister@ensea.fr • + 33(0)1 30 73 66 66
+ENSEA • 6, avenue du Ponceau • 95000 Cergy
+www.ensea.fr
+Modèle Directeur
+Service Direction
+direction@ensea.fr
++ 33(0)1 30 73 62 16
+ENSEA • 6, avenue du Ponceau • 95000 Cergy
+www.ensea.fr
+Modèle Service
+
+
+--- PAGE 14 ---
+14
+TYPOGRAPHIE
+Charte graphique
+LES DIFFERENTS USAGES
+Le logo est construit avec les polices VERDANA BOLD et MYRIAD PRO.
+Les familles de police VERDANA et MYRIAD PRO sont utilisées
+pour les signatures de mail, pour les présentations Powerpoint
+corporate et les courriers.
+Les variantes de graisse des typographies peuvent être utilisées pour 
+distinguer un mot, une phrase, et ainsi créer du rythme.
+La police VERDANA est particulièrement recommandée 
+pour faciliter la lecture.
+VERDANA
+A B C D E F G H I J K L M N 
+O P Q R S T U V W X Y Z
+a b c d e f g h i j k l m 
+n o p q r s t u v w x y z 
+0123456789
+éèêï&€@$%
+Bold
+Bold italic
+Regular
+Italic
+MYRIAD PRO
+A B C D E F G H I J K L M N O P Q R 
+S T U V W X Y Z
+a b c d e f g h i j k l m n o p q r s t u 
+v w x y z 
+0123456789
+éèêï&€@$%
+Bold
+Bold italic
+Regular
+Italic
+Light
+GEOGROTESQUE
+A B C D E F G H I J K L M N O P Q R 
+S T U V W X Y Z
+a b c d e f g h i j k l m n o p q r s t u 
+v w x y z 
+0123456789
+éèêï&€@$%
+Bold
+Medium
+Regular
+Light
+Light italic
+BROCHURES INSTITUTIONNELLES
+Les familles de police GEOGROTESQUE et VERDANA sont utilisées pour 
+les brochures institutionnelles. Les variantes de graisse des
+typographies peuvent être utilisées pour distinguer un mot, une phrase, 
+et ainsi créer du rythme.
+
+
+--- PAGE 15 ---
+15
+COLORIMÉTRIE DES DOCUMENTS
+Charte graphique
+LES DIFFERENTS USAGES
+Les couleurs préconisées sur les différents documents sont les suivantes :
+C : 0
+M : 100
+J : 40
+N : 20
+R : 166
+V : 0
+B : 76
+C : 0
+M : 0
+J : 0
+N : 50
+R : 156
+V : 155
+B : 155
+C : 85
+M : 0
+J : 16
+N : 0
+R : 0
+V : 170
+B : 208
+C : 50
+M : 0
+J : 100
+N : 0
+R : 149
+V : 196
+B : 31
+C : 0
+M : 0
+J : 0
+N : 70
+R : 112
+V : 111
+B : 111
+C : 0
+M : 79
+J : 95
+N : 0
+R : 233
+V : 81
+B : 27
+C : 20
+M : 0
+J : 100
+N : 0
+R : 222
+V : 220
+B : 0
+C : 0
+M : 0
+J : 0
+N : 100
+R : 29
+V : 29
+B : 27
+A B C D E F G H I J K L M N O P 
+Q R S T U V W X Y Z
+a b c d e f g h i j k l m n o p q r 
+s t u v w x y z 
+A B C D E F G H I J K L M N O P 
+Q R S T U V W X Y Z
+a b c d e f g h i j k l m n o p q r 
+s t u v w x y z
+A B C D E F G H I J K L M N O P 
+Q R S T U V W X Y Z
+a b c d e f g h i j k l m n o p q r 
+s t u v w x y z 
+
+
+--- PAGE 16 ---
+16
+Service Communication
+service.communication@ensea.fr
++ 33(0)1 30 73 62 07
+ENSEA
+6, avenue du Ponceau • 95000 Cergy
+www.ensea.fr

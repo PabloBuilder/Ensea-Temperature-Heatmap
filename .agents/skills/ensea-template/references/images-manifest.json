@@ -1,0 +1,88 @@
+[
+  {
+    "file": "assets/images/backgrounds/couverture-batiment-ensea.jpeg",
+    "source_part": "ppt/media/image1.jpeg",
+    "sha256": "d1aa291abb2fcf578331016797dcd6ceaa9d4d6ee01685649c635e154e92911d",
+    "used_by": [
+      "ppt/slideLayouts/_rels/slideLayout1.xml.rels"
+    ],
+    "size_pixels": [
+      1363,
+      792
+    ],
+    "mode": "RGB",
+    "description": "Habillage de couverture avec photographie du bâtiment et motif géométrique ; image composite, pas une photographie seule."
+  },
+  {
+    "file": "assets/images/backgrounds/bandeau-lateral-geometrique-logo.jpeg",
+    "source_part": "ppt/media/image2.jpeg",
+    "sha256": "58a3b25cef45587e6ba532848b86ce88d0fe2c3f477e2db8e9fd494fc01738b8",
+    "used_by": [
+      "ppt/slideLayouts/_rels/slideLayout2.xml.rels",
+      "ppt/slideLayouts/_rels/slideLayout3.xml.rels",
+      "ppt/slideLayouts/_rels/slideLayout4.xml.rels"
+    ],
+    "size_pixels": [
+      386,
+      792
+    ],
+    "mode": "RGB",
+    "description": "Habillage vertical cyan clair avec logo ENSEA en bas."
+  },
+  {
+    "file": "assets/images/backgrounds/bandeau-inferieur-geometrique.jpeg",
+    "source_part": "ppt/media/image3.jpeg",
+    "sha256": "1831230e37e348c4f3f5f8450af04d2453d77dcd42594dc4f6ab05f51a75aecf",
+    "used_by": [
+      "ppt/slideLayouts/_rels/slideLayout5.xml.rels"
+    ],
+    "size_pixels": [
+      1407,
+      326
+    ],
+    "mode": "RGB",
+    "description": "Habillage horizontal géométrique cyan clair."
+  },
+  {
+    "file": "assets/images/logos/ensea-beyond-engineering-couleur.png",
+    "source_part": "ppt/media/image4.png",
+    "sha256": "bad409fbd05488d76e4e7014523b618a6a0c5d6162ee83287345967f974923dc",
+    "used_by": [
+      "ppt/slides/_rels/slide1.xml.rels"
+    ],
+    "size_pixels": [
+      858,
+      927
+    ],
+    "mode": "RGBA",
+    "description": "Logo ENSEA Beyond Engineering en couleur, fichier PNG source avec canal alpha ; conserver les proportions."
+  },
+  {
+    "file": "assets/images/examples/graphique-demonstration.emf",
+    "source_part": "ppt/media/image5.emf",
+    "sha256": "38c25d38b0e3e85fb96da1e542e0a71d662a0a8f333c0108e4c834964631f9f7",
+    "used_by": [
+      "ppt/slides/_rels/slide2.xml.rels"
+    ],
+    "size_pixels": [
+      350,
+      261
+    ],
+    "mode": "RGB",
+    "description": "Graphique de démonstration du modèle, pas une donnée officielle sur l’école ; ne pas réutiliser comme résultat."
+  },
+  {
+    "file": "assets/images/logos/ensea-beyond-engineering-cartouche.jpg",
+    "source_part": "ppt/media/image6.jpg",
+    "sha256": "dd1ad2147d50110457d542aad90d6754c34ac63cfb7f0aca42071fe16184030e",
+    "used_by": [
+      "ppt/slides/_rels/slide8.xml.rels"
+    ],
+    "size_pixels": [
+      909,
+      669
+    ],
+    "mode": "RGB",
+    "description": "Logo ENSEA Beyond Engineering blanc sur cartouche rouge, signature grise sur fond clair."
+  }
+]

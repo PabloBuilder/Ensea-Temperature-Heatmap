@@ -1,0 +1,17 @@
+id_carte;hauteur_confirmee_m;part_mur_ext_estimee;taux_vitrage_estime;source
+D201;2.80;;;Hauteur confirmée par l’équipe
+D203;2.80;;;Hauteur confirmée par l’équipe
+D205;2.80;;;Hauteur confirmée par l’équipe
+D207;2.80;;;Hauteur confirmée par l’équipe
+D209;2.80;;;Hauteur confirmée par l’équipe
+D211;2.80;;;Hauteur confirmée par l’équipe
+D206;2.80;;;Hauteur confirmée par l’équipe
+D208;2.80;;;Hauteur confirmée par l’équipe
+D210;2.80;;;Hauteur confirmée par l’équipe
+D212;2.80;;;Hauteur confirmée par l’équipe
+D214;2.80;;;Hauteur confirmée par l’équipe
+D216;2.80;;;Hauteur confirmée par l’équipe
+D217;2.80;;;Hauteur confirmée par l’équipe
+D261;;45%;75%;Hypothèse par analogie avec les grands labos D267 et D283 sur le plan D niveau 2
+D263;;40%;75%;Hypothèse par analogie avec le local adjacent D285 (D265 imprimé sur le plan D niveau 2)
+D285;;40%;75%;Hypothèse fondée sur la fiche du D265 imprimé dans l’espace annoté 285 sur le plan D niveau 2 (correspondance à confirmer)

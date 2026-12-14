@@ -1,34 +1,105 @@
-import { useRef, useState } from 'react'
-import { ArrowRight, Building2, ChevronRight, Compass, FlaskConical, Layers, Map, MapPin, Minus, Plus, RotateCcw, SlidersHorizontal, Snowflake, Sun } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowRight, BookOpen, Building2, ChevronRight, FlaskConical, Map as MapIcon, Minus, Moon, Plus, RotateCcw, Snowflake, Sun } from 'lucide-react'
 import { FloorPlan, getFloorDrawing } from './FloorPlan'
+import { findCampusRooms } from './campus-finder'
 import { WeatherPanel } from './WeatherPanel'
-import { thermalGradient, buildings, demoFloor, demoRooms, rateRooms, recommend, sameFloor, scenario } from './model'
+import { TechnicalView } from './TechnicalView'
+import { thermalColor, thermalGradient, buildings, demoFloor } from './model'
 import type { Direction, FloorRef, RoomRating } from './model'
+import { useThermalSimulation } from './use-thermal-simulation'
+import { finderExclusions, thermalBlocker, thermalZoneDetails } from './thermal-simulation'
+
+const expertStorageKey = 'ensea-thermal-expert'
+const themeStorageKey = 'ensea-thermal-theme'
+const displayTemperature = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 })
+const displayNumber = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 })
+const degrees = (temperature: number) => `${displayTemperature.format(temperature)} °C`
+const compassDirections = ['Nord', 'Nord-nord-est', 'Nord-est', 'Est-nord-est', 'Est', 'Est-sud-est', 'Sud-est', 'Sud-sud-est',
+  'Sud', 'Sud-sud-ouest', 'Sud-ouest', 'Ouest-sud-ouest', 'Ouest', 'Ouest-nord-ouest', 'Nord-ouest', 'Nord-nord-ouest']
+const compassDirection = (angle: number) => compassDirections[Math.round(((angle % 360 + 360) % 360) / 22.5) % compassDirections.length]
+
+function readExpertPreference(): boolean {
+  try {
+    return localStorage.getItem(expertStorageKey) === '1'
+  } catch {
+    return false
+  }
+}
+
+function readThemePreference(): boolean {
+  try {
+    return localStorage.getItem(themeStorageKey) === 'dark'
+  } catch {
+    return false
+  }
+}
 
 export default function App() {
   const [floor, setFloor] = useState<FloorRef>(demoFloor)
-  const [equipment, setEquipment] = useState(false)
   const [direction, setDirection] = useState<Direction | null>(null)
   const [selectedRoom, setSelectedRoom] = useState<string>()
+  const [hover, setHover] = useState<{ id: string; left: number; top: number; above: boolean }>()
   const [zoom, setZoom] = useState(1)
+  const [expertMode, setExpertMode] = useState(readExpertPreference)
+  const [darkMode, setDarkMode] = useState(readThemePreference)
+  const [tab, setTab] = useState<'map' | 'method'>('map')
+  const frame = useRef<HTMLDivElement>(null)
   const mapHeading = useRef<HTMLHeadingElement>(null)
   const viewport = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    try { localStorage.setItem(expertStorageKey, expertMode ? '1' : '0') } catch { /* Storage is optional. */ }
+    if (!expertMode) setTab('map')
+  }, [expertMode])
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = darkMode ? 'dark' : 'light'
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', darkMode ? '#171b24' : '#ffffff')
+    try { localStorage.setItem(themeStorageKey, darkMode ? 'dark' : 'light') } catch { /* Storage is optional. */ }
+  }, [darkMode])
+
   const activeBuilding = buildings.find(({ id }) => id === floor.buildingId)!
-  const ratings = rateRooms(demoRooms, equipment, scenario)
+  const { snapshot, loading, error } = useThermalSimulation()
   const drawing = getFloorDrawing(floor)
-  const hasThermalData = sameFloor(floor, demoFloor)
-  const selectedZone = drawing?.rooms.find(({ id }) => id === selectedRoom)
-  const results = direction ? recommend(ratings, direction, scenario) : null
+
+  const { ratingsById, min, max } = useMemo(() => {
+    const values = Object.entries(snapshot?.rooms ?? {}).flatMap(([id, estimate]) =>
+      'temperature' in estimate ? [{ id, temperature: estimate.temperature }] : [])
+    const temperatures = values.map(value => value.temperature)
+    const min = temperatures.length ? Math.min(...temperatures) : undefined
+    const max = temperatures.length ? Math.max(...temperatures) : undefined
+    const ratingsById = new Map<string, RoomRating>(values.map(({ id, temperature }) => [id, {
+      room: { id, score: temperature, heating: false, cooling: false },
+      fill: thermalColor(min !== undefined && max !== undefined && max - min > .2 ? (temperature - min) / (max - min) * 100 : 50),
+      optimal: false,
+    }]))
+    return { ratingsById, min, max }
+  }, [snapshot])
+
+  const ratingsFor = (plan: typeof drawing) => plan?.rooms.flatMap(({ id }) => {
+    const rating = ratingsById.get(id)
+    return rating ? [rating] : []
+  }) ?? []
+  const ratings = ratingsFor(drawing)
+  const hasThermalData = ratings.length > 0
+  const activeRoom = hover?.id ?? selectedRoom
+  const selectedZone = drawing?.rooms.find(({ id }) => id === activeRoom)
+  const selectedEstimate = activeRoom ? snapshot?.rooms[activeRoom] : undefined
+  const selectedBlocker = activeRoom ? thermalBlocker(activeRoom) : undefined
+  const selectedDetails = activeRoom && expertMode ? thermalZoneDetails(activeRoom) : undefined
+  const pendingRooms = new Set(snapshot ? [] : drawing?.rooms.filter(({ id }) => !thermalBlocker(id)).map(({ id }) => id))
+  const results = direction ? findCampusRooms(ratingsById.values(), direction, finderExclusions) : null
 
   function openFloor(next: FloorRef, room?: string) {
     setFloor(next)
+    setHover(undefined)
     setSelectedRoom(room)
     setZoom(1)
     if (viewport.current) viewport.current.scrollTo(0, 0)
   }
 
-  function locate(room?: string) {
-    openFloor(demoFloor, room)
+  function locate(target: FloorRef = demoFloor, room?: string) {
+    openFloor(target, room)
     requestAnimationFrame(() => {
       mapHeading.current?.focus({ preventScroll: true })
       mapHeading.current?.scrollIntoView({ block: 'nearest' })
@@ -47,146 +118,353 @@ export default function App() {
     })
   }
 
-  function renderResultGroup(entries: RoomRating[], optimal = false) {
-    if (!entries.length) return null
-    return (
-      <div className="result-group">
-        <p>{optimal ? 'Priorité équipement' : entries.length > 1 ? 'Écart faible · ex æquo' : 'Meilleur résultat hors équipements'}</p>
-        <div className="result-buttons">
-          {entries.map(({ room, fill }) => (
-            <button type="button" key={room.id} onClick={() => locate(room.id)} aria-label={`Repérer ${room.id} sur le plan`}>
-              <span className="swatch" style={{ background: fill }} />{room.id}<ArrowRight size={13} />
-            </button>
-          ))}
-        </div>
-      </div>
-    )
+  function openMethodology() {
+    setExpertMode(true)
+    setTab('method')
+    window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
     <>
+      <div className="ensea-ribbon">
+        <div className="shell ensea-ribbon-inner">
+          <span>ENSEA · École nationale supérieure de l’électronique et de ses applications</span>
+          <span className="ribbon-campus">Campus de Cergy</span>
+        </div>
+      </div>
+
       <header className="site-header">
         <div className="shell topbar">
-          <div className="wordmark">
-            <img src={`${import.meta.env.BASE_URL}atlas.svg`} alt="" width="38" height="38" />
-            <span>ENSEA<span className="brand-slash" aria-hidden="true">/</span><span className="brand-project">Atlas thermique</span></span>
+          <div className="brand-group">
+            <img
+              className="ensea-logo"
+              src={`${import.meta.env.BASE_URL}ensea-logo.png`}
+              alt="ENSEA Beyond Engineering"
+            />
+            <span className="brand-divider" aria-hidden="true" />
+            <div className="brand-copy">
+              <span className="brand-kicker">Campus de Cergy</span>
+              <span className="brand-title">Atlas thermique</span>
+            </div>
           </div>
-          <span className="demo-badge"><FlaskConical size={15} aria-hidden="true" /> Démonstration</span>
+
+          <div className="header-controls">
+            {expertMode && (
+              <nav className="mode-tabs" aria-label="Navigation principale">
+                <button type="button" aria-current={tab === 'map' ? 'page' : undefined} onClick={() => setTab('map')}>
+                  <MapIcon size={14} aria-hidden="true" /> Carte
+                </button>
+                <button type="button" aria-current={tab === 'method' ? 'page' : undefined} onClick={() => setTab('method')}>
+                  <BookOpen size={14} aria-hidden="true" /> Modèle &amp; Méthode
+                </button>
+              </nav>
+            )}
+
+            <button
+              type="button"
+              role="switch"
+              aria-checked={expertMode}
+              className={`expert-toggle${expertMode ? ' is-active' : ''}`}
+              onClick={() => setExpertMode(current => !current)}
+            >
+              <FlaskConical size={14} aria-hidden="true" />
+              <span>Mode expert</span>
+              <span className="switch-track" aria-hidden="true" />
+            </button>
+
+            <button
+              type="button"
+              className="theme-toggle"
+              aria-pressed={darkMode}
+              aria-label={darkMode ? 'Passer en mode clair' : 'Passer en mode sombre'}
+              title={darkMode ? 'Mode clair' : 'Mode sombre'}
+              onClick={() => setDarkMode(current => !current)}
+            >
+              {darkMode ? <Sun size={15} aria-hidden="true" /> : <Moon size={15} aria-hidden="true" />}
+            </button>
+          </div>
         </div>
       </header>
 
-      <main className="shell">
-        <section className="intro" aria-labelledby="page-title">
-          <div>
-            <div className="eyebrow"><MapPin size={15} aria-hidden="true" /> Campus ENSEA</div>
-            <h1 id="page-title">Atlas thermique<span>.</span></h1>
-            <p>Explorez les salles du campus, de la plus fraîche à la plus chaude.</p>
-          </div>
-          <div className="coverage" aria-label="Périmètre et couverture du prototype">
-            <div><strong>{buildings.length}</strong><span>Bâtiments</span></div>
-            <div><strong>{buildings.reduce((sum, building) => sum + building.levels.length, 0)}</strong><span>Niveaux prévus</span></div>
-            <div><strong>{buildings.reduce((sum, { id, levels }) => sum + levels.filter((level) => getFloorDrawing({ buildingId: id, level })).length, 0)}</strong><span>Plans disponibles</span></div>
-          </div>
-        </section>
+      <main className="shell app-main">
+        {expertMode && tab === 'method' ? (
+          <TechnicalView onBack={() => setTab('map')} />
+        ) : (
+          <>
+            <WeatherPanel
+              simulationHour={snapshot?.hour}
+              simulationLoading={loading}
+              simulationError={error}
+            />
 
-        <div className="dashboard">
-          <section className="panel explorer" aria-labelledby="explore-title">
-            <h2 id="explore-title"><Layers size={18} aria-hidden="true" /> Explorer le campus</h2>
-            <p className="support">Choisissez un bâtiment puis un niveau.</p>
-            <div className="building-list" role="group" aria-label="Bâtiments">
-              {buildings.map(({ id, levels }) => {
-                const selected = floor.buildingId === id
-                const previewFloor = { buildingId: id, level: id === demoFloor.buildingId ? demoFloor.level : levels[0] }
-                const previewDrawing = getFloorDrawing(previewFloor)
-                return (
-                  <button className={`building ${selected ? 'selected' : ''}`} type="button" key={id} aria-pressed={selected} onClick={() => openFloor(previewFloor)}>
-                    <span className={`building-thumbnail ${previewDrawing ? 'has-preview' : ''}`}>
-                      {previewDrawing ? <FloorPlan floor={previewFloor} drawing={previewDrawing} ratings={sameFloor(previewFloor, demoFloor) ? ratings : []} compact /> : <Building2 size={19} strokeWidth={1.45} aria-hidden="true" />}
-                    </span>
-                    <span className="building-text"><strong>Bâtiment {id}</strong><small>{previewDrawing ? `Aperçu · niveau ${previewFloor.level}` : 'Aucun plan disponible'}</small></span>
-                    <ChevronRight className="building-arrow" size={16} aria-hidden="true" />
-                  </button>
-                )
-              })}
-            </div>
-            <div className="levels">
-              <p className="field-label" id="levels-label">Niveaux du bâtiment {activeBuilding.id}</p>
-              <div className="level-buttons" role="group" aria-labelledby="levels-label">
-                {activeBuilding.levels.map((level) => {
-                  const available = !!getFloorDrawing({ buildingId: activeBuilding.id, level })
-                  const selected = floor.level === level
-                  return <button key={level} type="button" aria-pressed={selected} aria-label={`Niveau ${level}${available ? ', plan disponible' : ', plan non renseigné'}`} onClick={() => openFloor({ buildingId: activeBuilding.id, level })}>{level}{available && <span className="level-dot" aria-hidden="true" />}</button>
-                })}
-              </div>
-            </div>
-          </section>
+            <div className="dashboard">
+              <section className="panel explorer" aria-label="Sélection du bâtiment et du niveau">
+                <div className="mobile-selectors">
+                  <div className="selector-row" role="group" aria-label="Bâtiment">
+                    <span className="selector-label">Bât.</span>
+                    <div className="segmented">
+                      {buildings.map(({ id, levels }) => {
+                        const selected = floor.buildingId === id
+                        const targetLevel = levels.includes(floor.level) ? floor.level : levels[0]
+                        return (
+                          <button
+                            key={id}
+                            type="button"
+                            aria-pressed={selected}
+                            onClick={() => openFloor({ buildingId: id, level: targetLevel })}
+                          >
+                            {id}
+                          </button>
+                        )
+                      })}
+                    </div>
+                  </div>
+                  <div className="selector-row" role="group" aria-label="Niveau">
+                    <span className="selector-label">Niv.</span>
+                    <div className="segmented">
+                      {activeBuilding.levels.map(level => (
+                        <button
+                          key={level}
+                          type="button"
+                          aria-pressed={floor.level === level}
+                          onClick={() => openFloor({ buildingId: activeBuilding.id, level })}
+                        >
+                          {level}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
 
-          <section className="panel map-card" aria-labelledby="map-title">
-            <div className="map-header">
-              <div>
-                <div className="map-kicker"><Map size={14} aria-hidden="true" /> Plan thermique</div>
-                <h2 id="map-title" ref={mapHeading} tabIndex={-1}>Bâtiment {floor.buildingId}<span className="title-dot" aria-hidden="true">·</span><span className="title-level">Niveau {floor.level}</span></h2>
+                <div className="desktop-selectors">
+                  <div className="building-list" role="group" aria-label="Bâtiments">
+                    {buildings.map(({ id, levels }) => {
+                      const selected = floor.buildingId === id
+                      const previewFloor = { buildingId: id, level: selected ? floor.level : id === demoFloor.buildingId ? demoFloor.level : levels[0] }
+                      const previewDrawing = getFloorDrawing(previewFloor)
+                      return (
+                        <button
+                          className={`building${selected ? ' selected' : ''}`}
+                          type="button"
+                          key={id}
+                          aria-pressed={selected}
+                          onClick={() => openFloor({ buildingId: id, level: levels.includes(floor.level) ? floor.level : levels[0] })}
+                        >
+                          <span className={`building-thumbnail${previewDrawing ? ' has-preview' : ''}`}>
+                            {previewDrawing
+                              ? <FloorPlan floor={previewFloor} drawing={previewDrawing} ratings={ratingsFor(previewDrawing)} compact />
+                              : <Building2 size={18} strokeWidth={1.5} aria-hidden="true" />}
+                          </span>
+                          <span className="building-text">
+                            <strong>Bâtiment {id}</strong>
+                            <small>Niveaux 0–3</small>
+                          </span>
+                          <ChevronRight className="building-arrow" size={15} aria-hidden="true" />
+                        </button>
+                      )
+                    })}
+                  </div>
+
+                  <div className="levels">
+                    <span className="field-label" id="levels-label">Niveau · Bâtiment {activeBuilding.id}</span>
+                    <div className="level-buttons" role="group" aria-labelledby="levels-label">
+                      {activeBuilding.levels.map(level => (
+                        <button
+                          key={level}
+                          type="button"
+                          aria-pressed={floor.level === level}
+                          onClick={() => openFloor({ buildingId: activeBuilding.id, level })}
+                        >
+                          {level}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section className="panel map-card" aria-labelledby="map-title">
+                <div className="map-header">
+                  <h1 id="map-title" ref={mapHeading} tabIndex={-1}>
+                    Bâtiment {floor.buildingId}<span className="title-sep" aria-hidden="true">·</span><span className="title-level">Niveau {floor.level}</span>
+                  </h1>
+                  <span className="zone-pill mono" role="status">
+                    {snapshot
+                      ? `${ratings.length}/${drawing?.rooms.length ?? 0} zones`
+                      : loading ? 'Calcul…' : 'Hors ligne'}
+                  </span>
+                </div>
+
+                <div
+                  className={`map-frame${drawing ? '' : ' map-frame-empty'}`}
+                  ref={frame}
+                  onKeyDown={e => { if (e.key === 'Escape') { setHover(undefined); setSelectedRoom(undefined) } }}
+                >
+                  {drawing ? (
+                    <>
+                      <div
+                        className={zoom > 1 ? 'plan-viewport is-zoomed' : 'plan-viewport'}
+                        ref={viewport}
+                        onScroll={() => setHover(undefined)}
+                        aria-label="Zone du plan"
+                        tabIndex={zoom > 1 ? 0 : undefined}
+                      >
+                        <div
+                          className={`plan-stage${floor.buildingId === 'C' ? ' plan-stage-c' : floor.buildingId === 'D' ? ' plan-stage-d' : ''}`}
+                          style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%` }}
+                        >
+                          <FloorPlan
+                            floor={floor}
+                            drawing={drawing}
+                            ratings={ratings}
+                            selectedRoom={selectedRoom}
+                            hoveredRoom={hover?.id}
+                            infoId="room-info"
+                            pendingRooms={pendingRooms}
+                            onSelectRoom={id => { setHover(undefined); setSelectedRoom(current => current === id ? undefined : id) }}
+                            onHoverRoom={(id, point) => {
+                              const bounds = frame.current?.getBoundingClientRect()
+                              if (!id || !point || !bounds) { setHover(undefined); return }
+                              const y = point.clientY - bounds.top
+                              const above = y > bounds.height / 2
+                              setSelectedRoom(undefined)
+                              setHover({ id, above, left: Math.max(8, Math.min(point.clientX - bounds.left + 12, bounds.width - 230)), top: y + (above ? -10 : 10) })
+                            }}
+                          />
+                        </div>
+                      </div>
+
+                      {selectedZone && (
+                        <div
+                          id="room-info"
+                          role={hover ? 'tooltip' : 'status'}
+                          className={`room-info${hover ? ' room-info-hover' : ''}${hover?.above ? ' room-info-above' : ''}`}
+                          style={hover ? { left: hover.left, top: hover.top } : undefined}
+                        >
+                          <div className="room-info-heading">
+                            <strong>{selectedZone.id}</strong>
+                            <span>Niv. {floor.level}</span>
+                          </div>
+                          {selectedZone.name && <span className="room-info-name">{selectedZone.name}</span>}
+                          {selectedEstimate && 'temperature' in selectedEstimate ? (
+                            <strong className="room-info-temperature mono">{degrees(selectedEstimate.temperature)}</strong>
+                          ) : (
+                            <>
+                              <strong className="room-info-unavail">{activeRoom && pendingRooms.has(activeRoom) ? 'En attente de météo' : 'Non calculée'}</strong>
+                              <span className="room-info-issue">
+                                {selectedEstimate && 'issue' in selectedEstimate ? selectedEstimate.issue : selectedBlocker ?? 'Indisponible'}
+                              </span>
+                            </>
+                          )}
+                          {expertMode && selectedDetails?.inputs && (
+                            <dl className="room-expert-params mono">
+                              <div><dt>Surface</dt><dd>{displayNumber.format(selectedDetails.inputs.area)} m²</dd></div>
+                              <div><dt>Vitrage</dt><dd>{displayNumber.format(selectedDetails.inputs.glass)} m²</dd></div>
+                              <div><dt>Orientation des façades</dt><dd>{selectedDetails.inputs.azimuths.map(compassDirection).join(' et ') || 'Aucune façade extérieure'}</dd></div>
+                              <div><dt>U mur</dt><dd>{displayNumber.format(selectedDetails.inputs.wallU)} W/m²K</dd></div>
+                              {selectedDetails.inputs.roof && <div><dt>Toiture</dt><dd>Directe</dd></div>}
+                            </dl>
+                          )}
+                        </div>
+                      )}
+
+                      <div className="zoom-controls" role="group" aria-label="Zoom du plan">
+                        <button type="button" aria-label="Zoomer" title="Zoomer" disabled={zoom >= 2} onClick={() => changeZoom(zoom + .25)}><Plus size={15} /></button>
+                        <button type="button" aria-label="Dézoomer" title="Dézoomer" disabled={zoom <= 1} onClick={() => changeZoom(zoom - .25)}><Minus size={15} /></button>
+                        <button type="button" aria-label="Réinitialiser le zoom" title="Réinitialiser le zoom" disabled={zoom <= 1} onClick={() => changeZoom(1)}><RotateCcw size={14} /></button>
+                      </div>
+                    </>
+                  ) : (
+                    <div className="empty-state">
+                      <MapIcon size={24} strokeWidth={1.5} aria-hidden="true" />
+                      <p>Plan non renseigné pour ce niveau.</p>
+                      <button type="button" onClick={() => locate()}>Bâtiment A · Niveau 1 <ArrowRight size={14} /></button>
+                    </div>
+                  )}
+                </div>
+
+                <div className="map-footer">
+                  <div className="legend" hidden={!hasThermalData} aria-label="Échelle thermique commune au campus">
+                    <span className="legend-min mono">{min !== undefined && degrees(min)}</span>
+                    <div
+                      className="legend-gradient"
+                      style={min !== undefined && max !== undefined && max - min > .2 ? { backgroundImage: thermalGradient } : { background: thermalColor(50) }}
+                      aria-hidden="true"
+                    />
+                    <span className="legend-max mono">{max !== undefined && degrees(max)}</span>
+                  </div>
+                  <div className="map-micro-keys">
+                    <span className="key-uncomputed">Non calculé</span>
+                    {!!drawing?.referenceSpaces?.length && <span className="key-ref">Hors carte</span>}
+                  </div>
+                </div>
+              </section>
+
+              <section className="panel finder" aria-label="Trouver une salle fraîche ou chaude">
+                <div className="finder-head">
+                  <h2>Repérer dans toute l’école</h2>
+                  <div className="find-buttons" role="group" aria-label="Confort recherché">
+                    <button
+                      type="button"
+                      className="find-cool"
+                      aria-pressed={direction === 'cool'}
+                      onClick={() => { setDirection(direction === 'cool' ? null : 'cool'); setSelectedRoom(undefined) }}
+                    >
+                      <Snowflake size={15} aria-hidden="true" /> Frais
+                    </button>
+                    <button
+                      type="button"
+                      className="find-warm"
+                      aria-pressed={direction === 'warm'}
+                      onClick={() => { setDirection(direction === 'warm' ? null : 'warm'); setSelectedRoom(undefined) }}
+                    >
+                      <Sun size={15} aria-hidden="true" /> Chaud
+                    </button>
+                  </div>
+                </div>
+
+                <div aria-live="polite">
+                  {results && (
+                    <div className="results">
+                      {results.length ? (
+                        <div className="result-buttons">
+                          {results.map(({ room, fill, floor: target }) => (
+                            <button type="button" key={room.id} onClick={() => locate(target, room.id)} aria-label={`Repérer ${room.id}, bâtiment ${target.buildingId}, niveau ${target.level}`}>
+                              <span className="swatch" style={{ background: fill }} />
+                              <span>{room.id} · niv. {target.level}</span>
+                              <span className="mono">{degrees(room.score)}</span>
+                              <ArrowRight size={13} aria-hidden="true" />
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="result-empty">Aucune salle calculée et recommandable sur le campus.</p>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </section>
+            </div>
+
+            <footer className="science-bar">
+              <div className="science-brand">
+                <img
+                  className="science-logo"
+                  src={`${import.meta.env.BASE_URL}ensea-logo.png`}
+                  alt=""
+                  aria-hidden="true"
+                />
+                <p>
+                  <strong>ENSEA · Modèle EN ISO 13790 (5R1C)</strong> · Simulation passive horaire (fenêtres fermées, sans CVC ni mesures sur place) ·{' '}
+                  <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> &amp; SunCalc.
+                </p>
               </div>
-              <button type="button" className="equipment-toggle" hidden={!hasThermalData} role="switch" aria-checked={equipment} onClick={() => setEquipment(!equipment)} aria-describedby="mode-detail">
-                <SlidersHorizontal size={15} aria-hidden="true" /> Avec équipements <span className="switch-track" aria-hidden="true" />
+              <button type="button" className="science-link" onClick={openMethodology}>
+                Méthodologie &amp; modèle <ArrowRight size={13} aria-hidden="true" />
               </button>
-            </div>
-            <p className="mode-detail" id="mode-detail">{!hasThermalData ? (drawing ? 'Aucune donnée thermique pour ce niveau.' : 'Aucun plan disponible pour ce niveau.') : equipment ? 'Scénario fictif : climatisation en fonctionnement.' : 'Classement hors effet du chauffage et de la climatisation.'}</p>
-
-            <div className={`map-frame ${drawing ? '' : 'map-frame-empty'}`}>
-              {drawing ? <>
-                <div className="map-tag" role="status"><span /> {selectedZone ? `Sélection : ${selectedZone.name ?? selectedZone.id}` : `${drawing.rooms.length} zones · plan schématique`}</div>
-                
-                <div className={zoom > 1 ? 'plan-viewport is-zoomed' : 'plan-viewport'} ref={viewport} aria-label="Zone du plan" tabIndex={zoom > 1 ? 0 : undefined}>
-                  <div className={floor.buildingId === 'D' ? 'plan-stage plan-stage-d' : 'plan-stage'} style={{ width: `${zoom * 100}%`, height: `${zoom * 100}%` }}><FloorPlan floor={floor} drawing={drawing} ratings={hasThermalData ? ratings : []} selectedRoom={selectedRoom} onSelectRoom={(id) => setSelectedRoom((current) => current === id ? undefined : id)} /></div>
-                </div>
-                <div className="zoom-controls" role="group" aria-label="Zoom du plan">
-                  <button type="button" aria-label="Zoomer" title="Zoomer" disabled={zoom >= 2} onClick={() => changeZoom(zoom + .25)}><Plus size={16} /></button>
-                  <button type="button" aria-label="Dézoomer" title="Dézoomer" disabled={zoom <= 1} onClick={() => changeZoom(zoom - .25)}><Minus size={16} /></button>
-                  <button type="button" aria-label="Réinitialiser le zoom" title="Réinitialiser le zoom" disabled={zoom <= 1} onClick={() => changeZoom(1)}><RotateCcw size={14} /></button>
-                </div>
-              </> : <div className="empty-state">
-                <span className="empty-icon"><Map size={25} strokeWidth={1.55} aria-hidden="true" /></span>
-                <h3>Plan non renseigné</h3>
-                <p>Ce niveau n’a pas encore de plan. Les niveaux 0 à 3 des bâtiments A, C et D sont disponibles.</p>
-                <button type="button" onClick={() => locate()}>Voir le plan du bâtiment A <ArrowRight size={16} /></button>
-              </div>}
-            </div>
-
-            {!!drawing?.referenceSpaces?.length && <p className="reference-key">Espaces visibles, hors carte thermique</p>}
-             <div className="legend" hidden={!hasThermalData} aria-label="Échelle thermique commune">
-              <div className="legend-label"><strong>Échelle thermique</strong><span>Classement relatif</span></div>
-              <div className="legend-range">
-                <div className="legend-gradient" style={{ backgroundImage: thermalGradient }} aria-hidden="true" />
-                <div className="legend-endpoints"><span>Plus frais</span><span>Plus chaud</span></div>
-              </div>
-            </div>
-            {hasThermalData && equipment && <div className="optimal-note"><Snowflake size={15} aria-hidden="true" /> Flocon : salle prioritaire dans ce scénario. La couleur reste celle du classement sans équipement.</div>}
-          </section>
-
-          <section className="panel finder" aria-labelledby="find-title">
-            <h2 id="find-title"><Compass size={18} aria-hidden="true" /> Trouver une salle</h2>
-            <p className="support">Comparez les salles de l’étage 1 avec les données fictives.</p>
-            <div className="find-buttons" role="group" aria-label="Confort recherché">
-              <button type="button" className="find-cool" aria-pressed={direction === 'cool'} onClick={() => { setDirection(direction === 'cool' ? null : 'cool'); setSelectedRoom(undefined) }}><Snowflake size={16} aria-hidden="true" /> Du frais</button>
-              <button type="button" className="find-warm" aria-pressed={direction === 'warm'} onClick={() => { setDirection(direction === 'warm' ? null : 'warm'); setSelectedRoom(undefined) }}><Sun size={16} aria-hidden="true" /> Du chaud</button>
-            </div>
-            <div aria-live="polite">
-              {results && <div className="results">
-                <p className="result-location">Bâtiment {demoFloor.buildingId} · Niveau {demoFloor.level}</p>
-                {renderResultGroup(results.optimal, true)}
-                {renderResultGroup(results.passive)}
-                {!results.optimal.length && !results.passive.length && <p>Aucune salle dans ce mode.</p>}
-                <p className="result-note">L’accès et l’occupation ne sont pas vérifiés.</p>
-              </div>}
-            </div>
-          </section>
-        </div>
-
-        <WeatherPanel />
-        <footer className="footer">
-          <p><FlaskConical size={16} aria-hidden="true" /><span><strong>Données fictives.</strong> Ni mesure de température, ni classement validé.</span></p>
-        </footer>
+            </footer>
+          </>
+        )}
       </main>
     </>
   )

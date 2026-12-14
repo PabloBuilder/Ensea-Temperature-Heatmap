@@ -4,17 +4,16 @@ Purpose / keywords: voies futures, évolution, roadmap, personnalisation, compte
 
 Evidence: user decisions in project and technical brainstorming. These are deferred directions, not implemented features, scheduled milestones or approval to implement them now. No delivery order or dates are agreed.
 
-## Promoted into current design scope
+## Now implemented
 
-Actual solar conditions are no longer deferred: the user approved Open-Meteo for temperature/irradiance and SunCalc for date/time-based solar position. Implementation, facade projection, coefficients and validation remain pending. See [indicator](indicator.md) and [technical context](technical.md); this promotion does not imply working code.
+Open-Meteo irradiance/temperature, SunCalc facade projection and recent weather history now drive the passive heatmap. See [runtime model](thermal-model-5r1c.md#browser-runtime). Local measured validation, surveyed facade bearings and a secondary hourly provider remain open.
 
 ### Recent weather history and thermal accumulation
 
-In scope for the [whole-map 5R1C design](thermal-model-5r1c.md), not yet committed for production.
+The [5R1C model](thermal-model-5r1c.md) now carries thermal mass forward from hourly weather. This is not a permanent sensor feed.
 
 - Incorporate recent outdoor temperature history to represent persistent heat/cold and incomplete overnight recovery.
 - No permanent indoor sensor network is implied; history can come from weather providers.
-- Before implementation: choose history duration, obtain dependable records, define category-specific response assumptions and validate whether history improves the hierarchy.
 - Do not automatically amplify only poorly insulated rooms: insulation, inertia and cooling opportunities are different properties, not all known from construction year.
 - Physical characterization and experiment boundaries: [data and validation](data-validation.md).
 
@@ -32,9 +31,9 @@ In scope for the [whole-map 5R1C design](thermal-model-5r1c.md), not yet committ
 
 ## Incremental school coverage
 
-Whole-school coverage is the confirmed target, not an additional feature beyond the project. Extend buildings/floors as inventories, CSV characteristics and checked SVGs become available. No first floor or expansion sequence is selected.
+Whole-school coverage is the confirmed target, not an additional feature beyond the project. The A/C/D plans already cover floors 0–3. Increase model-ready zone coverage by improving identifiable geometry and markings, not by inventing thermal inputs.
 
-Use the same room identity and school-wide color semantics across coverage; do not substitute floor/building averages. Revisit validation as new room types appear. Exact missing-data styling and score/color boundaries still need approval.
+Use the same room identity and school-wide color semantics across coverage; do not substitute floor/building averages. Revisit validation as new room types appear. Gray blockers, badges and a common live campus scale are implemented. Fixed absolute color thresholds remain undecided.
 
 ## Possible enabling work, not separately approved features
 

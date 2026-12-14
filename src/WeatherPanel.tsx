@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
+import { Clock, Compass, Sun, Thermometer } from 'lucide-react'
 import { cacheKey, fetchWeather, refreshMs, sunPosition, usableWeather } from './weather'
 import type { Weather } from './weather'
 
-const dateFormat = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Paris' })
 const number = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 })
+const timeFormat = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' })
 
 function cachedWeather(): Weather | null {
   try {
@@ -12,7 +13,15 @@ function cachedWeather(): Weather | null {
   } catch { return null }
 }
 
-export function WeatherPanel() {
+export function WeatherPanel({
+  simulationHour,
+  simulationLoading,
+  simulationError,
+}: {
+  simulationHour?: number
+  simulationLoading?: boolean
+  simulationError?: string
+}) {
   const [sample, setSample] = useState(cachedWeather)
   const [status, setStatus] = useState<'loading' | 'ok' | 'error'>('loading')
   const [now, setNow] = useState(Date.now)
@@ -51,22 +60,38 @@ export function WeatherPanel() {
   }, [])
 
   const weather = usableWeather(sample, now) ? sample : null
-  const age = weather ? Math.floor((now - weather.time) / 60_000) : 0
   const sun = sunPosition(new Date(now))
+  const simLabel = simulationHour
+    ? `Sim. ${timeFormat.format(simulationHour)}`
+    : simulationLoading
+      ? 'Calcul…'
+      : simulationError
+        ? 'Hors ligne'
+        : '—'
+
   return (
-    <section className="panel weather-panel" aria-labelledby="weather-title">
-      <h2 id="weather-title">Météo et soleil · Cergy</h2>
-      <p className="support">Données météo modélisées, sans effet sur les couleurs fictives du plan.</p>
-      <dl className="weather-grid">
-        <div><dt>Température extérieure</dt><dd>{weather ? `${number.format(weather.temperature)} °C` : '—'}</dd></div>
-        <div><dt>Rayonnement solaire horizontal</dt><dd>{weather ? `${number.format(weather.irradiance)} W/m²` : '—'}</dd></div>
-        <div><dt>Soleil · position actuelle</dt><dd>{sun.aboveHorizon ? `Azimut ${number.format(sun.bearing)}° · hauteur ${number.format(sun.elevation)}°` : 'Sous l’horizon'}</dd></div>
-      </dl>
-      <p className="weather-status" role="status">
-        {weather ? `${status === 'ok' && now - weather.time <= 2 * refreshMs ? 'Référence météo' : 'Dernière valeur connue'} : ${dateFormat.format(weather.time)} (heure de Paris) · il y a ${age} min.`
-          : status === 'loading' ? 'Chargement de la météo…' : 'Données météo indisponibles.'}
-      </p>
-      <p className="weather-status">Sources : <a href="https://open-meteo.com/">Open-Meteo</a> · SunCalc (azimut mesuré depuis le nord).</p>
+    <section className="telemetry-bar" aria-label="Conditions extérieures et état de simulation · Cergy">
+      <div className="telemetry-track">
+        <div className="telemetry-item">
+          <Thermometer size={14} aria-hidden="true" />
+          <span className="telemetry-label">Ext. Cergy</span>
+          <strong className="mono">{weather ? `${number.format(weather.temperature)} °C` : status === 'loading' ? '…' : '—'}</strong>
+        </div>
+        <div className="telemetry-item">
+          <Sun size={14} aria-hidden="true" />
+          <span className="telemetry-label">Rayonnement</span>
+          <strong className="mono">{weather ? `${number.format(weather.irradiance)} W/m²` : '—'}</strong>
+        </div>
+        <div className="telemetry-item">
+          <Compass size={14} aria-hidden="true" />
+          <span className="telemetry-label">Soleil</span>
+          <strong className="mono">{sun.aboveHorizon ? `${Math.round(sun.bearing)}° · h ${Math.round(sun.elevation)}°` : 'Sous l’horizon'}</strong>
+        </div>
+        <div className={`telemetry-item telemetry-sim${simulationError ? ' is-warn' : ''}`} role="status">
+          <Clock size={14} aria-hidden="true" />
+          <strong className="mono">{simLabel}</strong>
+        </div>
+      </div>
     </section>
   )
 }

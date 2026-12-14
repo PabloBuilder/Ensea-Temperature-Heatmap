@@ -1,0 +1,12 @@
+[
+  {
+    "source": "g:/Downloads/Charte graphique logo ENSEA 2021 (3).pdf",
+    "local": "assets/charte-ensea-2021.pdf",
+    "sha256": "5c3b8faa3b7f32aed7212c063e1f16b76fe3ae8bf36d273c9d031c1ecf4a5989"
+  },
+  {
+    "source": "g:/Downloads/Template PPT ENSEA 16_9 (8).pptx",
+    "local": "assets/template-ensea-16x9.pptx",
+    "sha256": "895e455d617c1b142e9b8142fab0276279a4b0280de70fe20df74b04d8690741"
+  }
+]
