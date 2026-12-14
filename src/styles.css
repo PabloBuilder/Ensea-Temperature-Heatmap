@@ -238,6 +238,11 @@ svg { flex-shrink: 0; }
 @media (max-width: 460px) { .profile-trigger span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; } }
 .profile-field, .profile-check, .profile-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 10px; margin-top: 9px; }
 .profile-field input, .profile-field select { min-width: 0; max-width: 100%; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 5px; padding: 4px 6px; }
+.auth-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 14px; }
+.auth-choices button[aria-pressed='true'] { border-color: var(--ensea); background: var(--ensea-soft); font-weight: 750; }
+.auth-fields { min-width: 0; padding: 0; margin: 0; border: 0; }
+.profile-cloud .profile-field { display: grid; gap: 5px; }
+.profile-cloud .profile-field input { width: 100%; min-height: 36px; box-sizing: border-box; }
 .profile-check input { accent-color: var(--ensea-solid); }
 .profile-note { margin: 6px 0 0; color: var(--muted); line-height: 1.4; overflow-wrap: anywhere; }
 .profile-note:empty { margin: 0; }
@@ -258,6 +263,10 @@ svg { flex-shrink: 0; }
 .result-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
 .result-buttons button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-strong); background: var(--surface); border-radius: 7px; font-size: .78rem; font-weight: 740; min-height: 32px; padding: 4px 9px; }
 .result-buttons button:hover { border-color: var(--ensea); background: var(--ensea-soft); }
+.result-presence { color: var(--muted); font-weight: 500; }
+.presence-current { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; font-size: .82rem; }
+.presence-action { text-align: left; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface); padding: 4px 8px; min-height: 28px; }
+.presence-action:hover:not(:disabled) { border-color: var(--ensea); background: var(--ensea-soft); }
 .swatch { width: 9px; height: 9px; border-radius: 2px; border: 1px solid rgba(29, 29, 27, .18); }
 .result-empty { font-size: .78rem; color: var(--muted); }
 

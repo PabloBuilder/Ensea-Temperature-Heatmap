@@ -5,6 +5,7 @@ import { findCampusRooms, findEquipmentRooms } from './campus-finder'
 import { hasRelevantEquipment, roomEquipment } from './equipment'
 import { RoomProfileDialog, type ProfileDialogMode } from './RoomProfilePanel'
 import { useRoomProfile } from './room-profile'
+import { presenceLabel, useRoomPresence } from './room-presence'
 import { matchesRoomPreferences, roomUsage, type RoomPreferences } from './room-usage'
 import { WeatherPanel } from './WeatherPanel'
 import { TechnicalView } from './TechnicalView'
@@ -41,10 +42,12 @@ function readThemePreference(): boolean {
 export default function App() {
   const [floor, setFloor] = useState<FloorRef>(demoFloor)
   const [direction, setDirection] = useState<Direction | null>(null)
+  const [delta, setDelta] = useState(.5)
   const [withEquipment, setWithEquipment] = useState(false)
   const [selectedRoom, setSelectedRoom] = useState<string>()
   const [locatedRoom, setLocatedRoom] = useState<string>()
   const profile = useRoomProfile()
+  const presence = useRoomPresence(!!(direction || selectedRoom || profile.account), profile.account?.id)
   const [dialogMode, setDialogMode] = useState<ProfileDialogMode>()
   const [pendingDirection, setPendingDirection] = useState<Direction>()
   const [answeredNeeds, setAnsweredNeeds] = useState(false)
@@ -104,9 +107,17 @@ export default function App() {
   const eligible = (id: string) => matchesRoomPreferences(id, profile.preferences)
   const equipmentResults = withEquipment && direction ? findEquipmentRooms(direction, finderExclusions, roomEquipment, eligible) : []
   const equipmentResultIds = new Set(equipmentResults.map(({ id }) => id))
+  const unrankedEquipment = equipmentResults.filter(({ id }) => !ratingsById.has(id))
   // Mark all known equipped rooms on the plan, even when excluded from recommendations.
   const equipmentRooms = new Set(withEquipment && direction ? (drawing?.rooms ?? []).filter(({ id }) => hasRelevantEquipment(id, direction)).map(({ id }) => id) : [])
-  const results = direction ? findCampusRooms(ratingsById.values(), direction, finderExclusions, equipmentResultIds, eligible) : null
+  const results = direction ? findCampusRooms(ratingsById.values(), direction, finderExclusions, undefined, eligible, {
+    delta,
+    counts: presence.counts,
+    areaFor(id) {
+      const details = thermalZoneDetails(id)
+      return details.zoneId === id ? details.inputs?.area : undefined
+    },
+  }) : null
 
   function clearLocation() {
     setHover(undefined)
@@ -411,7 +422,7 @@ export default function App() {
                       {selectedZone && (
                         <div
                           id="room-info"
-                          role={hover ? 'tooltip' : 'status'}
+                          role={hover ? 'tooltip' : undefined}
                           className={`room-info${hover ? ' room-info-hover' : ''}${hover?.above ? ' room-info-above' : ''}`}
                           style={hover ? { left: hover.left, top: hover.top } : undefined}
                         >
@@ -434,6 +445,12 @@ export default function App() {
                               </span>
                             </>
                           )}
+                          {presenceLabel(presence.counts, selectedZone.id) && <span className="room-info-issue">{presenceLabel(presence.counts, selectedZone.id)}</span>}
+                          {!hover && profile.account && <button className="presence-action" type="button" disabled={presence.busy || presence.unavailable}
+                            onClick={() => void presence.declare(presence.mine === selectedZone.id ? null : selectedZone.id)}>
+                            {presence.mine === selectedZone.id ? 'J’ai quitté la salle' : 'Je suis dans cette salle'}
+                          </button>}
+                          {!hover && !profile.account && profile.configured && <span className="room-info-issue">Connectez-vous pour signaler votre présence.</span>}
                           {expertMode && selectedDetails?.inputs && (
                             <dl className="room-expert-params mono">
                               <div><dt>Surface</dt><dd>{displayNumber.format(selectedDetails.inputs.area)} m²</dd></div>
@@ -507,6 +524,16 @@ export default function App() {
                   setDialogMode('questions')
                 }}>Modifier mes besoins</button>
                 {!dialogMode && profile.notice && <p className="profile-note" role="status">{profile.notice}</p>}
+                {presence.mine && <div className="presence-current">
+                  <span>Présence déclarée : <strong>{presence.mine}</strong></span>
+                  <button type="button" className="presence-action" disabled={presence.busy} onClick={() => void presence.declare(null)}>J’ai quitté la salle</button>
+                </div>}
+                {presence.notice && <p className="profile-note" role="status">{presence.notice}</p>}
+                <label className="profile-field">Écart accepté avec la meilleure estimation
+                  <select value={delta} onChange={event => setDelta(Number(event.currentTarget.value))}>
+                    {[0, .5, 1, 2].map(value => <option key={value} value={value}>{degrees(value)}</option>)}
+                  </select>
+                </label>
                 <label className="equipment-toggle">
                   <input type="checkbox" checked={withEquipment} onChange={event => setWithEquipment(event.target.checked)} />
                   Prendre en compte les équipements
@@ -516,32 +543,37 @@ export default function App() {
                 <div aria-live="polite">
                   {results && (
                     <div className="results">
-                      {equipmentResults.length > 0 && <>
-                        <p className="equipment-group">Équipées en priorité · sans ordre thermique</p>
-                        <div className="result-buttons">
-                          {equipmentResults.map(({ id, floor: target }) => <button type="button" key={id} onClick={() => locate(target, id)} aria-label={`Repérer ${id}, ${equipmentLabel}, bâtiment ${target.buildingId}, niveau ${target.level}`}>
-                            <span className="equipment-badge">{direction === 'cool' ? 'C' : 'R'}</span>
-                            <span>{id} · niv. {target.level}</span><span>{equipmentLabel}</span><ArrowRight size={13} aria-hidden="true" />
-                          </button>)}
-                        </div>
-                      </>}
+                      {presence.unavailable ? <p className="profile-note">Présences indisponibles · classement thermique.</p>
+                        : presence.counts && <p className="profile-note">Suggestions classées par présences déclarées au m², dans la marge choisie. Ce n’est pas l’occupation réelle.</p>}
                       {results.length ? (
                         <>
-                        {equipmentResults.length > 0 && <p className="equipment-group">Meilleures simulations passives restantes</p>}
                         <div className="result-buttons">
                           {results.map(({ room, fill, floor: target }) => (
-                            <button type="button" key={room.id} onClick={() => locate(target, room.id)} aria-label={`Repérer ${room.id}, bâtiment ${target.buildingId}, niveau ${target.level}`}>
+                            <button type="button" key={room.id} onClick={() => locate(target, room.id)} aria-label={`Repérer ${room.id}, bâtiment ${target.buildingId}, niveau ${target.level}${equipmentResultIds.has(room.id) ? `, ${equipmentLabel}` : ''}${presence.counts ? `, ${presenceLabel(presence.counts, room.id)}` : ''}`}>
+                              {equipmentResultIds.has(room.id) && <span className="equipment-badge">{direction === 'cool' ? 'C' : 'R'}</span>}
                               <span className="swatch" style={{ background: fill }} />
                               <span>{room.id} · niv. {target.level}</span>
                               <span className="mono">{degrees(room.score)}</span>
+                              {presenceLabel(presence.counts, room.id) && <small className="result-presence">{presenceLabel(presence.counts, room.id)}</small>}
                               <ArrowRight size={13} aria-hidden="true" />
                             </button>
                           ))}
                         </div>
                         </>
-                      ) : equipmentResults.length === 0 ? (
+                      ) : (
                         <p className="result-empty">{loading ? 'Calcul en cours…' : !snapshot ? 'Le classement thermique est indisponible sans données météo.' : 'Aucune salle calculée ne correspond à ces critères parmi les salles exploitables.'}</p>
-                      ) : null}
+                      )}
+                      {unrankedEquipment.length > 0 && <>
+                        <p className="equipment-group">Autres salles équipées · pas d’estimation thermique</p>
+                        <div className="result-buttons">
+                          {unrankedEquipment.map(({ id, floor: target }) => <button type="button" key={id} onClick={() => locate(target, id)}>
+                            <span className="equipment-badge" aria-hidden="true">{direction === 'cool' ? 'C' : 'R'}</span>
+                            <span>{id} · niv. {target.level} · {equipmentLabel}</span>
+                            {presenceLabel(presence.counts, id) && <small className="result-presence">{presenceLabel(presence.counts, id)}</small>}
+                            <ArrowRight size={13} aria-hidden="true" />
+                          </button>)}
+                        </div>
+                      </>}
                     </div>
                   )}
                 </div>

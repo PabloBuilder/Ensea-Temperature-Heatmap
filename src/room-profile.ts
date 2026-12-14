@@ -9,7 +9,7 @@ function createProfileClient() {
     if (new URL(url).protocol === 'https:') return createClient(url, key, { auth: { detectSessionInUrl: false } })
   } catch { /* Invalid configuration must not block the map. */ }
 }
-const supabase = createProfileClient()
+export const supabase = createProfileClient()
 
 export function useRoomProfile() {
   const [preferences, setPreferences] = useState(defaultPreferences)
@@ -19,6 +19,7 @@ export function useRoomProfile() {
   const [hasSavedProfile, setHasSavedProfile] = useState(false)
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState('')
+  const [recovering, setRecovering] = useState(false)
   const activeId = useRef<string>(undefined)
   const edited = useRef(false)
 
@@ -29,7 +30,8 @@ export function useRoomProfile() {
 
   useEffect(() => {
     if (!supabase) return
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === 'SIGNED_OUT') setRecovering(false)
       const user = session?.user
       setReady(true)
       if (user?.id === activeId.current) return
@@ -72,31 +74,78 @@ export function useRoomProfile() {
     return () => { ignore = true }
   }, [accountId])
 
-  async function sendCode(email: string) {
-    if (!supabase) return false
+  async function runAuth<T>(action: () => Promise<T>, failure: string) {
     setBusy(true)
     setNotice('')
-    try {
-      const { error } = await supabase.auth.signInWithOtp({ email })
-      if (error) throw error
-      setNotice('Si l’envoi a réussi, le code est dans votre messagerie.')
-      return true
-    } catch {
-      setNotice('Envoi impossible. Vérifiez l’adresse, puis réessayez dans quelques instants.')
-      return false
-    } finally { setBusy(false) }
+    try { return await action() }
+    catch { setNotice(failure) }
+    finally { setBusy(false) }
   }
 
-  async function verifyCode(email: string, token: string) {
+  function signIn(email: string, password: string) {
     if (!supabase) return
-    setBusy(true)
-    setNotice('')
-    try {
-      const { error } = await supabase.auth.verifyOtp({ email, token, type: 'email' })
+    const client = supabase
+    return runAuth(async () => {
+      const { error } = await client.auth.signInWithPassword({ email, password })
+      if (error?.code === 'email_not_confirmed') return 'confirm' as const
       if (error) throw error
-    } catch {
-      setNotice('Ce code n’a pas pu être vérifié. Réessayez ou demandez un nouveau code.')
-    } finally { setBusy(false) }
+    }, 'Connexion impossible. Vérifiez vos identifiants ou réinitialisez votre mot de passe.')
+  }
+
+  function signUp(email: string, password: string) {
+    if (!supabase) return
+    const client = supabase
+    return runAuth(async () => {
+      const { data, error } = await client.auth.signUp({ email, password })
+      if (error) throw error
+      return data.session ? 'connected' as const : 'confirm' as const
+    }, 'Création du compte impossible. Utilisez un mot de passe conforme ou réessayez plus tard.')
+  }
+
+  function resendConfirmation(email: string) {
+    if (!supabase) return
+    const client = supabase
+    return runAuth(async () => {
+      const { error } = await client.auth.resend({ type: 'signup', email })
+      if (error) throw error
+      setNotice('Si cette adresse attend une confirmation, un code a été envoyé.')
+    }, 'Impossible de renvoyer le code pour le moment.')
+  }
+
+  function requestPasswordReset(email: string) {
+    if (!supabase) return
+    const client = supabase
+    return runAuth(async () => {
+      const { error } = await client.auth.resetPasswordForEmail(email)
+      if (error) throw error
+      return true
+    }, 'Impossible de demander un code pour le moment. Réessayez plus tard.')
+  }
+
+  function verifyCode(email: string, token: string, type: 'signup' | 'recovery') {
+    if (!supabase) return
+    const client = supabase
+    return runAuth(async () => {
+      if (type === 'recovery') setRecovering(true)
+      try {
+        const { error } = await client.auth.verifyOtp({ email, token, type })
+        if (error) throw error
+      } catch (error) {
+        if (type === 'recovery') setRecovering(false)
+        throw error
+      }
+    }, 'Code invalide ou expiré. Vérifiez-le ou demandez un nouveau code.')
+  }
+
+  function changePassword(password: string) {
+    if (!supabase || !recovering) return
+    const client = supabase
+    return runAuth(async () => {
+      const { error } = await client.auth.updateUser({ password })
+      if (error) throw error
+      setRecovering(false)
+      setNotice('Mot de passe mis à jour.')
+    }, 'Impossible de changer le mot de passe. Choisissez un nouveau mot de passe et réessayez.')
   }
 
   async function save(next = preferences) {
@@ -146,5 +195,5 @@ export function useRoomProfile() {
     } finally { setBusy(false) }
   }
 
-  return { preferences, updatePreferences, account, ready, busy, loadingProfile, hasSavedProfile, notice, configured: !!supabase, sendCode, verifyCode, save, remove, signOut }
+  return { preferences, updatePreferences, account, ready, busy, loadingProfile, hasSavedProfile, notice, configured: !!supabase, recovering, signIn, signUp, requestPasswordReset, resendConfirmation, verifyCode, changePassword, clearNotice: () => setNotice(''), save, remove, signOut }
 }

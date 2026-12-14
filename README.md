@@ -54,7 +54,7 @@ Le modèle produit une **température estimée de l’air intérieur**. Dans le 
 
 ### 3. Transformer l’estimation en conseil
 
-Le Localisateur applique les **règles d’accès documentées**, puis filtre les salles selon **l’usage recherché**, avant de les classer selon la préférence **Frais** ou **Chaud**. Sélectionner un résultat ouvre le bon étage et met la salle en évidence. Une salle peut avoir une température estimée sans être recommandable ; une recommandation ne dit pas non plus que la salle est libre au moment de la recherche.
+Le Localisateur applique les **règles d’accès documentées**, puis filtre les salles selon **l’usage recherché**, avant de les classer selon la préférence **Frais** ou **Chaud**. Sélectionner un résultat ouvre le bon étage et met la salle en évidence. Une salle peut avoir une température estimée sans être recommandable. Dans la marge thermique choisie (0,5 °C par défaut), les présences déclarées par m² favorisent les salles moins denses ; sans compteur, l’ordre thermique est conservé. Les déclarations sont facultatives et expirent à minuit, heure de Paris : elles ne mesurent pas l’occupation réelle.
 
 ## Lancer le projet
 
@@ -84,8 +84,8 @@ Les deux scripts acceptent `--check` pour vérifier que les fichiers générés 
 
 | Paramètre | Valeur attendue |
 | --- | --- |
-| Supabase / SQL | Appliquer [`20260101000000_room_profiles.sql`](supabase/migrations/20260101000000_room_profiles.sql) au projet. La politique de sécurité limite chaque compte à sa propre ligne. |
-| Supabase / Auth | Activer le fournisseur e-mail et l’inscription par e-mail avec confirmation. Mettre `{{ .Token }}` dans les modèles **Confirm signup** et **Magic link** pour envoyer un code au lieu d’un lien. [Documentation des codes](https://supabase.com/docs/guides/auth/auth-email-passwordless). |
+| Supabase / SQL | Appliquer les migrations [profils](supabase/migrations/20260101000000_room_profiles.sql) et [présences](supabase/migrations/20260103000000_room_presence.sql). Les profils sont privés ; seuls les totaux de présence sont publics. |
+| Supabase / Auth | Activer le fournisseur e-mail et l’inscription avec confirmation. Utiliser `{{ .Token }}` dans les modèles **Confirm signup** et **Reset password** : le site attend un code à la création du compte et à la récupération, pas un lien. Régler la longueur minimale du mot de passe à 8 caractères dans Supabase aussi. Un compte créé avec l’ancienne connexion par code peut définir son mot de passe via **Mot de passe oublié ?**, avec la même adresse. |
 | Supabase / SMTP | Pour les utilisateurs hors équipe du projet, configurer un [service SMTP personnalisé](https://supabase.com/docs/guides/auth/auth-smtp) et vérifier ses quotas. |
 | Vite local | Copier `.env.example` vers `.env.local` et renseigner l’URL HTTPS du projet et la clé `sb_publishable_…` ; ne jamais utiliser une clé `service_role` ou secrète. |
 | GitHub Pages | Dans **Settings → Pages**, sélectionner **GitHub Actions**. Renseigner les deux mêmes variables publiques dans **Actions → Variables** au niveau du dépôt. Le workflow construit et publie le site sur `main`. |

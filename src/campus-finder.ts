@@ -20,7 +20,8 @@ export function findEquipmentRooms(direction: Direction, exclusions: Readonly<Re
 
 export function findCampusRooms(ratings: Iterable<RoomRating>, direction: Direction,
   exclusions: Readonly<Record<string, string | undefined>>, excludedIds: ReadonlySet<string> = new Set(),
-  eligible: (id: string) => boolean = () => true) {
+  eligible: (id: string) => boolean = () => true,
+  options: { delta?: number; counts?: Readonly<Record<string, number>>; areaFor?: (id: string) => number | undefined } = {}) {
   const candidates = Array.from(ratings).flatMap(rating => {
     const { id } = rating.room
     const floor = roomFloors.get(id)
@@ -28,5 +29,20 @@ export function findCampusRooms(ratings: Iterable<RoomRating>, direction: Direct
   })
   candidates.sort((a, b) => direction === 'cool' ? a.room.score - b.room.score : b.room.score - a.room.score)
   const best = candidates[0]
-  return best ? candidates.filter(({ room }) => Math.abs(room.score - best.room.score) <= .2) : []
+  if (!best) return []
+  const comparable = candidates.filter(({ room }) => Math.abs(room.score - best.room.score) <= (options.delta ?? .2) + 1e-9)
+  const { counts, areaFor } = options
+  if (!counts || !areaFor) return comparable
+
+  const density = ({ room: { id } }: RoomRating) => {
+    const area = areaFor(id)
+    return area && area > 0 ? (counts[id] ?? 0) / area : undefined
+  }
+  // Stable sort preserves the thermal order for ties. Rooms with unknown area keep their thermal slot.
+  const rankable = comparable.flatMap(item => {
+    const ratio = density(item)
+    return ratio === undefined ? [] : [{ item, ratio }]
+  }).sort((a, b) => a.ratio - b.ratio)
+  let index = 0
+  return comparable.map(item => density(item) === undefined ? item : rankable[index++].item)
 }
