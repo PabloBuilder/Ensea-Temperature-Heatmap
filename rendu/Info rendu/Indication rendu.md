@@ -22,10 +22,7 @@ Tu dois produire le **rendu écrit final** d'un projet ENSEA portant sur une app
 #### **4. Ancrage théorique, vision sociale et vision artistique**
 - **Vision sociale et gouvernance des espaces :** Appuie-toi sur l'étude de l'I4CE (*Végétaliser la ville*, 2016) pour relier l'analyse thermique aux enjeux d'adaptation climatique, de lutte contre les îlots de chaleur urbains (ICU), de confort des usagers et d'aide à la décision pour la réorganisation des espaces (usages immédiats vs. aménagement à long terme).
 
-- **Vision artistique et approche anthropologique :** Mobilise le cours d'anthropologie de la nature (Joffrey Becker) et les travaux de Philippe Descola (*Par-delà nature et culture*) et Eduardo Kohn (*Comment pensent les forêts*) pour dépasser une lecture purement techniciste du bâtiment. Explique comment la carte thermique et la visualisation des flux de chaleur rendent perceptibles des phénomènes invisibles (microclimats, inertie des matériaux, cohabitation entre humains et milieu ambiant) et nourrissent une dimension esthétique et sensible (choix des gammes chromatiques de la heatmap, lisibilité visuelle, mise en scène des données environnementales).
-#### **5. Contraintes de style et de mise en forme**
-- **Ton naturel et académique :** Écris dans un français fluide, clair, précis et naturel, sans tics de langage robotiques ni formulations creuses.
-
-- **Mise en page propre :** Structure le document avec des titres hiérarchisés, des paragraphes rédigés et des transitions logiques entre la théorie, l'enquête de terrain, l'architecture logicielle et le protocole capteur. Limite l'usage abusif des listes à puces et des parenthèses superflues afin que le texte soit directement exploitable dans un document Word professionnel.
+- **Vision artistique et approche anthropologique (a discuter avant de implementer) :** Mobilise le cours d'anthropologie de la nature (Joffrey Becker) et les travaux de Philippe Descola (*Par-delà nature et culture*) et Eduardo Kohn (*Comment pensent les forêts*) pour dépasser une lecture purement techniciste du bâtiment. 
+- **Mise en page propre :** Structure le document avec des titres hiérarchisés, des paragraphes rédigés et des transitions logiques entre la théorie, l'enquête de terrain, l'architecture logicielle et le protocole capteur. Limite l'usage abusif des listes à puces (usage rare et que quand vraiment important) et des parenthèses superflues afin que le texte soit directement exploitable dans un document Word professionnel.
 
 
