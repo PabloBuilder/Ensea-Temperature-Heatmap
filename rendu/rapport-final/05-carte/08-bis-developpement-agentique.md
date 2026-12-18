@@ -1,0 +1,23 @@
+## Méthode de développement agentique
+
+### Donner aux agents un contexte plutôt qu’une consigne isolée
+
+Nous avons utilisé une méthode de développement dite **agentique** : pendant la réalisation, un modèle de langage équipé d’outils peut consulter les fichiers du projet, analyser une tâche, proposer des changements et, lorsque le cadre le permet, les mettre en œuvre ou lancer des vérifications. Ces agents ne font pas partie de l’application livrée : aucun modèle de langage n’intervient dans le calcul des températures, l’affichage de la carte ou le classement des salles.
+
+La méthode repose sur une [documentation de travail structurée](../bibliographie/REFERENCES.md#developpement-agentique), conçue au sein du groupe avec l’aide de modèles de langage. Le point d’entrée `AGENTS.md` renvoie à un index, puis à des fiches thématiques sur le périmètre, la géométrie, le modèle, l’interface ou l’infrastructure. Un agent chargé de la couleur des salles n’a pas besoin de relire toutes les hypothèses thermiques ; un agent chargé de modifier une orientation de façade doit au contraire retrouver les observations, la convention géographique et les tests concernés. Ce découpage sert à orienter la recherche et à conserver les raisons d’un choix au-delà d’une conversation. Le [graphe de l’environnement agentique](#graphe-agentique) illustre cette navigation : on part des consignes et de l’index, puis on suit les fiches jusqu’au code, aux données ou aux tests concernés.
+
+![Graphe de l’environnement agentique du projet. Les consignes et l’index à gauche orientent vers les fiches de contexte, puis vers le code, les données, les scripts et les vérifications. Le graphe représente l’organisation du travail, pas le fonctionnement de la carte. Source : capture du projet.](../../Graphe%20agentique.png){#graphe-agentique}
+
+### Passer d’une idée à une spécification vérifiable
+
+La documentation ne se limite pas à lister des fonctionnalités. Elle distingue une décision prise, une proposition, une hypothèse et un comportement effectivement vérifié. Par exemple, « si la météo manque, conserver temporairement la dernière estimation » ne suffit pas pour modifier l’application : il faut préciser à partir de quel instant on mesure l’ancienneté, au bout de combien de temps on cesse d’afficher la valeur et ce qui reste visible quand le calcul n’est plus possible. Une spécification de ce type donne à la fois une règle à implémenter et un moyen de vérifier le résultat.
+
+Pour structurer le dialogue, nous avons utilisé **Pi Agent**, l’environnement qui relie le modèle aux fichiers et aux outils de travail, ainsi que des *skills*, c’est-à-dire des consignes réutilisables pour un type de tâche. Des skills personnalisés ont notamment servi à clarifier une idée par des questions, à formaliser une spécification et à organiser la documentation. Le modèle pouvait aider à identifier les ambiguïtés ou à traduire les choix en tâches de développement. Les arbitrages restaient à la charge de l’équipe, en particulier lorsqu’une décision changeait l’usage de la carte ou le sens scientifique d’un résultat.
+
+### Déléguer sans déléguer la validation
+
+Sur certaines tâches du début du projet, nous avons aussi utilisé plusieurs agents. Un agent principal cadrait le travail, confiait des recherches ou des tâches indépendantes à des sous-agents et rassemblait leurs conclusions. L’intérêt était de faire avancer des travaux séparés sans perdre la vue d’ensemble du projet. Les résultats d’un sous-agent restaient à vérifier : deux agents peuvent reprendre la même hypothèse erronée s’ils se fient à la même fiche sans revenir aux données. Nous n’avons pas mesuré de gain de temps ni de fiabilité attribuable à cette organisation.
+
+Le traitement d’A01 et A02 donne un exemple vérifiable du lien entre une observation, une spécification et le résultat logiciel. Le relevé du plan indique l’absence de mur ; la documentation distingue donc deux contours et une seule zone thermique. Le fichier livré au navigateur associe effectivement les deux identifiants à `A01+A02`. On peut vérifier la décision en revenant au relevé, puis vérifier sa mise en œuvre en lisant les données embarquées. Cet exemple montre comment la méthode rend la décision traçable, sans attribuer chaque étape à un agent précis.
+
+L’intérêt de cette organisation est de pouvoir retrouver pourquoi une règle existe et où elle intervient. Sa limite est qu’une fiche peut vieillir ou rester incomplète. Les documents orientent le travail ; ils ne prouvent ni qu’une fonction est active sur le site publié ni qu’un résultat thermique est juste. La lecture de la carte doit à son tour faire apparaître cette différence entre ce que l’application sait afficher et ce qu’elle ne peut pas établir.

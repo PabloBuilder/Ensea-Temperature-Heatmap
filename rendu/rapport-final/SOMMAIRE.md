@@ -1,8 +1,8 @@
 # Sommaire annoté et ordre d’assemblage
 
-Plan de travail : les fichiers sont des trames, pas des chapitres terminés. Les titres visibles ci-dessous sont les titres de niveau 1 à insérer lors de l’assemblage. Les 17 modules qui les suivent s’insèrent dans l’ordre indiqué. Les [règles et méthodes](REGLES-ET-METHODES.md) font foi pour la rédaction.
+Ce sommaire de travail fixe les titres de chapitre et l’ordre des modules Markdown dans le [rapport assemblé](rapport-final.md). Les [règles et méthodes](REGLES-ET-METHODES.md) font foi pour la rédaction.
 
-**Avant-propos matériel** : [page de garde et résumé](00-pages-preliminaires/PAGES-PRELIMINAIRES.md), puis sommaire généré. Écrire le résumé en dernier.
+**Avant-propos matériel** : [page de garde, résumé et remerciements](00-pages-preliminaires/PAGES-PRELIMINAIRES.md), puis sommaire généré.
 
 ## 1. Introduction
 
@@ -25,7 +25,8 @@ Plan de travail : les fichiers sont des trames, pas des chapitres terminés. Les
 
 ## 5. Fabrication de la carte
 
-- [08 — Architecture de l’application](05-carte/08-architecture-web.md) : relier données, calcul et affichage sans détailler tout le code.
+- [08 — Architecture et spécifications techniques](05-carte/08-architecture-web.md) : justifier les choix de langages, d’outils et d’infrastructure ; décrire le trajet des données, du calcul horaire et des plans jusqu’à l’affichage, ainsi que les dépendances et le comportement en cas de panne météo.
+- [08 bis — Méthode de développement agentique](05-carte/08-bis-developpement-agentique.md) : expliquer comment l’équipe a structuré les spécifications et le contexte, utilisé les agents et vérifié leur travail. Distinguer cette méthode de construction du fonctionnement de l’application.
 - [09 — Design et lecture de la carte](05-carte/09-design-et-lecture.md) : expliquer les choix visuels et ce que les couleurs représentent.
 - [10 — Localisateur et règles de recommandation](05-carte/10-localisateur.md) : montrer comment l’accès et l’usage modifient une recommandation.
 

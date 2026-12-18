@@ -1,3 +1,19 @@
 ## Enquête et observations
 
-<!-- Partir de la V1. Distinguer observations situées, retours rapportés et interprétations. Vérifier les traces avant de chiffrer ou de généraliser un témoignage. -->
+### Observer les bâtiments et les activités
+
+Nous avons visité les bâtiments A, C et D pour examiner à la fois la configuration des lieux et la manière dont ils étaient utilisés. Les surfaces vitrées et les protections solaires ont retenu notre attention, de même que les différences entre bureaux, salles de cours et espaces communs. Un plan situe les pièces et permet de relever certaines caractéristiques du bâtiment. Il ne dit pas, à lui seul, si un espace peut accueillir une nouvelle activité, ni ce qui oblige une personne à rester dans son bureau. Nous avions donc besoin de compléter l’observation des lieux par des entretiens.
+
+### Écouter les occupants du bâtiment D
+
+Nous avons mené des entretiens approfondis auprès de 25 personnes au troisième étage du bâtiment D, dont des chercheurs présents à l’école en période estivale. Nos questions portaient sur trois sujets : comment les personnes avaient vécu les fortes chaleurs, ce qu’elles avaient fait pour s’y adapter et ce qu’elles souhaiteraient changer. Nous restituons ici ces thèmes, et non le texte exact du guide d’entretien. Les [diapositives de synthèse](../bibliographie/REFERENCES.md#enquete-ensea) conservent les principaux retours, mais les éléments dont nous disposons ne permettent ni de chiffrer la fréquence de chaque réponse ni de reconstituer des témoignages mot pour mot.
+
+Les personnes interrogées ont notamment décrit des bureaux difficiles à occuper quand il faisait chaud. Dans les retours résumés, l’absence de stores dans certains locaux, le manque d’efficacité perçu des ventilateurs et le partage des bureaux reviennent parmi les difficultés évoquées. Le contraste entre des bureaux très chauds en été et très froids en hiver apparaît aussi dans les témoignages. Ces récits nous renseignent sur la façon dont les occupants vivent leur lieu de travail. Ils ne constituent pas une mesure de la température ou de l’isolation des bureaux.
+
+### Comprendre pourquoi il ne suffit pas de changer de salle
+
+Certaines personnes nous ont expliqué qu’elles se déplaçaient ou changeaient de salle quand la chaleur rendait le travail difficile. Ce retour a compté dans notre réflexion : changer de pièce n’était pas seulement une possibilité imaginée par le groupe, mais une manière de s’adapter que des occupants utilisaient déjà. Les entretiens ont aussi fait apparaître des contraintes de travail et une capacité d’accueil limitée dans les espaces perçus comme plus frais. Il ne suffit donc pas qu’un autre local soit moins chaud : il faut encore qu’il soit utilisable pour ce que la personne a besoin de faire.
+
+Cette distinction a orienté la conception de la carte. Par exemple, un bureau individuel peut être intéressant à représenter pour comprendre les différences entre pièces, sans être une solution de repli pour une personne qui n’y a pas accès. Il s’agit d’un exemple de règle de conception, pas d’un témoignage attribué à une personne interrogée. Du point de vue des usages, la possibilité de se déplacer dépend aussi de la façon dont les salles sont attribuées et partagées. Une carte peut rendre des options plus visibles, mais elle ne peut pas à elle seule élargir l’accès aux espaces.
+
+Nous avons préparé un formulaire en ligne pour mieux définir les usages des salles, mais nous ne l’avons pas diffusé. Les résultats d’enquête reposent donc sur les entretiens et les visites, pas sur un questionnaire à l’échelle de l’établissement. Le terrain d’entretien est situé : il aide à comprendre les difficultés et les adaptations au troisième étage du bâtiment D, sans permettre de conclure que les mêmes situations se rencontrent partout sur le campus. Ces constats nous ont donné des critères pour examiner les pistes d’action : leur coût et les modifications qu’elles exigent, mais aussi la possibilité, pour les occupants, d’en bénéficier dans les conditions ordinaires de travail.

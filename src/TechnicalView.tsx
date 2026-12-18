@@ -339,8 +339,8 @@ export function TechnicalView({ onBack }: { onBack: () => void }) {
         >
           <ul className="tech-list">
             <li><strong>Historique Open-Meteo :</strong> 14 jours de préchauffage + 2 jours de prévision (T° à 2 m, DNI, diffus, global) à Cergy, actualisés toutes les 15 min.</li>
-            <li><strong>Projection SunCalc :</strong> position solaire au milieu de l’heure écoulée sur 8 azimuts (pas de 45°). Flux par façade : direct projeté + <span className="mono">0,5 × diffus</span> + <span className="mono">0,1 × global</span>.</li>
-            <li><strong>Protections solaires :</strong> activées de juin à septembre si le max journalier local (Paris) atteint <span className="mono">≥ 30 °C</span>, atténuation <span className="mono">0,70^couches</span>.</li>
+            <li><strong>Projection SunCalc :</strong> position solaire au milieu de l’heure écoulée sur les quatre orientations de façade du campus. Le soleil direct est projeté sur la façade, puis réduit lorsqu’il frappe le vitrage de biais. Le diffus (<span className="mono">0,5 × diffus</span>) et la réflexion du sol (<span className="mono">0,1 × global</span>) ne changent pas.</li>
+            <li><strong>Protections solaires renseignées :</strong> de juin à septembre, déployées si le maximum extérieur journalier (heure de Paris) atteint <span className="mono">27 °C</span> ou si le rayonnement moyen reçu sur les façades vitrées atteint <span className="mono">200 W/m²</span> avant correction par le vitrage, pour l’heure simulée. Atténuation : <span className="mono">0,70^couches</span>.</li>
             <li><strong>Convergence numérique :</strong> deux initialisations à <span className="mono">T<sub>ext</sub>(0) ± 5 °C</span> doivent converger à <span className="mono">≤ 0,2 °C</span> pour valider la sortie.</li>
           </ul>
         </CollapsibleSection>

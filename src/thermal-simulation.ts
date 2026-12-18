@@ -6,12 +6,17 @@ export const hourMs = 3_600_000
 const fields = ['temperature_2m', 'direct_normal_irradiance', 'diffuse_radiation', 'shortwave_radiation'] as const
 const dateFormat = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' })
 const rad = Math.PI / 180
+const shutterSolarThreshold = 200 // W/m² incident on the facade, weighted over the room glazing.
+const shutterTemperatureThreshold = 27
+// Preserve the existing coverage policy for rooms with undocumented shutters.
+const unknownShutterBlockTemperature = 30
 
 export type Inputs = {
   area: number; volume: number; gross: number; glass: number; opaque: number
   azimuths: number[]; weights: number[] | null; layers: number | null; roof: boolean; wallU: number
 }
-export type Hour = { outdoor: number; facade: Record<number, number>; shutters: boolean }
+// facade is corrected for relative glazing transmission; incident is before the glazing.
+export type Hour = { outdoor: number; facade: Record<number, number>; incident: Record<number, number>; summerDailyMax?: number }
 export type Estimate = { temperature: number } | { issue: string }
 export type Simulation = { hour: number; rooms: Record<string, Estimate> }
 const zoneByRoom: Record<string, string> = data.zoneByRoom
@@ -39,6 +44,20 @@ function asRecord(value: unknown): Record<string, unknown> {
   return value as Record<string, unknown>
 }
 const isFiniteNumber = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value)
+
+export function projectedDirectBeam(dni: number, incidenceCosine: number): number {
+  if (incidenceCosine <= 0) return 0
+  const cosI = Math.min(1, incidenceCosine)
+  // Fresnel approximation for two uncoated panes (four interfaces); normalized at normal incidence.
+  const n = 1.52
+  const cosT = Math.sqrt(1 - (1 - cosI ** 2) / n ** 2)
+  const rs = ((cosI - n * cosT) / (cosI + n * cosT)) ** 2
+  const rp = ((n * cosI - cosT) / (n * cosI + cosT)) ** 2
+  const r0 = ((1 - n) / (1 + n)) ** 2
+  const transmission = (r: number) => (1 - r) / (1 + 3 * r)
+  const relative = (transmission(rs) + transmission(rp)) / (2 * transmission(r0))
+  return dni * cosI * relative
+}
 
 export function prepareWeather(value: unknown, now = Date.now()): { hour: number; hours: Hour[] } {
   const payload = asRecord(value)
@@ -81,10 +100,15 @@ export function prepareWeather(value: unknown, now = Date.now()): { hour: number
     }
     const [outdoor, directNormal, diffuse, global] = values
     const { elevation, bearing } = sunPosition(new Date(midpoint))
-    const facade = Object.fromEntries(azimuths.map(direction => [direction,
-      (elevation > 0 ? directNormal * Math.max(0, Math.cos(elevation * rad) * Math.cos((bearing - direction) * rad)) : 0)
-      + diffuse * .5 + global * .1]))
-    hours.push({ outdoor, facade, shutters: hotSeason && (day?.max ?? -Infinity) >= 30 })
+    const facade: Record<number, number> = {}
+    const incident: Record<number, number> = {}
+    const indirect = diffuse * .5 + global * .1
+    for (const direction of azimuths) {
+      const cosine = elevation > 0 ? Math.max(0, Math.cos(elevation * rad) * Math.cos((bearing - direction) * rad)) : 0
+      incident[direction] = directNormal * cosine + indirect
+      facade[direction] = projectedDirectBeam(directNormal, cosine) + indirect
+    }
+    hours.push({ outdoor, facade, incident, summerDailyMax: hotSeason ? day?.max : undefined })
     lastHour = time
   }
   if (lastHour !== currentHour || hours.length < 7 * 24) throw new Error('Historique récent insuffisant pour initialiser le modèle')
@@ -106,7 +130,9 @@ export function solveZone(input: Inputs, hours: Hour[]): Estimate {
   const hop = wallU * opaque + (roof ? .36 * area : 0)
   if (!hours.length || area <= 0 || volume <= 0 || glass < 0 || glass > gross || hop < 0 || hop >= hms) return { issue: 'Géométrie ou conductance hors domaine' }
   if (glass > 0 && !orientations.length) return { issue: 'Orientation solaire non résolue' }
-  if (layers === null && hours.some(h => h.shutters)) return { issue: 'Protection solaire inconnue sur la période chaude' }
+  if (layers === null && hours.some(h => (h.summerDailyMax ?? -Infinity) >= unknownShutterBlockTemperature)) {
+    return { issue: 'Protection solaire inconnue sur la période chaude' }
+  }
   const hem = hop * hms / (hms - hop), hve = 1200 * .25 * volume / 3600
   const h1 = hve * his / (hve + his), h2 = h1 + hw, d = hms + h2
   const k = hem + hms * h2 / d, capacity = 165000 * area / 3600
@@ -114,9 +140,13 @@ export function solveZone(input: Inputs, hours: Hour[]): Estimate {
   let tm = initial, low = initial - 5, high = initial + 5, air = initial
   let spread = 10
   const next = (mass: number, f: number) => ((capacity - .5 * k) * mass + f) / (capacity + .5 * k)
-  for (const { outdoor, facade, shutters } of hours) {
-    const flux = orientations.reduce((sum, a, i) => sum + facade[a] * (weights?.[i] ?? 1 / orientations.length), 0)
-    const gain = .57 * glass * flux * (shutters ? .70 ** (layers ?? 0) : 1)
+  const weightedFlux = (radiation: Record<number, number>) => orientations.reduce(
+    (sum, a, i) => sum + radiation[a] * (weights?.[i] ?? 1 / orientations.length), 0)
+  for (const { outdoor, facade, incident, summerDailyMax } of hours) {
+    const flux = weightedFlux(facade)
+    const deployShutters = layers !== null && layers > 0 && summerDailyMax !== undefined
+      && (summerDailyMax >= shutterTemperatureThreshold || weightedFlux(incident) >= shutterSolarThreshold)
+    const gain = .57 * glass * flux * (deployShutters ? .70 ** layers : 1)
     const b = (1 - am / at - hw / (9.1 * at)) * gain + (hw + h1) * outdoor
     const f = gain * am / at + hem * outdoor + hms * b / d
     const nextTm = next(tm, f), nextLow = next(low, f), nextHigh = next(high, f)

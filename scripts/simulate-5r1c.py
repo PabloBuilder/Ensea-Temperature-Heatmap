@@ -19,6 +19,9 @@ AZIMUTH = dict(zip(('Nord', 'Nord-Est', 'Est', 'Sud-Est', 'Sud', 'Sud-Ouest', 'O
 # Approximate facade normals from the north-up Maps captures. Cardinal labels identify
 # the side of the schematic; they are not bearings used in the irradiance calculation.
 MAP_BEARINGS = {0: 332, 45: 62, 90: 62, 135: 152, 180: 152, 225: 242, 270: 242, 315: 332}
+SHUTTER_SOLAR_THRESHOLD = 200  # W/m² incident on the facade, weighted over the room glazing.
+SHUTTER_TEMPERATURE_THRESHOLD = 27
+UNKNOWN_SHUTTER_BLOCK_TEMPERATURE = 30  # Preserve the existing coverage policy.
 
 
 def weather(path):
@@ -37,6 +40,24 @@ def weather(path):
     if any(t2 - t1 != 3600 for (t1, *_), (t2, *__) in zip(rows, rows[1:])):
         raise ValueError('Historique météo discontinu ou non horaire')
     return rows
+
+
+def projected_direct_beam(dni, incidence_cosine):
+    if incidence_cosine <= 0:
+        return 0
+    cos_i = min(1, incidence_cosine)
+    # Fresnel approximation for two uncoated panes, normalized at normal incidence.
+    n = 1.52
+    cos_t = math.sqrt(1 - (1 - cos_i ** 2) / n ** 2)
+    rs = ((cos_i - n * cos_t) / (cos_i + n * cos_t)) ** 2
+    rp = ((n * cos_i - cos_t) / (n * cos_i + cos_t)) ** 2
+    r0 = ((1 - n) / (1 + n)) ** 2
+
+    def transmission(r):
+        return (1 - r) / (1 + 3 * r)
+
+    relative = (transmission(rs) + transmission(rp)) / (2 * transmission(r0))
+    return dni * cos_i * relative
 
 
 def solar_vectors(t):
@@ -70,17 +91,22 @@ def make_hours(rows, end):
     result = []
     for t, temp, dni, diffuse, ghi in hours:
         day = datetime.fromtimestamp(t - 1800, PARIS).date()
-        hot = False
+        summer_daily_max = None
         if 6 <= day.month <= 9:
             if len(daily[day]) != 24:
                 if t <= hours[0][0] + 86400:
                     continue  # Ignore any partial first day before warm-up.
                 raise ValueError(f'Journée météo incomplète pour décider des volets : {day}')
-            hot = max(value for _, value in daily[day]) >= 30
+            summer_daily_max = max(value for _, value in daily[day])
         east, north, up = solar_vectors(t)
-        incident = {a: (dni * max(0, east*math.sin(math.radians(a)) + north*math.cos(math.radians(a))) if up > 0 else 0)
-                       + .5*diffuse + .1*ghi for a in set(MAP_BEARINGS.values())}
-        result.append((temp, incident, hot))
+        effective, incident = {}, {}
+        indirect = .5 * diffuse + .1 * ghi
+        for a in set(MAP_BEARINGS.values()):
+            angle = math.radians(a)
+            cosine = max(0, east * math.sin(angle) + north * math.cos(angle)) if up > 0 else 0
+            incident[a] = dni * cosine + indirect
+            effective[a] = projected_direct_beam(dni, cosine) + indirect
+        result.append((temp, effective, summer_daily_max, incident))
     if len(result) < 7 * 24:
         raise ValueError('Historique insuffisant après suppression du premier jour incomplet')
     return result
@@ -119,10 +145,14 @@ def solve(hours, area, volume, gross, glass, opaque, azimuths, layers, roof, wal
     if azimuths and weights is None:
         weights = [1 / len(azimuths)] * len(azimuths)
     tm = initial
-    for te, solar, hot in hours:
+    for te, solar, summer_daily_max, incident in hours:
         # The CSV glass proxy is used for transmission as well.
-        gain = glass * solar_factor * sum(solar[a] * weight for a, weight in zip(azimuths, weights, strict=True)) if glass else 0
-        if hot:
+        flux = sum(solar[a] * weight for a, weight in zip(azimuths, weights, strict=True)) if glass else 0
+        gain = glass * solar_factor * flux
+        if glass and layers and summer_daily_max is not None and (
+            summer_daily_max >= SHUTTER_TEMPERATURE_THRESHOLD
+            or sum(incident[a] * weight for a, weight in zip(azimuths, weights, strict=True)) >= SHUTTER_SOLAR_THRESHOLD
+        ):
             gain *= shutter_factor ** layers
         b = (1 - am / at - hw / (9.1 * at)) * gain + (hw + h1) * te
         f = gain * am / at + hem * te + hms * b / d
@@ -211,7 +241,7 @@ def simulate(room, hours, contacts, scenario):
     if inputs is None:
         return None, issue
     layers, weights, azimuths = (inputs[k] for k in ('layers', 'weights', 'azimuths'))
-    if layers is None and any(hot for _, _, hot in hours):
+    if layers is None and any(t is not None and t >= UNKNOWN_SHUTTER_BLOCK_TEMPERATURE for _, _, t, _ in hours):
         return None, 'Protection solaire inconnue sur la période chaude'
     args = (hours, *(inputs[k] for k in ('area', 'volume', 'gross', 'glass', 'opaque')),
             azimuths, layers or 0, inputs['roof'])

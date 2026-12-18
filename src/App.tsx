@@ -51,7 +51,6 @@ export default function App() {
   const [dialogMode, setDialogMode] = useState<ProfileDialogMode>()
   const [pendingDirection, setPendingDirection] = useState<Direction>()
   const [answeredNeeds, setAnsweredNeeds] = useState(false)
-  const [continuesAsGuest, setContinuesAsGuest] = useState(false)
   const [hover, setHover] = useState<{ id: string; left: number; top: number; above: boolean }>()
   const [zoom, setZoom] = useState(1)
   const [expertMode, setExpertMode] = useState(readExpertPreference)
@@ -60,6 +59,8 @@ export default function App() {
   const frame = useRef<HTMLDivElement>(null)
   const mapHeading = useRef<HTMLHeadingElement>(null)
   const viewport = useRef<HTMLDivElement>(null)
+  const zoomRef = useRef(zoom)
+  zoomRef.current = zoom
 
   useEffect(() => {
     try { localStorage.setItem(expertStorageKey, expertMode ? '1' : '0') } catch { /* Storage is optional. */ }
@@ -75,6 +76,48 @@ export default function App() {
   const activeBuilding = buildings.find(({ id }) => id === floor.buildingId)!
   const { snapshot, loading, error } = useThermalSimulation()
   const drawing = getFloorDrawing(floor)
+
+  useEffect(() => {
+    const element = viewport.current
+    const stage = element?.firstElementChild as HTMLElement | null
+    if (!element || !stage) return
+    let gesture: { distance: number; zoom: number; x: number; y: number } | undefined
+    const measure = (touches: TouchList) => {
+      const a = touches[0], b = touches[1]
+      const rect = element.getBoundingClientRect()
+      return { distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), x: (a.clientX + b.clientX) / 2 - rect.left, y: (a.clientY + b.clientY) / 2 - rect.top }
+    }
+    const start = (event: TouchEvent) => {
+      if (event.touches.length !== 2) return
+      const point = measure(event.touches)
+      if (!point.distance) return
+      gesture = { distance: point.distance, zoom: zoomRef.current, x: (element.scrollLeft + point.x) / zoomRef.current, y: (element.scrollTop + point.y) / zoomRef.current }
+      setHover(undefined)
+    }
+    const move = (event: TouchEvent) => {
+      if (!gesture || event.touches.length !== 2) return
+      event.preventDefault()
+      const point = measure(event.touches)
+      const next = Math.max(1, Math.min(2, gesture.zoom * point.distance / gesture.distance))
+      stage.style.width = `${next * 100}%`
+      stage.style.height = `${next * 100}%`
+      element.scrollLeft = gesture.x * next - point.x
+      element.scrollTop = gesture.y * next - point.y
+      zoomRef.current = next
+      setZoom(next)
+    }
+    const end = (event: TouchEvent) => { if (event.touches.length < 2) gesture = undefined }
+    element.addEventListener('touchstart', start, { passive: true })
+    element.addEventListener('touchmove', move, { passive: false })
+    element.addEventListener('touchend', end)
+    element.addEventListener('touchcancel', end)
+    return () => {
+      element.removeEventListener('touchstart', start)
+      element.removeEventListener('touchmove', move)
+      element.removeEventListener('touchend', end)
+      element.removeEventListener('touchcancel', end)
+    }
+  }, [drawing, tab])
 
   const { ratingsById, min, max } = useMemo(() => {
     const values = Object.entries(snapshot?.rooms ?? {}).flatMap(([id, estimate]) =>
@@ -126,9 +169,9 @@ export default function App() {
   }
 
   function startSearch(next: Direction, toggle = false) {
-    if (!answeredNeeds && !profile.hasSavedProfile) {
+    if (!profile.account || (!answeredNeeds && !profile.hasSavedProfile)) {
       setPendingDirection(next)
-      setDialogMode(continuesAsGuest && !profile.account ? 'questions' : 'entry')
+      setDialogMode(profile.account ? 'questions' : 'entry')
       return
     }
     setDirection(toggle && direction === next ? null : next)
@@ -166,6 +209,14 @@ export default function App() {
     if (viewport.current) viewport.current.scrollTo(0, 0)
   }
 
+  function selectFloor(next: FloorRef) {
+    openFloor(next)
+    if (profile.ready && !profile.account) {
+      setPendingDirection(undefined)
+      setDialogMode('entry')
+    }
+  }
+
   function locate(target: FloorRef = demoFloor, room?: string) {
     openFloor(target, room)
     setLocatedRoom(room)
@@ -195,13 +246,6 @@ export default function App() {
 
   return (
     <>
-      <div className="ensea-ribbon">
-        <div className="shell ensea-ribbon-inner">
-          <span>ENSEA · École nationale supérieure de l’électronique et de ses applications</span>
-          <span className="ribbon-campus">Campus de Cergy</span>
-        </div>
-      </div>
-
       <header className="site-header">
         <div className="shell topbar">
           <div className="brand-group">
@@ -296,7 +340,7 @@ export default function App() {
                             key={id}
                             type="button"
                             aria-pressed={selected}
-                            onClick={() => openFloor({ buildingId: id, level: targetLevel })}
+                            onClick={() => selectFloor({ buildingId: id, level: targetLevel })}
                           >
                             {id}
                           </button>
@@ -312,7 +356,7 @@ export default function App() {
                           key={level}
                           type="button"
                           aria-pressed={floor.level === level}
-                          onClick={() => openFloor({ buildingId: activeBuilding.id, level })}
+                          onClick={() => selectFloor({ buildingId: activeBuilding.id, level })}
                         >
                           {level}
                         </button>
@@ -333,7 +377,7 @@ export default function App() {
                           type="button"
                           key={id}
                           aria-pressed={selected}
-                          onClick={() => openFloor({ buildingId: id, level: levels.includes(floor.level) ? floor.level : levels[0] })}
+                          onClick={() => selectFloor({ buildingId: id, level: levels.includes(floor.level) ? floor.level : levels[0] })}
                         >
                           <span className={`building-thumbnail${previewDrawing ? ' has-preview' : ''}`}>
                             {previewDrawing
@@ -358,7 +402,7 @@ export default function App() {
                           key={level}
                           type="button"
                           aria-pressed={floor.level === level}
-                          onClick={() => openFloor({ buildingId: activeBuilding.id, level })}
+                          onClick={() => selectFloor({ buildingId: activeBuilding.id, level })}
                         >
                           {level}
                         </button>
@@ -373,11 +417,6 @@ export default function App() {
                   <h1 id="map-title" ref={mapHeading} tabIndex={-1}>
                     Bâtiment {floor.buildingId}<span className="title-sep" aria-hidden="true">·</span><span className="title-level">Niveau {floor.level}</span>
                   </h1>
-                  <span className="zone-pill mono" role="status">
-                    {snapshot
-                      ? `${ratings.length}/${drawing?.rooms.length ?? 0} zones`
-                      : loading ? 'Calcul…' : 'Hors ligne'}
-                  </span>
                 </div>
 
                 {locatedRoom && (
@@ -440,6 +479,7 @@ export default function App() {
                           <div className="room-info-heading">
                             <strong>{selectedZone.id}</strong>
                             <span>Niv. {floor.level}</span>
+                            {!hover && <button className="room-info-close" type="button" aria-label="Fermer la fiche de la salle" onClick={clearLocation}>×</button>}
                           </div>
                           {selectedZone.name && <span className="room-info-name">{selectedZone.name}</span>}
                           {selectedUsage?.type && selectedUsage.type !== selectedZone.name && <span className="room-info-name">{selectedUsage.type}</span>}
@@ -618,7 +658,11 @@ export default function App() {
       </main>
       {dialogMode && <RoomProfileDialog profile={profile} mode={dialogMode}
         onClose={closeProfile} onQuestions={() => setDialogMode('questions')}
-        onGuest={() => { setContinuesAsGuest(true); setDialogMode('questions') }}
+        onGuest={() => {
+          if (!pendingDirection || answeredNeeds) resumeSearch()
+          else setDialogMode('questions')
+        }}
+        needsQuestions={!!pendingDirection && !answeredNeeds}
         onComplete={completeQuestions} onResume={resumeSearch} />}
     </>
   )

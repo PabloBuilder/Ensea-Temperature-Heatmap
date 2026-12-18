@@ -6,8 +6,8 @@ type Profile = ReturnType<typeof useRoomProfile>
 
 type AuthView = 'login' | 'signup' | 'confirm' | 'forgot' | 'recovery-code'
 
-function AccountPanel({ profile }: { profile: Profile }) {
-  const [view, setView] = useState<AuthView>('login')
+function AccountPanel({ profile, signupFirst }: { profile: Profile; signupFirst: boolean }) {
+  const [view, setView] = useState<AuthView>(signupFirst ? 'signup' : 'login')
   const [email, setEmail] = useState('')
   const [confirmRemoval, setConfirmRemoval] = useState(false)
   const { account, busy, loadingProfile } = profile
@@ -34,9 +34,9 @@ function AccountPanel({ profile }: { profile: Profile }) {
           void profile.changePassword(password)
         }}>
           <label className="profile-field">Nouveau mot de passe
-            <input name="password" type="password" required minLength={8} autoComplete="new-password" />
+            <input name="password" type="password" required minLength={6} autoComplete="new-password" />
           </label>
-          <p className="profile-note">Au moins 8 caractères.</p>
+          <p className="profile-note">Au moins 6 caractères, sans autre exigence.</p>
           <div className="profile-actions"><button className="profile-primary" type="submit" disabled={busy}>Enregistrer le mot de passe</button></div>
         </form>
       ) : account ? (
@@ -55,11 +55,12 @@ function AccountPanel({ profile }: { profile: Profile }) {
         </>
       ) : (
         <>
+          {accountForm && <p className="auth-intro"><strong>Créez votre compte</strong> pour retrouver vos préférences et signaler votre présence dans une salle.</p>}
           {accountForm && <div className="profile-actions auth-choices" role="group" aria-label="Accès au compte">
-            <button type="button" aria-pressed={!isSignup} disabled={busy} onClick={() => switchTo('login')}>Connexion</button>
             <button type="button" aria-pressed={isSignup} disabled={busy} onClick={() => switchTo('signup')}>Créer un compte</button>
+            <button type="button" aria-pressed={!isSignup} disabled={busy} onClick={() => switchTo('login')}>Se connecter</button>
           </div>}
-          <form key={view} onSubmit={async event => {
+          <form key={view} className="auth-form" onSubmit={async event => {
             event.preventDefault()
             const data = new FormData(event.currentTarget)
             const address = email.trim()
@@ -80,12 +81,13 @@ function AccountPanel({ profile }: { profile: Profile }) {
                 <input type="email" autoComplete="email" required value={email} onChange={event => setEmail(event.currentTarget.value)} />
               </label>}
               {accountForm && <label className="profile-field">Mot de passe
-                <input name="password" type="password" required minLength={isSignup ? 8 : undefined} autoComplete={isSignup ? 'new-password' : 'current-password'} />
+                <input name="password" type="password" required minLength={isSignup ? 6 : undefined} autoComplete={isSignup ? 'new-password' : 'current-password'} />
               </label>}
+              {isSignup && <p className="profile-note">Au moins 6 caractères, sans autre exigence.</p>}
             </fieldset>
-            {isSignup && <p className="profile-note">Au moins 8 caractères. Votre adresse sera vérifiée par e-mail.</p>}
+            {isSignup && <p className="auth-email-note">Après inscription, un code de confirmation sera envoyé à votre adresse e-mail.</p>}
             {codeForm && <p className="profile-note">Saisissez le code reçu à l’adresse {email}. Si nécessaire, demandez un nouveau code.</p>}
-            <div className="profile-actions">
+            <div className="profile-actions auth-actions">
               <button className="profile-primary" type="submit" disabled={busy}>{view === 'login' ? 'Se connecter' : view === 'signup' ? 'Créer mon compte' : view === 'forgot' ? 'Envoyer un code de récupération' : 'Vérifier le code'}</button>
               {view === 'login' && <button type="button" disabled={busy} onClick={() => switchTo('forgot')}>Mot de passe oublié ?</button>}
               {!accountForm && <button type="button" disabled={busy} onClick={() => switchTo('login')}>Revenir à la connexion</button>}
@@ -102,7 +104,7 @@ function AccountPanel({ profile }: { profile: Profile }) {
 
 export type ProfileDialogMode = 'entry' | 'account' | 'questions'
 
-export function RoomProfileDialog({ profile, mode, onClose, onQuestions, onGuest, onComplete, onResume }: {
+export function RoomProfileDialog({ profile, mode, onClose, onQuestions, onGuest, onComplete, onResume, needsQuestions }: {
   profile: Profile
   mode: ProfileDialogMode
   onClose: () => void
@@ -110,6 +112,7 @@ export function RoomProfileDialog({ profile, mode, onClose, onQuestions, onGuest
   onGuest: () => void
   onComplete: (draft: RoomPreferences) => void
   onResume: () => void
+  needsQuestions: boolean
 }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
@@ -129,20 +132,20 @@ export function RoomProfileDialog({ profile, mode, onClose, onQuestions, onGuest
   const accountReady = !!profile.account && !profile.loadingProfile && !profile.recovering
   useEffect(() => {
     if (mode !== 'entry' || !accountReady) return
-    if (profile.hasSavedProfile) onResume()
+    if (!needsQuestions || profile.hasSavedProfile) onResume()
     else onQuestions()
-  }, [mode, accountReady, profile.hasSavedProfile, onResume, onQuestions])
+  }, [mode, accountReady, profile.hasSavedProfile, needsQuestions, onResume, onQuestions])
 
   return (
     <dialog ref={dialog} className="profile-dialog" aria-labelledby="profile-title"
       onCancel={event => { event.preventDefault(); onClose() }}>
       <button className="profile-close" type="button" aria-label="Fermer" onClick={onClose}>×</button>
-      <h2 id="profile-title" ref={title} tabIndex={-1}>{mode === 'questions' ? 'Préciser mon besoin' : profile.recovering ? 'Réinitialiser le mot de passe' : profile.account ? 'Mon profil' : 'Connexion'}</h2>
+      <h2 id="profile-title" ref={title} tabIndex={-1}>{mode === 'questions' ? 'Préciser mon besoin' : profile.recovering ? 'Réinitialiser le mot de passe' : profile.account ? 'Mon profil' : mode === 'entry' ? 'Créer un compte ou se connecter' : 'Connexion'}</h2>
       {mode === 'questions' ? <Questions initial={profile.preferences} connected={!!profile.account} onComplete={onComplete} /> : (
         <>
-          <AccountPanel profile={profile} />
-          <div className="profile-actions">
-            {mode === 'entry' && !profile.account && <button type="button" onClick={onGuest}>Continuer sans compte</button>}
+          <AccountPanel profile={profile} signupFirst={mode === 'entry'} />
+          <div className="profile-actions auth-guest">
+            {mode === 'entry' && !profile.account && <button type="button" onClick={onGuest}>Passer et continuer sans compte</button>}
             {mode === 'account' && profile.account && !profile.recovering && <button type="button" onClick={onQuestions}>Modifier mes besoins</button>}
           </div>
         </>

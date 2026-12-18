@@ -8,7 +8,9 @@ The heatmap uses a browser-side passive hourly simulation, not local measurement
 
 | User intent / keywords | Next node | Read when |
 |---|---|---|
+| rapport final, rendu, rédaction, enquête, philosophie, anthropologie, couverture | [Cadrage du rapport final](final-report.md) | Retrouver les arbitrages confirmés, les sources et les limites de preuve du rapport |
 | idée globale, objectif, réorganisation, périmètre | [Project scope](project.md) | Establish purpose and first-release boundaries |
+| développement agentique, Pi Agent, modèles, multi-agent, skills, architecture contextuelle | [Approche de développement agentique](agentic-development.md) | Comprendre l'organisation humaine et agentique ainsi que le rôle du contexte |
 | voies futures, évolution, roadmap, étapes, historique, ensoleillement, personnalisation | [Future directions](future.md) | Explore deferred directions, prerequisites and non-commitments |
 | formule, indice, classement, température extérieure, climatisation, chauffage | [Thermal indicator](indicator.md) | Discuss calculation, scientific limits or equipment rules |
 | approximation de température intérieure, base scientifique, ISO 13790, 5R1C, typologie | [Physical room-temperature estimation](thermal-model-research.md) | Find research evidence, model reference and project design |

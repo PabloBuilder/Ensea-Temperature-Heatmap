@@ -1,3 +1,23 @@
 ## Entrées et hypothèses
 
-<!-- Utiliser les tables de géométrie et d’hypothèses ainsi que le contexte de validation. Donner un exemple traçable de donnée source, de valeur dérivée et de paramètre supposé. -->
+### Ce qui vient des documents, ce que nous calculons, ce que nous supposons
+
+Une valeur inscrite dans le fichier de simulation n’est pas nécessairement une mesure. Elle peut venir d’une cote lue sur un plan, d’un calcul effectué à partir de plusieurs cotes ou d’une hypothèse retenue faute d’information locale. Cette distinction permet de savoir ce qu’il faudrait revoir si une nouvelle donnée devenait disponible. Elle évite aussi de considérer deux températures estimées comme également bien renseignées alors que leurs entrées ne le sont pas.
+
+La géométrie d’une zone commence par la surface au sol et la hauteur sous plafond. Quand ces deux valeurs sont disponibles, leur produit donne un volume géométrique. Pour les façades, il faut distinguer la surface vitrée de la partie opaque, car elles ne laissent pas passer la chaleur et le rayonnement de la même façon. Si la surface totale du mur extérieur et la fraction vitrée sont connues sur le même périmètre, la surface du vitrage est estimée en multipliant ces deux valeurs. La surface opaque s’obtient par différence. Lorsque les dimensions du mur ne sont pas connues, une approximation géométrique peut être utilisée si les informations disponibles l’autorisent. Cette valeur reste une estimation, même si le calcul donne plusieurs décimales.
+
+À l’échelle de la façade, l’orientation sert à estimer à quels moments le vitrage reçoit le soleil. Nous la distinguons du sens dans lequel un étage est affiché à l’écran. Nous séparons aussi les protections fixées au bâtiment ou mobiles, telles que les stores et les volets, de l’ombre éventuellement portée par d’autres bâtiments. Une protection non renseignée n’est pas une protection absente, et l’absence d’un masque dans le modèle ne prouve pas l’absence d’ombre sur le site.
+
+### Exemple : une chaîne de données pour A01 et A02
+
+Le [relevé de géométrie](../bibliographie/REFERENCES.md#geometrie-campus) indique 118,17 m² pour A01 et 142,37 m² pour A02, avec une hauteur de 2,60 m annotée sur le plan. Les deux espaces formant une seule zone thermique, nous additionnons leurs surfaces, soit 260,54 m². Le volume approché est le produit de cette surface par la hauteur, soit environ 677,40 m³. Les surfaces et la hauteur sont transcrites ; le volume est calculé. Il ne constitue pas un relevé volumétrique indépendant.
+
+Le modèle a également besoin d’une valeur pour représenter la transmission de chaleur à travers les murs extérieurs opaques. Pour cette zone, le fichier d’entrées utilise un coefficient de 0,47 W/(m²·K), cohérent avec le repère retenu pour les bâtiments A et C dans la [table d’hypothèses](../bibliographie/REFERENCES.md#hypotheses-campus). Ce coefficient indique la chaleur transmise, en watts, par mètre carré de paroi et par degré d’écart de température. Contrairement à la surface au sol, il n’a pas été relevé sur le plan ; contrairement au volume, il ne se déduit pas de la géométrie. C’est une hypothèse, pas une mesure de la performance de ces murs.
+
+### Hypothèses sur le bâti et l’usage des salles
+
+Les échanges avec le service du patrimoine ont aidé à préciser le contexte des bâtiments sans permettre de reconstituer la composition exacte des parois. L’équipe a retenu un contraste entre le bâtiment D et les bâtiments A et C pour la transmission à travers les murs extérieurs opaques. Ce contraste représente une hypothèse de calcul : il ne permet pas de chiffrer un écart réel de performance entre les bâtiments. De même, la classe d’inertie, qui représente la capacité des matériaux à stocker puis restituer de la chaleur, et la part du renouvellement d’air liée aux fuites ne résultent pas de mesures réalisées dans chaque salle.
+
+Dans le scénario de référence, les fenêtres sont considérées fermées. Cela ne signifie pas que les pièces sont étanches : un renouvellement d’air par les fuites est représenté par une hypothèse. Le chauffage, la climatisation et les apports liés aux personnes et à leurs activités ne sont pas simulés. Ces conventions décrivent un scénario commun de comparaison, et non le fonctionnement réel des salles au moment de la consultation. Enfin, lorsque les informations indispensables ne permettent pas de construire les entrées d’une zone, celle-ci peut rester représentée sans être simulée. La température absente n’est pas remplacée par une valeur arbitraire.
+
+Une fois ces entrées distinguées et leurs limites précisées, l’étape suivante consiste à expliquer comment nous sommes passés d’un indicateur initial à un modèle capable de suivre l’évolution de la température intérieure heure par heure.

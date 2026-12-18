@@ -38,9 +38,11 @@ export function getFloorDrawing({ buildingId, level }: FloorRef) {
 
 function PresenceMarker({ x, y, mine = false }: { x: number; y: number; mine?: boolean }) {
   return <g transform={`translate(${x} ${y})`} className={`presence-marker${mine ? ' is-mine' : ''}`}>
-    <circle r="8" className="presence-marker-bg" />
-    <circle cy="-2.2" r="1.7" fill="none" stroke="currentColor" strokeWidth="1.15" />
-    <path d="M-3.5 4V3a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" />
+    <g className="presence-marker-icon">
+      <circle r="8" className="presence-marker-bg" />
+      <circle cy="-2.2" r="1.7" fill="none" stroke="currentColor" strokeWidth="1.15" />
+      <path d="M-3.5 4V3a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1" fill="none" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" />
+    </g>
   </g>
 }
 
@@ -131,8 +133,8 @@ export function FloorPlan({ floor, drawing, ratings, compact = false, selectedRo
           const others = (presenceCounts?.[id] ?? 0) > (mine ? 1 : 0)
           if (!mine && !others) return null
           return <g key={id} transform={upright(x, y)}>
-            {mine && <PresenceMarker x={x - (others ? 8 : 0)} y={y - 18} mine />}
-            {others && <PresenceMarker x={x + (mine ? 8 : 0)} y={y - 18} />}
+            {mine && <PresenceMarker x={x - (others ? 12 : 0)} y={y - 18} mine />}
+            {others && <PresenceMarker x={x + (mine ? 12 : 0)} y={y - 18} />}
           </g>
         })}
       </g>}

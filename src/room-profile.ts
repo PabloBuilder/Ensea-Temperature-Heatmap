@@ -78,7 +78,10 @@ export function useRoomProfile() {
     setBusy(true)
     setNotice('')
     try { return await action() }
-    catch { setNotice(failure) }
+    catch (error) {
+      const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : undefined
+      setNotice(code === 'weak_password' ? 'Le service de connexion refuse ce mot de passe. Sa politique de sécurité doit être modifiée.' : failure)
+    }
     finally { setBusy(false) }
   }
 
@@ -99,7 +102,7 @@ export function useRoomProfile() {
       const { data, error } = await client.auth.signUp({ email, password })
       if (error) throw error
       return data.session ? 'connected' as const : 'confirm' as const
-    }, 'Création du compte impossible. Utilisez un mot de passe conforme ou réessayez plus tard.')
+    }, 'Création du compte impossible. Vérifiez votre adresse e-mail et réessayez plus tard.')
   }
 
   function resendConfirmation(email: string) {
