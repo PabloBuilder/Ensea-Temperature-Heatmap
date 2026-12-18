@@ -272,6 +272,7 @@ svg { flex-shrink: 0; }
 .map-location { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; font-size: .82rem; padding: 8px 0; }
 .profile-actions button, .map-location button { border: 1px solid var(--line-strong); background: var(--surface); border-radius: 6px; padding: 4px 8px; min-height: 32px; }
 .profile-actions button:hover:not(:disabled), .map-location button:hover { border-color: var(--ensea); background: var(--ensea-soft); }
+.profile-actions.auth-choices button[aria-pressed='true']:hover:not(:disabled) { border-color: var(--ensea-solid); background: var(--ensea-solid); color: #fff; }
 .plan-room.is-dimmed { opacity: .78; }
 .finder h2 { font-size: .9rem; font-weight: 800; letter-spacing: -.02em; }
 .find-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; flex: 1 1 180px; max-width: 260px; }
@@ -450,8 +451,8 @@ svg { flex-shrink: 0; }
   .level-buttons button:hover { border-color: var(--ensea-border); background: var(--ensea-soft); }
   .level-buttons button[aria-pressed='true'] { background: var(--ensea-solid); border-color: var(--ensea-solid); color: #ffffff; }
 
-  .finder-head { flex-direction: column; align-items: stretch; gap: 10px; }
-  .find-buttons { max-width: none; }
+  .finder-head { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; }
+  .find-buttons { flex: none; max-width: none; }
 
   .tech-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
   .tech-wide { grid-column: 1 / -1; }
